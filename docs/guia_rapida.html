@@ -1,0 +1,207 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía rápida de BiblioTopic</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: una línea de pasos numerados (la secuencia real de la aplicación) que baja en zigzag; opcionales con borde discontinuo */
+:root {
+  --bg: #f3f6f6; --paper: #ffffff; --ink: #13262b; --muted: #55686d; --line: #d4dfe0;
+  --accent: #1f6f78; --accent-soft: #dcecee; --warm: #c8742a; --warm-soft: #f6e7d8;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1a1c; --paper: #16252a; --ink: #e4eeef; --muted: #9db0b3; --line: #2a3d42;
+  --accent: #5fb8c1; --accent-soft: #1d3a3f; --warm: #e39a55; --warm-soft: #3a2a1c; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0f1a1c; --paper: #16252a; --ink: #e4eeef; --muted: #9db0b3; --line: #2a3d42;
+  --accent: #5fb8c1; --accent-soft: #1d3a3f; --warm: #e39a55; --warm-soft: #3a2a1c; color-scheme: dark; }
+
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--body); }
+.wrap { max-width: 1060px; margin: 0 auto; padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+header { display: grid; gap: 8px; margin-bottom: 26px; }
+.eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { font: 700 clamp(30px, 5vw, 46px)/1.05 var(--display); margin: 0; text-wrap: balance; }
+.lede { max-width: 62ch; color: var(--muted); margin: 0; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.pill { font: 500 12px/1 var(--mono); padding: 6px 10px; border-radius: 99px; background: var(--accent-soft); color: var(--ink); }
+
+.flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; counter-reset: step; }
+@media (max-width: 880px) { .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .flow { grid-template-columns: minmax(0, 1fr); } }
+
+.step { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px 16px 14px;
+  display: grid; grid-template-rows: auto auto 1fr; gap: 8px; min-width: 0; position: relative; }
+.step.optional { border-style: dashed; border-width: 1.5px; background: transparent; }
+.head { display: flex; align-items: center; gap: 12px; }
+.num { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+  font: 700 18px/1 var(--display); background: var(--accent); color: var(--paper); }
+.optional .num { background: transparent; color: var(--accent); border: 1.5px dashed var(--accent); }
+.where { font: 500 11.5px/1.2 var(--mono); color: var(--muted); letter-spacing: .02em; }
+h2 { font: 700 19px/1.2 var(--display); margin: 0; text-wrap: balance; }
+.step svg { width: 100%; height: 64px; display: block; }
+.step ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.step li { min-width: 0; }
+.btn { font: 500 12.5px/1.6 var(--body); background: var(--accent-soft); border: 1px solid var(--line);
+  border-radius: 6px; padding: 0 6px; white-space: nowrap; }
+code { font: 13px var(--mono); background: var(--accent-soft); border-radius: 4px; padding: 0 4px; overflow-wrap: anywhere; }
+.tag { font: 600 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--warm);
+  background: var(--warm-soft); border-radius: 4px; padding: 3px 6px; margin-left: auto; }
+
+.bottom { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
+@media (max-width: 720px) { .bottom { grid-template-columns: minmax(0, 1fr); } }
+.box { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px; min-width: 0; }
+.box h3 { font: 700 17px/1.2 var(--display); margin: 0 0 10px; }
+.out { display: grid; gap: 10px; }
+.out div { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; align-items: center; }
+.file { font: 600 11px/1 var(--mono); width: 44px; height: 52px; border-radius: 4px 12px 4px 4px; display: grid;
+  place-items: end center; padding-bottom: 8px; color: var(--paper); }
+.f-doc { background: var(--accent); } .f-zip { background: var(--warm); } .f-proj { background: var(--ink); }
+.out b { display: block; }
+.out span { color: var(--muted); font-size: 14px; }
+.tips { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.tips b { color: var(--ink); }
+footer { margin-top: 22px; color: var(--muted); font-size: 13.5px; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+.legend i { display: inline-block; width: 22px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 6px; }
+.legend .s { border: 1px solid var(--line); background: var(--paper); }
+.legend .o { border: 1.5px dashed var(--accent); }
+
+/* iconos: trazos con los tokens */
+.ic { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icf { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+.icw { fill: var(--warm-soft); stroke: var(--warm); stroke-width: 2; }
+.ict { fill: var(--muted); font: 500 10px var(--mono); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Guía rápida · versión 2.1</span>
+    <h1>BiblioTopic en seis pasos</h1>
+    <p class="lede">De la búsqueda en Scopus y Web of Science al borrador de Métodos y Resultados. Lo que tiene borde
+      discontinuo es opcional: si ya tiene sus archivos exportados, empiece directamente en el paso 1.</p>
+    <div class="pills"><span class="pill">Todo ocurre en su navegador</span><span class="pill">Chrome o Edge · 8 GB de RAM</span><span class="pill">Sin instalar nada</span></div>
+  </header>
+
+  <div class="legend"><span><i class="s"></i>Paso necesario</span><span><i class="o"></i>Paso o ayuda opcional</span></div>
+
+  <div class="flow">
+    <section class="step optional">
+      <div class="head"><span class="num">0</span><div><div class="where">Arriba del paso 1</div><h2>Construya la ecuación</h2></div><span class="tag">Opcional</span></div>
+      <svg viewBox="0 0 300 64" aria-hidden="true">
+        <rect class="icf" x="6" y="14" width="78" height="34" rx="8"/><text class="ict" x="20" y="35">coffee</text>
+        <text class="ict" x="92" y="35">AND</text>
+        <rect class="icf" x="122" y="14" width="96" height="34" rx="8"/><text class="ict" x="132" y="35">climat*</text>
+        <path class="ic" d="M228 31h30m-8-7 8 7-8 7"/><rect class="icw" x="266" y="12" width="28" height="38" rx="4"/>
+      </svg>
+      <ul>
+        <li>Escriba los conceptos de su tema y sus sinónimos, separados por comas.</li>
+        <li>Si una palabra tiene otro significado (<i>heavy metal</i>), indique con qué palabras debe aparecer.</li>
+        <li>Copie las ecuaciones de Scopus y WoS que se generan.</li>
+      </ul>
+    </section>
+
+    <section class="step">
+      <div class="head"><span class="num">1</span><div><div class="where">En Scopus y Web of Science</div><h2>Busque y exporte</h2></div></div>
+      <svg viewBox="0 0 300 64" aria-hidden="true">
+        <circle class="ic" cx="34" cy="28" r="16"/><path class="ic" d="M46 40l12 12"/>
+        <path class="ic" d="M80 31h40m-8-7 8 7-8 7"/>
+        <rect class="icf" x="134" y="8" width="44" height="50" rx="4"/><text class="ict" x="142" y="50">CSV</text>
+        <rect class="icf" x="190" y="8" width="44" height="50" rx="4"/><text class="ict" x="198" y="50">.txt</text>
+        <rect class="icf" x="246" y="8" width="44" height="50" rx="4"/><text class="ict" x="254" y="50">.txt</text>
+      </svg>
+      <ul>
+        <li><b>Scopus:</b> <i>Export → CSV</i>, con todos los grupos de campos marcados.</li>
+        <li><b>WoS:</b> <i>Export → Tab delimited</i>, <i>Full Record and Cited References</i>, en lotes de 1 000.</li>
+        <li>Anote la ecuación y la fecha de la búsqueda.</li>
+      </ul>
+    </section>
+
+    <section class="step">
+      <div class="head"><span class="num">2</span><div><div class="where">Paso 1 · Cargar el corpus</div><h2>Cargue y fusione</h2></div></div>
+      <svg viewBox="0 0 300 64" aria-hidden="true">
+        <rect class="icf" x="10" y="6" width="40" height="24" rx="4"/><rect class="icf" x="10" y="36" width="40" height="24" rx="4"/>
+        <path class="ic" d="M54 18c40 0 40 14 70 14M54 48c40 0 40-16 70-16"/>
+        <rect class="icw" x="128" y="14" width="56" height="36" rx="6"/><text class="ict" x="137" y="36">únicos</text>
+        <path class="ic" d="M196 32h26"/><text class="ict" x="230" y="28">− duplicados</text><text class="ict" x="230" y="44">+ auditoría</text>
+      </svg>
+      <ul>
+        <li>Arrastre los archivos de Scopus (<code>.csv</code>) y de WoS (<code>.txt</code>); también valen en <code>.zip</code>.</li>
+        <li>Pegue las ecuaciones y la fecha en <i>Estrategia de búsqueda</i>.</li>
+        <li>Pulse <span class="btn">Cargar y fusionar</span>: se eliminan los duplicados y se revisan los campos.</li>
+      </ul>
+    </section>
+
+    <section class="step">
+      <div class="head"><span class="num">3</span><div><div class="where">Paso 2 · Análisis a realizar</div><h2>Ajuste el corpus</h2></div></div>
+      <svg viewBox="0 0 300 64" aria-hidden="true">
+        <g class="icf"><rect x="10" y="50" width="12" height="6"/><rect x="26" y="46" width="12" height="10"/><rect x="42" y="40" width="12" height="16"/></g>
+        <rect class="icw" x="58" y="30" width="12" height="26"/><rect class="icw" x="74" y="22" width="12" height="34"/><rect class="icw" x="90" y="14" width="12" height="42"/><rect class="icw" x="106" y="8" width="12" height="48"/>
+        <path class="ic" d="M56 4v56" stroke-dasharray="3 4"/><text class="ict" x="128" y="24">periodo elegido</text>
+        <text class="ict" x="128" y="44">años dispersos fuera</text>
+      </svg>
+      <ul>
+        <li>Elija el <b>periodo de análisis</b>; el gráfico le sugiere dónde empezar.</li>
+        <li><i>Opcional:</i> revise si se colaron registros de otro tema y exclúyalos por palabras.</li>
+        <li><i>Opcional:</i> compruebe que sus artículos clave (por DOI) están en el corpus.</li>
+      </ul>
+    </section>
+
+    <section class="step">
+      <div class="head"><span class="num">4</span><div><div class="where">Paso 2 · al final</div><h2>Ejecute el análisis</h2></div></div>
+      <svg viewBox="0 0 300 64" aria-hidden="true">
+        <rect class="icf" x="10" y="22" width="280" height="14" rx="7"/><rect x="10" y="22" width="190" height="14" rx="7" fill="var(--accent)"/>
+        <text class="ict" x="10" y="56">LDA → BERTopic → comparación → figuras</text>
+      </svg>
+      <ul>
+        <li>Pulse <span class="btn">Ejecutar análisis</span>. Verá el tiempo estimado y el que queda.</li>
+        <li>Deje la pestaña abierta y el equipo enchufado; puede tardar horas con corpus grandes.</li>
+        <li>Si se interrumpe, recargue: aparecerá <span class="btn">Continuar el análisis</span> y LDA no se repite.</li>
+      </ul>
+    </section>
+
+    <section class="step">
+      <div class="head"><span class="num">5</span><div><div class="where">Pasos 3 y 4</div><h2>Revise y descargue</h2></div></div>
+      <svg viewBox="0 0 300 64" aria-hidden="true">
+        <rect class="icf" x="10" y="8" width="44" height="50" rx="4"/><path class="ic" d="M18 22h28M18 32h28M18 42h18"/>
+        <rect class="icw" x="66" y="8" width="44" height="50" rx="4"/><path class="ic" d="M74 48l10-14 8 8 10-16"/>
+        <path class="ic" d="M124 31h30m-8-7 8 7-8 7"/>
+        <text class="ict" x="166" y="28">Métodos</text><text class="ict" x="166" y="44">Resultados</text>
+      </svg>
+      <ul>
+        <li>Ponga un nombre en inglés a cada tema y pulse <span class="btn">Aplicar nombres</span>.</li>
+        <li>Genere el Word y descargue figuras y tablas.</li>
+        <li>Pulse <span class="btn">Guardar proyecto</span> para volver sin repetir el análisis.</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="bottom">
+    <section class="box">
+      <h3>Lo que se lleva</h3>
+      <div class="out">
+        <div><span class="file f-doc">.docx</span><p style="margin:0"><b>Borrador del artículo</b><span>Métodos y Resultados en español; figuras y tablas en inglés.</span></p></div>
+        <div><span class="file f-zip">.zip</span><p style="margin:0"><b>Figuras y tablas</b><span>PNG, PDF y TIFF a 600 dpi, Excel con todas las tablas y <code>run_config.json</code>.</span></p></div>
+        <div><span class="file f-proj">.bib</span><p style="margin:0"><b>Proyecto <code>.bibliotopic</code></b><span>Se abre con «Abrir proyecto guardado» para cambiar opciones o nombres.</span></p></div>
+      </div>
+    </section>
+    <section class="box">
+      <h3>Para que todo salga bien</h3>
+      <ul class="tips">
+        <li><b>Pruebe primero</b> con el perfil <i>Exploración rápida</i>; luego repita con <i>Publicación</i>.</li>
+        <li><b>Un aviso rojo</b> tras cargar indica campos incompletos: revise cómo exportó antes de seguir.</li>
+        <li><b>¿Cambió el periodo u otra opción?</b> Abra su proyecto, cámbiela y vuelva a ejecutar; no hace falta cargar los archivos otra vez.</li>
+        <li><b>La IA es opcional</b> y usa su propia clave de Anthropic, que no se guarda.</li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>Sus archivos no salen de su equipo: BiblioTopic funciona por completo dentro del navegador.</footer>
+</div>
+</body>
+</html>

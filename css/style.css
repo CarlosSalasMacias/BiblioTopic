@@ -178,3 +178,7 @@ details.review textarea, .rv-excl input { width: 100%; }
 .rv-table td.ok { color: var(--ok); } .rv-table td.bad { color: var(--err); } .rv-table td.mid { color: var(--warn); }
 .rv-table td { overflow-wrap: anywhere; }
 .bad { color: var(--err); }
+
+.guide { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 12px; }
+.guide .btnlike.small { padding: 5px 12px; font-size: 13px; text-decoration: none; color: var(--accent); border-color: var(--accent); }
+.guide a.hint { font-size: 13px; margin: 0; }

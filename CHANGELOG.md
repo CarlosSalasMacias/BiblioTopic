@@ -4,6 +4,11 @@
 
 Cambios posteriores a la 2.0.0, a partir de las observaciones de árbitros. `run_config.json` registra la versión con la que se ejecutó cada análisis.
 
+### Guía rápida
+
+- Botón «Descargar la guía rápida (PDF)» bajo el título de la aplicación: una página con los pasos de uso
+  (`docs/guia_rapida.pdf`; la versión editable es `docs/guia_rapida.html`).
+
 ### Revisión opcional del corpus cargado
 
 - **Registros de otro tema** (paso 2, plegado): BiblioTopic agrupa los registros por título y palabras clave

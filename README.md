@@ -6,6 +6,8 @@ tablas y un borrador del artículo (Métodos, Resultados y, opcionalmente, Discu
 **Abrir la aplicación:** https://carlossalasmacias.github.io/BiblioTopic/
 
 Todo se ejecuta en el navegador: los archivos no se suben a ningún servidor y no hace falta instalar nada.
+**Guía rápida:** [docs/guia_rapida.pdf](docs/guia_rapida.pdf) (una página con los pasos, también disponible desde el botón de la aplicación).
+
 Se recomienda Chrome o Edge actualizados y una computadora con al menos 8 GB de RAM.
 
 **Versión 2.1.0** (para publicación en revistas Q1). Los cambios, su justificación y la tabla de valores por
