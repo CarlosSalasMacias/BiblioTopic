@@ -318,7 +318,9 @@ class Session:
             idx = np.where(km.labels_ == g)[0]
             if not len(idx):
                 continue
-            top = voc[np.argsort(-km.cluster_centers_[g])[:10]].tolist()
+            cen = km.cluster_centers_[g]
+            order = [j for j in np.argsort(-cen)[:10] if cen[j] > 0.05 * cen.max()]  # sin palabras de peso casi nulo
+            top = voc[order].tolist()
             d2 = np.asarray(X[idx].dot(km.cluster_centers_[g])).ravel()  # los más representativos del grupo
             ex = m["TI"].iloc[idx[np.argsort(-d2)[:4]]].fillna("").tolist()
             out.append({"size": int(len(idx)), "share": round(100 * len(idx) / n, 1), "terms": top, "titles": ex})

@@ -591,7 +591,8 @@ def _build(R, path, meta, sections=None, order=None):
             + (lambda kc: "" if not kc else
                f" Para valorar la exhaustividad de la búsqueda se usó un conjunto de {f(kc['n'], 0)} artículos de "
                f"referencia, definidos de antemano por los autores e identificados por su DOI: la búsqueda recuperó "
-               f"{f(kc['retrieved'], 0)} de ellos y {f(kc['included'], 0)} permanecieron en el corpus analizado "
+               f"{f(kc['retrieved'], 0)} de ellos y {f(kc['included'], 0)} "
+               f"{'permaneció' if kc['included'] == 1 else 'permanecieron'} en el corpus analizado "
                "tras aplicar los criterios de elegibilidad (detalle en el material suplementario).")(
                 getattr(R, "key_check", None)))
 

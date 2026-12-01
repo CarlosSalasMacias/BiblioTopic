@@ -4,6 +4,18 @@
 
 Cambios posteriores a la 2.0.0, a partir de las observaciones de árbitros. `run_config.json` registra la versión con la que se ejecutó cada análisis.
 
+### Revisión opcional del corpus cargado
+
+- **Registros de otro tema** (paso 2, plegado): BiblioTopic agrupa los registros por título y palabras clave
+  (TF-IDF y k-medias, sin IA) y muestra las palabras y títulos representativos de cada grupo. Al pulsar una
+  palabra se añade a «Excluir los registros que contengan», con vista previa de cuántos registros se excluirían y
+  aviso si alguno es un artículo clave. Admite truncamiento (`soil*`) y frases; busca palabras completas en título,
+  resumen y palabras clave. La exclusión aparece en el PRISMA y en Métodos con los términos usados.
+- **Artículos clave por DOI** (paso 2, plegado): para cada DOI indica si está en los archivos cargados, si llega
+  al corpus analizado y, si no, qué criterio lo excluyó. El resultado va a Métodos (exhaustividad de la búsqueda)
+  y a la hoja `key_articles` del material suplementario.
+- Ambas opciones se guardan en la configuración y en el proyecto, y se restauran al abrirlo.
+
 ### Ayuda opcional para construir la ecuación de búsqueda
 
 - Antes del paso 1, un panel plegado («¿Aún no tiene su ecuación de búsqueda?») genera las ecuaciones de Scopus y
