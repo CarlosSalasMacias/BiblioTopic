@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BiblioTopic</title>
 <meta name="description" content="Bibliometría, LDA, BERTopic y HJ-Biplot sobre corpus de Web of Science y Scopus, con borrador de Métodos y Resultados.">
-<link rel="stylesheet" href="css/style.css?v=20261140">
+<link rel="stylesheet" href="css/style.css?v=20261141">
 </head>
 <body>
 <header>
@@ -123,6 +123,29 @@
       </div>
       <p id="period-note" class="hint"></p>
     </fieldset>
+    <details class="review" id="rv-off">
+      <summary>Revisar si se colaron registros de otro tema (opcional)</summary>
+      <p class="hint">BiblioTopic agrupa los registros cargados según sus títulos y palabras clave. Si un grupo no
+        corresponde a su tema (por ejemplo, metales pesados en suelos cuando estudia el heavy metal como música),
+        pulse sus palabras para excluir los registros que las contienen. La exclusión queda en el diagrama PRISMA
+        y en Métodos.</p>
+      <button type="button" id="b-groups">Ver grupos temáticos</button>
+      <div id="rv-groups" class="rv-groups"></div>
+      <label class="rv-excl">Excluir los registros que contengan (en título, resumen o palabras clave)
+        <input type="text" id="o-excl" placeholder="p. ej., cadmium, soil*, contamina*"></label>
+      <p id="rv-excl-note" class="hint"></p>
+      <details id="rv-excl-list" hidden><summary>Ver los registros que se excluirían</summary>
+        <ol id="rv-excl-titles" class="hint"></ol></details>
+    </details>
+    <details class="review" id="rv-key">
+      <summary>Comprobar artículos clave por DOI (opcional)</summary>
+      <p class="hint">Escriba los DOI de 5 a 10 artículos que su búsqueda debería recuperar, uno por línea.
+        BiblioTopic indica si cada uno está en los archivos cargados y si llega al corpus que se analiza. El
+        resultado se incluye en Métodos y en el material suplementario.</p>
+      <textarea id="o-dois" rows="4" placeholder="10.1016/j.example.2020.01.001"></textarea>
+      <button type="button" id="b-keycheck">Comprobar</button>
+      <div id="rv-key-out"></div>
+    </details>
     <div class="profile-row">
       <label>Perfil
         <select id="o-profile">
@@ -319,6 +342,6 @@
 <footer class="wrap">BiblioTopic · código abierto en
   <a href="https://github.com/CarlosSalasMacias/BiblioTopic">GitHub</a> · Diseñado por <a href="https://orcid.org/0000-0002-1641-1571">Carlos Salas-Macías</a> &amp;
   <a href="https://orcid.org/0000-0002-9555-0392">Karime Montes-Escobar</a></footer>
-<script type="module" src="js/app.js?v=20261140"></script>
+<script type="module" src="js/app.js?v=20261141"></script>
 </body>
 </html>

@@ -405,8 +405,51 @@ def suggest_start_year(year_counts, min_share=0.01, min_docs=2):
     return min(start, ys[-1])
 
 
+def term_pattern(terms):
+    """Expresión regular para términos de exclusión: sin distinguir mayúsculas, palabra completa, `*` al final
+    cubre variantes (soil* = soil, soils) y las frases admiten cualquier espacio entre palabras."""
+    alts = []
+    for t in terms or []:
+        t = re.sub(r"[\"“”(){}\[\]]", " ", str(t)).strip().lower()
+        if not t:
+            continue
+        trunc = t.endswith("*")
+        t = t.rstrip("*").strip()
+        if not t:
+            continue
+        body = r"\s+".join(re.escape(w).replace(r"\*", r"\w*") for w in t.split())
+        alts.append(r"\b" + body + (r"\w*" if trunc else r"\b"))
+    return re.compile("|".join(alts)) if alts else None
+
+
+def _topic_text(d: pd.DataFrame) -> pd.Series:
+    cols = [c for c in ("TI", "AB", "DE", "ID") if c in d]
+    return d[cols].fillna("").astype(str).agg(" ".join, axis=1).str.lower()
+
+
+def match_terms(d: pd.DataFrame, terms) -> pd.Series:
+    """Registros cuyo título, resumen o palabras clave contienen alguno de los términos."""
+    pat = term_pattern(terms)
+    if pat is None:
+        return pd.Series(False, index=d.index)
+    return _topic_text(d).str.contains(pat)
+
+
+def doi_list(text_or_list):
+    """DOI normalizados a partir de texto libre (uno por línea, con o sin https://doi.org/ o «doi:»)."""
+    items = text_or_list if isinstance(text_or_list, (list, tuple)) else re.split(r"[\s,;]+", str(text_or_list or ""))
+    out = []
+    for x in items:
+        x = str(x).strip().lower()
+        x = re.sub(r"^(https?://(dx\.)?doi\.org/|doi:\s*)", "", x).rstrip(".")
+        if x.startswith("10.") and x not in out:
+            out.append(x)
+    return out
+
+
 def apply_filters(df: pd.DataFrame, year_min=None, year_max=None, doc_types=None, languages=None,
-                  keep_unknown_type=True, keep_unknown_language=True, keep_unknown_year=True):
+                  keep_unknown_type=True, keep_unknown_language=True, keep_unknown_year=True,
+                  exclude_terms=None):
     """Criterios de elegibilidad en dos niveles; ningún registro se descarta por un campo ausente.
 
     1) Corpus bibliométrico: registros que cumplen año, tipo de documento e idioma. Para cada criterio hay tres
@@ -443,6 +486,10 @@ def apply_filters(df: pd.DataFrame, year_min=None, year_max=None, doc_types=None
                           "kept" if keep_unknown else "excluded"))
         drop = bad if keep_unknown else (bad | ~known)
         d = d[~drop]
+    if exclude_terms:  # registros de otro tema, identificados por términos que elige el usuario
+        off = match_terms(d, exclude_terms)
+        steps.append(("Off-topic (exclusion terms)", int(off.sum()), "excluded"))
+        d = d[~off]
     dfb = d.reset_index(drop=True)
     words = dfb["AB"].fillna("").str.split().str.len().fillna(0)
     no_ab = words == 0

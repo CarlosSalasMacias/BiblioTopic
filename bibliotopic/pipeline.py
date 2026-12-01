@@ -55,7 +55,7 @@ BASE = dict(
     search_scopus="", search_wos="", search_date="", wos_indexes=[],
     export_tiff=True, cluster_shape="hull", composite=True, palette="auto", palette_variant=None,
     stab_subsample=0.0, mcs_sensitivity=True, trend_min_docs_sensitivity=30, trend_terms="hot_cold",
-    first_period_min_docs=None,
+    first_period_min_docs=None, exclude_terms=[], key_dois=[],
 )
 
 # Perfiles. «publication» es el valor por defecto y está pensado para artículos en revistas Q1.
@@ -291,6 +291,101 @@ class Session:
                             if r["Unknown"]} for f in ("LA", "DT")},
         }
 
+    # ------------------------------------------------- revisión opcional del corpus cargado
+    def topic_groups(self, query_terms=(), k=8, seed=42):
+        """Grupos temáticos del corpus cargado (TF-IDF de título y palabras clave + k-medias), para detectar
+        registros de otro tema. Los términos de la búsqueda se omiten porque aparecen en todos los grupos."""
+        from sklearn.cluster import KMeans
+        from sklearn.feature_extraction.text import TfidfVectorizer
+        m = self.merged
+        txt = m[[c_ for c_ in ("TI", "DE", "ID") if c_ in m]].fillna("").astype(str).agg(" ".join, axis=1).str.lower()
+        qwords = {w for t in (query_terms or []) for w in re.findall(r"[a-z]+", str(t).lower()) if len(w) > 2}
+        n = len(m)
+        if n < 30:
+            return {"groups": [], "n": n}
+        from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
+        vec = TfidfVectorizer(stop_words=list(ENGLISH_STOP_WORDS | qwords), min_df=3, max_df=0.5,
+                              max_features=5000, token_pattern=r"(?u)\b[a-z][a-z\-]{2,}\b")
+        try:
+            X = vec.fit_transform(txt)
+        except ValueError:
+            return {"groups": [], "n": n}
+        k = int(max(2, min(k, n // 15)))
+        km = KMeans(n_clusters=k, n_init=3, random_state=int(seed)).fit(X)
+        voc = np.array(vec.get_feature_names_out())
+        out = []
+        for g in range(k):
+            idx = np.where(km.labels_ == g)[0]
+            if not len(idx):
+                continue
+            top = voc[np.argsort(-km.cluster_centers_[g])[:10]].tolist()
+            d2 = np.asarray(X[idx].dot(km.cluster_centers_[g])).ravel()  # los más representativos del grupo
+            ex = m["TI"].iloc[idx[np.argsort(-d2)[:4]]].fillna("").tolist()
+            out.append({"size": int(len(idx)), "share": round(100 * len(idx) / n, 1), "terms": top, "titles": ex})
+        out.sort(key=lambda r: -r["size"])
+        return {"groups": out, "n": n}
+
+    def exclusion_preview(self, terms, key_dois=None):
+        """Cuántos registros (y cuáles) excluirían los términos, y si alguno es un artículo clave."""
+        m = self.merged
+        hit = bio.match_terms(m, terms)
+        keys = set(bio.doi_list(key_dois or []))
+        doi_hit = [d for d in m.loc[hit, "DI"].fillna("") for d in re.split(r"[;\s]+", d) if d in keys]
+        return {"n": int(hit.sum()), "of": len(m), "titles": m.loc[hit, "TI"].fillna("").head(25).tolist(),
+                "key_hit": sorted(set(doi_hit))}
+
+    def check_key_dois(self, dois, cfg=None):
+        """Comprueba si cada artículo clave (DOI) fue recuperado por la búsqueda y si llega al corpus analizado;
+        si no llega, indica el criterio que lo excluyó."""
+        c = resolve_config(cfg) if cfg is not None else (getattr(self, "cfg", None) or resolve_config({"config_version": 2}))
+        dois = bio.doi_list(dois)
+        if not dois:
+            return None
+        m = self.merged
+        di = m["DI"].fillna("").map(lambda x: [y for y in re.split(r"[;\s]+", x) if y])
+        where = {}
+        for i, lst in di.items():
+            for y in lst:
+                where.setdefault(y, i)
+        dfb, dfm, _ = bio.apply_filters(
+            m, c.get("year_min"), c.get("year_max"), c.get("doc_types"), c.get("languages"),
+            keep_unknown_type=c.get("keep_unknown_type", True), keep_unknown_language=c.get("keep_unknown_language", True),
+            keep_unknown_year=c.get("keep_unknown_year", True), exclude_terms=c.get("exclude_terms") or None)
+        in_b = {y for x in dfb["DI"].fillna("") for y in re.split(r"[;\s]+", x) if y}
+        in_m = {y for x in dfm["DI"].fillna("") for y in re.split(r"[;\s]+", x) if y}
+        rows = []
+        for d in dois:
+            if d not in where:
+                st, why = "Not retrieved", "Not in the loaded files"
+            elif d in in_m:
+                st, why = "Included", ""
+            elif d in in_b:
+                st, why = "Bibliometrics only", "No abstract (or abstract too short) for topic modelling"
+            else:
+                r = m.loc[where[d]]
+                why = self._exclusion_reason(r, c)
+                st = "Excluded"
+            rows.append({"DOI": d, "Status": st, "Reason": why,
+                         "Title": str(m.loc[where[d], "TI"]) if d in where else ""})
+        tab = pd.DataFrame(rows)
+        return {"table": tab, "n": len(dois), "retrieved": int((tab["Status"] != "Not retrieved").sum()),
+                "included": int(tab["Status"].isin(["Included", "Bibliometrics only"]).sum())}
+
+    @staticmethod
+    def _exclusion_reason(r, c):
+        one = pd.DataFrame([r])
+        py_ = r.get("PY")
+        if pd.notna(py_) and ((c.get("year_min") and py_ < c["year_min"]) or (c.get("year_max") and py_ > c["year_max"])):
+            return f"Publication year {int(py_)} outside the analysis period"
+        for f_, sel, nm in (("DT", c.get("doc_types"), "document type"), ("LA", c.get("languages"), "language")):
+            if sel and bio._known(one[f_]).iloc[0] and not bio._eligible(one[f_], f_, sel).iloc[0]:
+                return f"Non-eligible {nm} ({r.get(f_)})"
+        if c.get("exclude_terms") and bio.match_terms(one, c["exclude_terms"]).iloc[0]:
+            return "Matched an off-topic exclusion term"
+        if pd.isna(py_) and not c.get("keep_unknown_year", True):
+            return "Year not available"
+        return "Missing document type or language (excluded by option)"
+
     # ------------------------------------------------------------ paleta de colores
     def palette_choice(self, cfg) -> dict:
         """Paleta efectiva: automática (según las ecuaciones/términos de búsqueda y las palabras clave más
@@ -393,7 +488,8 @@ class Session:
         dfb, dfm, self.excl_steps = bio.apply_filters(
             self.merged, c["year_min"], c["year_max"], c["doc_types"], c["languages"],
             keep_unknown_type=c["keep_unknown_type"], keep_unknown_language=c["keep_unknown_language"],
-            keep_unknown_year=c["keep_unknown_year"])
+            keep_unknown_year=c["keep_unknown_year"], exclude_terms=c.get("exclude_terms") or None)
+        self.key_check = self.check_key_dois(c.get("key_dois"), c) if c.get("key_dois") else None
         # idioma y tipo de documento: elegible / no elegible / sin dato, por base de origen
         self.field_status = {f: bio.status_by_db(self.merged, f, sel)
                              for f, sel in (("LA", c["languages"]), ("DT", c["doc_types"]))}
@@ -729,6 +825,8 @@ class Session:
         T["T1_main_information"] = pd.DataFrame(list(info.items()), columns=["Description", "Results"])
         ap = biblio.annual_production(dfby)
         T["annual_production"] = ap
+        if getattr(self, "key_check", None):
+            T["key_articles"] = self.key_check["table"]
         X.update(info=info, ap=ap)
 
         if self.on("biblio"):

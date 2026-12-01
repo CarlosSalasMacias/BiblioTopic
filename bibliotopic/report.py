@@ -519,7 +519,10 @@ def _build(R, path, meta, sections=None, order=None):
         W.p(*[x if not isinstance(x, tuple) or x[1] else x[0] for x in parts])
 
         W.h(f"2.{next(s)}. Depuración y fusión del corpus", 2)
-        es = {"Non-eligible document type": "registros de otros tipos de documento",
+        _xt = cfg.get("exclude_terms") or []
+        es = {"Off-topic (exclusion terms)": "registros de otro tema identificados por términos de exclusión en el "
+              "título, el resumen o las palabras clave (" + ", ".join(_xt) + ")",
+              "Non-eligible document type": "registros de otros tipos de documento",
               "Non-eligible language": "registros en otros idiomas",
               "Document type not available": "registros sin tipo de documento informado",
               "Language not available": "registros sin idioma informado",
@@ -584,7 +587,13 @@ def _build(R, path, meta, sections=None, order=None):
                "bibliométricos" if mod_txt else "")
             + f", por lo que el corpus de modelado quedó integrado por {f(n, 0)} documentos publicados entre "
             f"{py.min()} y {py.max()}. "
-            + f"El proceso se resume en un diagrama de flujo adaptado de PRISMA 2020 {cite('page')}{ref('prisma')}.")
+            + f"El proceso se resume en un diagrama de flujo adaptado de PRISMA 2020 {cite('page')}{ref('prisma')}."
+            + (lambda kc: "" if not kc else
+               f" Para valorar la exhaustividad de la búsqueda se usó un conjunto de {f(kc['n'], 0)} artículos de "
+               f"referencia, definidos de antemano por los autores e identificados por su DOI: la búsqueda recuperó "
+               f"{f(kc['retrieved'], 0)} de ellos y {f(kc['included'], 0)} permanecieron en el corpus analizado "
+               "tras aplicar los criterios de elegibilidad (detalle en el material suplementario).")(
+                getattr(R, "key_check", None)))
 
         if R.on("biblio") or R.has_countries or X.get("kw_field"):
             W.h(f"2.{next(s)}. Análisis bibliométrico", 2)

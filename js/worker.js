@@ -278,7 +278,7 @@ class LdaPool {
     });
     const tries = [];
     for (let i = 0; i < this.n; i++) {
-      tries.push(boot(new Worker(new URL("./lda_worker.js?v=20261140", import.meta.url), { type: "module" })));
+      tries.push(boot(new Worker(new URL("./lda_worker.js?v=20261141", import.meta.url), { type: "module" })));
     }
     const res = await Promise.allSettled(tries);
     this.workers = res.filter((r) => r.status === "fulfilled").map((r) => r.value);
@@ -629,6 +629,22 @@ self.onmessage = async (ev) => {
     else if (cmd === "save_project") await saveProject();
     else if (cmd === "open_project") await openProject(ev.data.data);
     else if (cmd === "resume_checkpoint") await resumeCheckpoint(ev.data.data);
+    else if (cmd === "topic_groups") {
+      const out = await callPy("json.dumps(S.topic_groups(json.loads(_q)), ensure_ascii=False, default=str)",
+        { _q: JSON.stringify(ev.data.query_terms || []) });
+      post("topic_groups", { result: JSON.parse(out) });
+    } else if (cmd === "excl_preview") {
+      const out = await callPy("json.dumps(S.exclusion_preview(json.loads(_t), json.loads(_d)), ensure_ascii=False, default=str)",
+        { _t: JSON.stringify(ev.data.terms || []), _d: JSON.stringify(ev.data.dois || []) });
+      post("excl_preview", { result: JSON.parse(out) });
+    } else if (cmd === "key_check") {
+      const out = await callPy(`
+_kc = S.check_key_dois(json.loads(_cfg)["key_dois"], json.loads(_cfg))
+json.dumps(None if _kc is None else {**{k: v for k, v in _kc.items() if k != "table"},
+           "rows": _kc["table"].to_dict(orient="records")}, ensure_ascii=False, default=str)`,
+        { _cfg: JSON.stringify(ev.data.cfg) });
+      post("key_check", { result: JSON.parse(out) });
+    }
     else if (cmd === "val_sheet") await validationSheet();
     else if (cmd === "val_load") await validationLoad(ev.data.files);
     else if (cmd === "ai_context") await aiContext();

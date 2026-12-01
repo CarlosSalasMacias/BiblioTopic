@@ -1,6 +1,6 @@
 // BiblioTopic — interfaz (hilo principal). El trabajo pesado ocurre en js/worker.js.
 const $ = (id) => document.getElementById(id);
-const worker = new Worker(new URL("./worker.js?v=20261140", import.meta.url), { type: "module" });
+const worker = new Worker(new URL("./worker.js?v=20261141", import.meta.url), { type: "module" });
 const state = { analyses: {}, sections: {}, summary: null, labels: null, busy: false, aiLabels: false, aiModel: "" };
 
 const DEPENDS = { compare: ["lda", "bertopic"], inference: ["compare", "lda", "bertopic"], strategic: ["lda"],
@@ -216,6 +216,7 @@ function showSummary(s) {
 // Periodo de análisis: barras de registros por año, año de inicio sugerido (producción continua) y recuento de
 // los registros que quedan dentro y fuera del periodo elegido. El filtro se aplica a todos los análisis.
 function setupPeriod(s) {
+  $("rv-groups").innerHTML = ""; $("rv-key-out").innerHTML = "";  // nuevo corpus: la revisión anterior ya no vale
   const yc = Object.fromEntries(Object.entries(s.year_counts || {}).map(([y, n]) => [+y, n]));
   const years = Object.keys(yc).map(Number);
   if (!years.length) { $("period-box").hidden = true; return; }
@@ -465,6 +466,8 @@ function applyCfg(c) {
   if (Array.isArray(c.extra_stopwords)) $("o-sw").value = c.extra_stopwords.join(", ");
   if ("bert_nr_topics" in c) $("o-bnr").value = c.bert_nr_topics === "lda" ? "lda" : "auto";
   if ("mcs_sensitivity" in c) $("o-mcssens").checked = !!c.mcs_sensitivity;
+  if (Array.isArray(c.exclude_terms)) { $("o-excl").value = c.exclude_terms.join(", "); if (c.exclude_terms.length) { $("rv-off").open = true; requestExclPreview(); } }
+  if (Array.isArray(c.key_dois)) { $("o-dois").value = c.key_dois.join("\n"); if (c.key_dois.length) $("rv-key").open = true; }
   if ("keep_unknown_year" in c) $("o-unk-year").checked = !c.keep_unknown_year;
   const setChips = (id, vals, keepUnk) => {
     $(id).querySelectorAll("input").forEach((i) => {
@@ -503,6 +506,7 @@ function buildCfg() {
     n_stab_lda: num("o-slda"), n_stab_bert: num("o-sbert"), stab_subsample: num("o-stabsub") || 0,
     mcs_sensitivity: $("o-mcssens").checked, trend_terms: $("o-trendterms").value,
     trend_min_docs_sensitivity: num("o-trendsens") || 0, first_period_min_docs: num("o-pfirst") || null,
+    exclude_terms: csv($("o-excl").value), key_dois: $("o-dois").value.split(/[\s,;]+/).map((x) => x.trim()).filter(Boolean),
     n_boot: Math.min(num("o-boot"), 5000), boot_method: $("o-bootm").value, n_perm: num("o-perm"),
     tau_strong: num("o-tau"), tau_partial: num("o-taup"), trend_test: $("o-trend").value,
     period_mode: $("o-pmode").value, period_width: num("o-pw"), n_periods: num("o-np"), custom_periods: $("o-pcustom").value,
@@ -733,7 +737,7 @@ $("b-ai-translate").onclick = async () => {
   busy(true);
   toast("Traduciendo los nombres al inglés…", 15000);
   try {
-    const ai = await import("./ai.js?v=20261140");
+    const ai = await import("./ai.js?v=20261141");
     const out = await ai.translateLabels(key, inputs.map((i) => i.value), $("m-topic").value.trim());
     out.forEach((t, i) => { if (inputs[i] && t) { setFull(inputs[i].closest(".lrow"), t); inputs[i].closest(".lrow").classList.remove("es"); } });
     state.aiLabels = true;
@@ -752,7 +756,7 @@ $("b-ai-short").onclick = async () => {
   busy(true);
   toast("Pidiendo nombres cortos a Claude…", 15000);
   try {
-    const ai = await import("./ai.js?v=20261140");
+    const ai = await import("./ai.js?v=20261141");
     const out = await ai.shortenLabels(key, rows.map((r) => r.querySelector("input.full").value), $("m-topic").value.trim());
     out.forEach((t, i) => {
       const sh = rows[i] && rows[i].querySelector("input.short");
@@ -773,7 +777,7 @@ $("b-ai-labels").onclick = async () => {
   busy(true);
   toast("Pidiendo propuestas de nombres a Claude…", 15000);
   try {
-    const ai = await import("./ai.js?v=20261140");
+    const ai = await import("./ai.js?v=20261141");
     const ctx = await getContext();
     const out = await ai.suggestLabels(key, ctx, $("m-topic").value.trim());
     const byId = Object.fromEntries(out.map((t) => [t.id, t]));
@@ -800,7 +804,7 @@ $("b-ai-disc").onclick = async () => {
   out.hidden = false;
   out.textContent = "Redactando la Discusión (puede tardar 1–3 minutos)…";
   try {
-    const ai = await import("./ai.js?v=20261140");
+    const ai = await import("./ai.js?v=20261141");
     const ctx = await getContext();
     const meta = { topic_name: $("m-topic").value.trim() };
     const text = await ai.draftDiscussion(key, ctx, meta, (snap) => { out.textContent = snap; });
@@ -860,7 +864,7 @@ $("b-ai-titles").onclick = async () => {
   busy(true);
   toast("Pidiendo propuestas de título a Claude…", 15000);
   try {
-    const ai = await import("./ai.js?v=20261140");
+    const ai = await import("./ai.js?v=20261141");
     const ctx = await getContext();
     const out = await ai.suggestTitles(key, ctx, titleMeta());
     state.aiModel = ai.MODEL;
@@ -977,6 +981,15 @@ worker.onmessage = ({ data: m }) => {
     case "warn":
       toast(m.msg, 9000);
       break;
+    case "topic_groups":
+      showGroups(m.result);
+      break;
+    case "excl_preview":
+      showExclPreview(m.result);
+      break;
+    case "key_check":
+      showKeyCheck(m.result);
+      break;
     case "project":
       if (m.partial) {
         if (!RUN.timer) runClockStart();
@@ -1047,7 +1060,7 @@ worker.postMessage({ cmd: "init" });
 
 // ------------------------------------------------------------------ ayuda: ecuación de búsqueda (opcional, sin IA)
 (async () => {
-  const Q = await import("./query.js?v=20261140");
+  const Q = await import("./query.js?v=20261141");
   const box = $("qb-concepts");
   const EXAMPLES = ['p. ej.: coffee, "coffea arabica", "coffea canephora"', 'p. ej.: "climate change", "global warming", drought*'];
   function addRow() {
@@ -1102,3 +1115,76 @@ worker.postMessage({ cmd: "init" });
     toast("Ecuaciones copiadas a «Estrategia de búsqueda» (paso 1). Anote también la fecha en que haga la búsqueda.", 9000);
   };
 })();
+
+// ------------------------------------------------------------------ revisión opcional del corpus cargado
+function showGroups(r) {
+  $("b-groups").disabled = false;
+  const box = $("rv-groups");
+  if (!r.groups || !r.groups.length) { box.innerHTML = '<p class="hint">El corpus es demasiado pequeño para agruparlo.</p>'; return; }
+  const sel = new Set(csv($("o-excl").value).map((x) => x.toLowerCase()));
+  box.innerHTML = r.groups.map((g, i) => `<div class="rv-group"><b>Grupo ${i + 1}</b> · ${g.size.toLocaleString()} registros (${g.share} %)
+      <div class="terms">${g.terms.map((t) => `<button type="button" class="${sel.has(t) ? "on" : ""}" data-t="${escH(t)}" title="Excluir los registros que contienen «${escH(t)}»">${escH(t)}</button>`).join("")}</div>
+      <ul>${g.titles.map((t) => `<li>${escH(t)}</li>`).join("")}</ul></div>`).join("")
+    + '<p class="hint">Las palabras de la búsqueda no se muestran porque aparecen en todos los grupos. Pulse una palabra para añadirla a la lista de exclusión (o quitarla).</p>';
+  box.querySelectorAll(".terms button").forEach((b) => {
+    b.onclick = () => {
+      const t = b.dataset.t;
+      let cur = csv($("o-excl").value);
+      cur = cur.some((x) => x.toLowerCase() === t) ? cur.filter((x) => x.toLowerCase() !== t) : [...cur, t];
+      $("o-excl").value = cur.join(", ");
+      box.querySelectorAll(`button[data-t="${CSS.escape(t)}"]`).forEach((x) => x.classList.toggle("on"));
+      requestExclPreview();
+    };
+  });
+}
+$("b-groups").onclick = () => {
+  if (!state.loaded) return toast("Primero cargue los archivos.");
+  $("b-groups").disabled = true;
+  $("rv-groups").innerHTML = '<p class="hint">Agrupando los registros…</p>';
+  worker.postMessage({ cmd: "topic_groups", query_terms: csv($("o-q").value) });
+};
+let exclTimer = null;
+function requestExclPreview() {
+  clearTimeout(exclTimer);
+  exclTimer = setTimeout(() => {
+    const terms = csv($("o-excl").value);
+    if (!terms.length) { $("rv-excl-note").textContent = ""; $("rv-excl-list").hidden = true; requestEstimate(); return; }
+    if (state.loaded) worker.postMessage({ cmd: "excl_preview", terms, dois: buildCfg().key_dois });
+    requestEstimate();
+  }, 400);
+}
+$("o-excl").addEventListener("input", requestExclPreview);
+function showExclPreview(r) {
+  $("rv-excl-note").innerHTML = `Se excluirían <b>${r.n.toLocaleString()}</b> de ${r.of.toLocaleString()} registros.`
+    + (r.key_hit.length ? ` <b class="bad">Atención:</b> entre ellos hay ${r.key_hit.length} de sus artículos clave (${r.key_hit.map(escH).join(", ")}); revise los términos.` : "");
+  $("rv-excl-list").hidden = !r.n;
+  $("rv-excl-titles").innerHTML = r.titles.map((t) => `<li>${escH(t)}</li>`).join("")
+    + (r.n > r.titles.length ? `<li>… y ${(r.n - r.titles.length).toLocaleString()} más</li>` : "");
+}
+$("b-keycheck").onclick = () => {
+  if (!state.loaded) return toast("Primero cargue los archivos.");
+  const cfg = buildCfg();
+  if (!cfg.key_dois.length) return toast("Escriba al menos un DOI.");
+  $("rv-key-out").innerHTML = '<p class="hint">Comprobando…</p>';
+  worker.postMessage({ cmd: "key_check", cfg });
+};
+const KEY_ES = { "Included": ["En el corpus analizado", "ok"], "Bibliometrics only": ["Solo en la bibliometría (sin resumen)", "mid"],
+  "Excluded": ["Excluido por un criterio", "bad"], "Not retrieved": ["No recuperado por la búsqueda", "bad"] };
+const reasonEs = (r) => r.replace(/^Publication year (\d+) outside the analysis period$/, "año $1 fuera del periodo de análisis")
+  .replace(/^Non-eligible document type \((.*)\)$/, "tipo de documento no elegible ($1)")
+  .replace(/^Non-eligible language \((.*)\)$/, "idioma no elegible ($1)")
+  .replace("Matched an off-topic exclusion term", "contiene un término de exclusión")
+  .replace("Not in the loaded files", "no está en los archivos cargados")
+  .replace("No abstract (or abstract too short) for topic modelling", "sin resumen suficiente para el modelado de temas")
+  .replace("Year not available", "sin año de publicación")
+  .replace("Missing document type or language (excluded by option)", "sin tipo de documento o idioma (excluido por opción)");
+function showKeyCheck(r) {
+  if (!r) { $("rv-key-out").innerHTML = '<p class="hint">No se reconoció ningún DOI (deben empezar por «10.»).</p>'; return; }
+  $("rv-key-out").innerHTML = `<p><b>${r.retrieved} de ${r.n}</b> artículos clave están en los archivos cargados y
+      <b>${r.included}</b> llegan al corpus que se analiza.</p>
+    <table class="rv-table"><tr><th>DOI</th><th>Resultado</th><th>Título / motivo</th></tr>${r.rows.map((x) => {
+      const [lab, cls] = KEY_ES[x.Status] || [x.Status, ""];
+      return `<tr><td>${escH(x.DOI)}</td><td class="${cls}">${lab}</td><td>${escH(x.Title || "")}${x.Reason ? `<br><i>${escH(reasonEs(x.Reason))}</i>` : ""}</td></tr>`;
+    }).join("")}</table>`
+    + (r.retrieved < r.n ? '<p class="hint">Si falta alguno, revise su ecuación: mire con qué palabras aparece en su título y resumen y añádalas.</p>' : "");
+}
