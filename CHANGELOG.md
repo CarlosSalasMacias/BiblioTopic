@@ -4,6 +4,15 @@
 
 Cambios posteriores a la 2.0.0, a partir de las observaciones de árbitros. `run_config.json` registra la versión con la que se ejecutó cada análisis.
 
+### Ayuda opcional para construir la ecuación de búsqueda
+
+- Antes del paso 1, un panel plegado («¿Aún no tiene su ecuación de búsqueda?») genera las ecuaciones de Scopus y
+  Web of Science a partir de conceptos y sus sinónimos, sin IA: OR dentro de cada concepto, AND entre conceptos,
+  frases entre comillas, truncamiento con `*`, periodo, tipo de documento e idioma. Para palabras con otro
+  significado (p. ej., *heavy metal* como música frente a metales pesados), exige que aparezcan cerca de palabras
+  de contexto (`W/3` en Scopus, `NEAR/3` en WoS); el resto del concepto se busca sin esa condición. Un botón copia
+  las ecuaciones a «Estrategia de búsqueda». Quien ya tiene sus archivos no necesita abrirlo.
+
 ### Periodo de análisis
 
 - Tras cargar y fusionar los archivos, un bloque visible «Periodo de análisis» (antes «Año desde/hasta» estaba oculto en

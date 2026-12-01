@@ -1,6 +1,6 @@
 // BiblioTopic — interfaz (hilo principal). El trabajo pesado ocurre en js/worker.js.
 const $ = (id) => document.getElementById(id);
-const worker = new Worker(new URL("./worker.js?v=20261138", import.meta.url), { type: "module" });
+const worker = new Worker(new URL("./worker.js?v=20261140", import.meta.url), { type: "module" });
 const state = { analyses: {}, sections: {}, summary: null, labels: null, busy: false, aiLabels: false, aiModel: "" };
 
 const DEPENDS = { compare: ["lda", "bertopic"], inference: ["compare", "lda", "bertopic"], strategic: ["lda"],
@@ -733,7 +733,7 @@ $("b-ai-translate").onclick = async () => {
   busy(true);
   toast("Traduciendo los nombres al inglés…", 15000);
   try {
-    const ai = await import("./ai.js?v=20261138");
+    const ai = await import("./ai.js?v=20261140");
     const out = await ai.translateLabels(key, inputs.map((i) => i.value), $("m-topic").value.trim());
     out.forEach((t, i) => { if (inputs[i] && t) { setFull(inputs[i].closest(".lrow"), t); inputs[i].closest(".lrow").classList.remove("es"); } });
     state.aiLabels = true;
@@ -752,7 +752,7 @@ $("b-ai-short").onclick = async () => {
   busy(true);
   toast("Pidiendo nombres cortos a Claude…", 15000);
   try {
-    const ai = await import("./ai.js?v=20261138");
+    const ai = await import("./ai.js?v=20261140");
     const out = await ai.shortenLabels(key, rows.map((r) => r.querySelector("input.full").value), $("m-topic").value.trim());
     out.forEach((t, i) => {
       const sh = rows[i] && rows[i].querySelector("input.short");
@@ -773,7 +773,7 @@ $("b-ai-labels").onclick = async () => {
   busy(true);
   toast("Pidiendo propuestas de nombres a Claude…", 15000);
   try {
-    const ai = await import("./ai.js?v=20261138");
+    const ai = await import("./ai.js?v=20261140");
     const ctx = await getContext();
     const out = await ai.suggestLabels(key, ctx, $("m-topic").value.trim());
     const byId = Object.fromEntries(out.map((t) => [t.id, t]));
@@ -800,7 +800,7 @@ $("b-ai-disc").onclick = async () => {
   out.hidden = false;
   out.textContent = "Redactando la Discusión (puede tardar 1–3 minutos)…";
   try {
-    const ai = await import("./ai.js?v=20261138");
+    const ai = await import("./ai.js?v=20261140");
     const ctx = await getContext();
     const meta = { topic_name: $("m-topic").value.trim() };
     const text = await ai.draftDiscussion(key, ctx, meta, (snap) => { out.textContent = snap; });
@@ -860,7 +860,7 @@ $("b-ai-titles").onclick = async () => {
   busy(true);
   toast("Pidiendo propuestas de título a Claude…", 15000);
   try {
-    const ai = await import("./ai.js?v=20261138");
+    const ai = await import("./ai.js?v=20261140");
     const ctx = await getContext();
     const out = await ai.suggestTitles(key, ctx, titleMeta());
     state.aiModel = ai.MODEL;
@@ -1044,3 +1044,61 @@ worker.onerror = (e) => {
   console.error(e);
 };
 worker.postMessage({ cmd: "init" });
+
+// ------------------------------------------------------------------ ayuda: ecuación de búsqueda (opcional, sin IA)
+(async () => {
+  const Q = await import("./query.js?v=20261140");
+  const box = $("qb-concepts");
+  const EXAMPLES = ['p. ej.: coffee, "coffea arabica", "coffea canephora"', 'p. ej.: "climate change", "global warming", drought*'];
+  function addRow() {
+    const i = box.children.length;
+    if (i >= 5) return;
+    const row = document.createElement("div");
+    row.className = "qb-row";
+    row.innerHTML = `<label>Concepto ${i + 1}<input type="text" class="qb-t" placeholder='${EXAMPLES[i] || "palabras o frases, separadas por comas"}'></label>
+      <button type="button" class="linkish qb-amb">¿Esta palabra tiene otro significado?</button>
+      <div class="qb-ctx" hidden>
+        <label>Palabra con otro significado <input type="text" class="qb-a" placeholder="p. ej., heavy metal"></label>
+        <label>Debe aparecer cerca de alguna de estas palabras
+          <input type="text" class="qb-c" placeholder="p. ej., para «heavy metal» como música: music*, band*, fan*, genre*, song*, lyric*"></label>
+        <span class="hint">Así se evitan los resultados del otro significado (en el ejemplo, metales pesados en
+          suelos). Las demás palabras del concepto se buscan sin esta condición.</span></div>`;
+    row.querySelector(".qb-amb").onclick = (e) => {
+      row.querySelector(".qb-ctx").hidden = false; e.target.hidden = true;
+      const a = row.querySelector(".qb-a");
+      if (!a.value) a.value = (row.querySelector(".qb-t").value.split(",")[0] || "").trim();
+      update();
+    };
+    box.appendChild(row);
+    $("qb-add").hidden = box.children.length >= 5;
+  }
+  function update() {
+    const concepts = [...box.querySelectorAll(".qb-row")].map((r) => ({
+      terms: r.querySelector(".qb-t").value, ambiguous: r.querySelector(".qb-a").value,
+      context: r.querySelector(".qb-c").value }));
+    const q = Q.buildQueries({ concepts, yearFrom: $("qb-y0").value, yearTo: $("qb-y1").value,
+      articlesOnly: $("qb-art").checked, englishOnly: $("qb-en").checked });
+    $("qb-out").hidden = !q.nConcepts;
+    $("qb-scopus").value = q.scopus;
+    $("qb-wos").value = q.wos;
+  }
+  addRow(); addRow();
+  $("qb-add").onclick = () => { addRow(); update(); };
+  $("qb").addEventListener("input", update);
+  $("qb").addEventListener("change", update);
+  $("qb").querySelectorAll("[data-copy]").forEach((b) => {
+    b.onclick = async () => {
+      const t = $(b.dataset.copy);
+      try { await navigator.clipboard.writeText(t.value); } catch (e) { t.select(); document.execCommand("copy"); }
+      toast("Ecuación copiada.");
+    };
+  });
+  $("qb-use").onclick = () => {
+    $("q-scopus").value = $("qb-scopus").value;
+    $("q-wos").value = $("qb-wos").value;
+    for (const id of ["q-scopus", "q-wos"]) $(id).dispatchEvent(new Event("input"));
+    $("qb").open = false;
+    $("s-data").scrollIntoView({ behavior: "smooth" });
+    toast("Ecuaciones copiadas a «Estrategia de búsqueda» (paso 1). Anote también la fecha en que haga la búsqueda.", 9000);
+  };
+})();

@@ -152,3 +152,14 @@ button.ai { border-color: #8C6BB1; color: #8C6BB1; }
 .yr-chart rect.in { fill: var(--accent); }
 .yr-chart rect.out { fill: var(--line); }
 .yr-axis { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; }
+
+.qb summary { font-weight: 600; cursor: pointer; }
+.qb-row { border-left: 3px solid var(--line); padding: 4px 0 4px 10px; margin: 10px 0; }
+.qb-row label { display: block; }
+.qb-row input[type=text] { width: 100%; }
+.qb-row .linkish { background: none; border: 0; padding: 2px 0; color: var(--accent); cursor: pointer; font-size: 13px; }
+.qb-filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 12px 0; }
+.qb-filters input[type=number] { width: 6.5em; }
+.qb-q { display: flex; gap: 8px; align-items: flex-start; }
+.qb-q textarea { flex: 1; font-family: ui-monospace, monospace; font-size: 13px; }
+#qb-out label { display: block; margin: 8px 0; }

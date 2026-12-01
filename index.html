@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BiblioTopic</title>
 <meta name="description" content="Bibliometría, LDA, BERTopic y HJ-Biplot sobre corpus de Web of Science y Scopus, con borrador de Métodos y Resultados.">
-<link rel="stylesheet" href="css/style.css?v=20261138">
+<link rel="stylesheet" href="css/style.css?v=20261140">
 </head>
 <body>
 <header>
@@ -20,6 +20,32 @@
 <main class="wrap">
   <p class="privacy">Todo se ejecuta en su navegador: los archivos no se suben a ningún servidor.
     La primera vez la carga tarda 1–2 minutos.</p>
+
+  <!-- 0. AYUDA OPCIONAL: ECUACIÓN DE BÚSQUEDA -->
+  <details class="card qb" id="qb">
+    <summary>¿Aún no tiene su ecuación de búsqueda? Le ayudamos a construirla</summary>
+    <p class="hint">Escriba los conceptos de su tema. En cada uno, ponga las palabras o frases que lo nombran,
+      separadas por comas; un asterisco cubre variantes (<code>climat*</code> = climate, climatic…).</p>
+    <div id="qb-concepts"></div>
+    <button type="button" id="qb-add" class="small">+ Otro concepto</button>
+    <div class="qb-filters">
+      <label>Años desde <input type="number" id="qb-y0" placeholder="todos"></label>
+      <label>hasta <input type="number" id="qb-y1" placeholder="todos"></label>
+      <label class="chk"><input type="checkbox" id="qb-art" checked> Solo artículos y revisiones</label>
+      <label class="chk"><input type="checkbox" id="qb-en"> Solo en inglés</label>
+    </div>
+    <div id="qb-out" hidden>
+      <label class="wide">Scopus (<em>Advanced document search</em>)
+        <span class="qb-q"><textarea id="qb-scopus" rows="3" readonly></textarea>
+        <button type="button" class="small" data-copy="qb-scopus">Copiar</button></span></label>
+      <label class="wide">Web of Science (<em>Advanced Search</em>)
+        <span class="qb-q"><textarea id="qb-wos" rows="3" readonly></textarea>
+        <button type="button" class="small" data-copy="qb-wos">Copiar</button></span></label>
+      <p class="hint">Pegue cada ecuación en su base, revise los primeros resultados y exporte. Si aparecen artículos
+        de otro tema, use «¿Esta palabra tiene otro significado?» en el concepto que los causa.</p>
+      <button type="button" id="qb-use">Usar estas ecuaciones en el paso 1</button>
+    </div>
+  </details>
 
   <!-- 1. DATOS -->
   <section class="card" id="s-data">
@@ -293,6 +319,6 @@
 <footer class="wrap">BiblioTopic · código abierto en
   <a href="https://github.com/CarlosSalasMacias/BiblioTopic">GitHub</a> · Diseñado por <a href="https://orcid.org/0000-0002-1641-1571">Carlos Salas-Macías</a> &amp;
   <a href="https://orcid.org/0000-0002-9555-0392">Karime Montes-Escobar</a></footer>
-<script type="module" src="js/app.js?v=20261138"></script>
+<script type="module" src="js/app.js?v=20261140"></script>
 </body>
 </html>
