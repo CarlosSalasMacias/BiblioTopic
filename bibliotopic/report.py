@@ -603,6 +603,10 @@ def _build(R, path, meta, sections=None, order=None):
                f"se completaron con los de la exportación CSV de la misma búsqueda ({f(ms['openalex_txt_csv_combined'], 0)} "
                "registros emparejados por título y año), de modo que cada documento de OpenAlex cuenta como un solo "
                "registro identificado. " if ms.get("openalex_txt_csv_combined") else "")
+            + (f"Como OpenAlex da los nombres de autor en orden natural, sin marcar el apellido, "
+               f"{f(ms['openalex_names_harmonized'], 0)} nombres de sus registros se igualaron a la forma de ese mismo "
+               "autor en WoS o Scopus para conservar los apellidos compuestos; en los demás se tomó la última palabra "
+               "como apellido. " if ms.get("openalex_names_harmonized") else "")
             + "Los duplicados se identificaron por coincidencia del DOI o del título normalizado (minúsculas, "
             "sin signos ni tildes) con el mismo año de publicación o uno contiguo, agrupando de forma transitiva "
             "los registros conectados por cualquiera de estas claves; no se unieron por título registros con DOI "
@@ -755,7 +759,8 @@ def _build(R, path, meta, sections=None, order=None):
                 f"({us['n_neighbors']} vecinos, distancia mínima {us['min_dist']}, métrica "
                 f"{'coseno' if us['metric'] == 'cosine' else 'euclídea'}) y los documentos se agruparon con HDBSCAN "
                 f"{cite('campello')} (tamaño mínimo de grupo = {bert.min_cluster_size}"
-                + (", calculado como máx(15; 0.5 % de N)" if not cfg.get("min_cluster_size") else "")
+                + ((", calculado como máx(15; 0.5 % de N)" if R.corpus.n_docs >= 60
+                   else ", calculado como máx(5; N/4) por tratarse de un corpus de menos de 60 documentos") if not cfg.get("min_cluster_size") else "")
                 + f"; min_samples = {getattr(bert, 'min_samples', bert.min_cluster_size)}). Cada tema se describió mediante TF-IDF basado en clases "
                 "(c-TF-IDF) con reducción de palabras frecuentes"
                 + (", sobre el mismo vocabulario usado en LDA" if lda is not None else "") + ". "

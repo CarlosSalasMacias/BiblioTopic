@@ -26,6 +26,17 @@
   recuadro de OpenAlex, cada registro del .txt se completa con el del CSV (título y año) antes de la fusión y
   cuenta una sola vez en PRISMA; Métodos lo indica. Los países de las afiliaciones del .txt («…, BR») se pasan a
   nombre para el análisis por países.
+- **Apellidos compuestos:** cada autor de OpenAlex se compara con los autores de WoS y Scopus del mismo corpus; si
+  una partición de su nombre completo coincide («Gonçalves de Souza Menezes, A»), se usa esa forma. Si no, se
+  mantiene «última palabra + iniciales». Guiones tipográficos (‐) -> «-». Métodos lo indica.
+- **Países sin coma:** los códigos de país se pasan a nombres sin coma («Bolivia», «Venezuela», «Democratic
+  Republic of the Congo») para que no se partan las direcciones.
+- La auditoría «Por archivo» muestra «archivo.txt + archivo.csv» en los registros combinados.
+- **Corpus pequeños** (p. ej., solo OpenAlex): la métrica Arun2010 de selección de K fallaba cuando el vocabulario
+  era menor que K («operands could not be broadcast»); ahora completa con ceros los valores singulares que faltan.
+  BERTopic usa un tamaño mínimo de grupo de máx(5, N/4) por debajo de 60 documentos (Métodos lo indica) y, si
+  HDBSCAN no forma ningún tema, se omite con un aviso y el análisis continúa con LDA.
+- Ante un error, el worker escribe la traza completa de Python en la consola del navegador (diagnóstico).
 - Pruebas con 39 registros reales de OpenAlex (CC0): `tests/test_openalex.py` y `tests/data/openalex_sample.*`.
 
 ## 2.1.0 — Revisión metodológica (2026-11-18)

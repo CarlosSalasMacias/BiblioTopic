@@ -106,3 +106,44 @@ def test_txt_completed_with_csv_of_same_search():
     assert st["duplicates_removed"] == 0 and len(m) == 25
     r = m[m["UT"] == "W2996456259"].iloc[0]
     assert r["AB"].startswith("Biological soil crusts") and r["DI"] == "10.3389/fevo.2019.00482"
+
+
+def test_compound_surnames_taken_from_curated_bases():
+    """Un autor de OpenAlex («Artur Gonçalves de Souza Menezes») toma la forma que tiene en WoS o Scopus
+    («GONCALVES DE SOUZA MENEZES A», «NIKO KAVOURAS EAQ»); guiones tipográficos -> «-»."""
+    t, _ = load("openalex_web.txt")
+    w = t.iloc[:1].copy()
+    w["DB"], w["TI"], w["DI"], w["UT"] = "WoS", "Otro trabajo", "10.1/x", "WOS:1"
+    w["AU"] = "GONCALVES DE SOUZA MENEZES A; NIKO KAVOURAS EAQ"
+    m, st = bio.merge([t, w])[:2]
+    assert st["openalex_names_harmonized"] >= 2
+    assert "GONCALVES DE SOUZA MENEZES A" in m[m["UT"] == "W2996456259"].iloc[0]["AU"]
+    assert m[m["UT"] == "W4406891498"].iloc[0]["AU"].startswith("NIKO KAVOURAS EAQ")
+    assert "TUN-GARRIDO J" in m[m["UT"] == "W2996407785"].iloc[0]["AU"]
+
+
+def test_country_codes_without_commas():
+    from bibliotopic import biblio as bb
+    for code, name in (("BO", "Bolivia"), ("VE", "Venezuela"), ("CD", "DR Congo"), ("EC", "Ecuador")):
+        n = bio._country_name(code)
+        assert "," not in n and bb.countries_in("[X] Univ, " + n) == [name]
+
+
+def test_arun_when_vocabulary_smaller_than_k():
+    """Corpus pequeño (p. ej., solo OpenAlex): con k mayor que el vocabulario, Arun2010 no debe fallar."""
+    import numpy as np
+    from bibliotopic.lda_model import arun
+    r = np.random.default_rng(0)
+    v = arun(r.dirichlet(np.ones(37), 40), r.dirichlet(np.ones(40), 98), r.integers(20, 200, 98).astype(float))
+    assert np.isfinite(v)
+
+
+def test_small_corpus_bertopic_rules():
+    """Corpus pequeño: tamaño mínimo de grupo máx(5, N/4) por debajo de 60 documentos; sin temas, c-TF-IDF vacío
+    en vez de un error de scipy."""
+    import numpy as np
+    import scipy.sparse as sp
+    from bibliotopic.bert_model import auto_min_cluster_size, class_counts, ctfidf
+    assert auto_min_cluster_size(24) == 6 and auto_min_cluster_size(1000) == 15 and auto_min_cluster_size(4000) == 20
+    W, idf = ctfidf(class_counts(sp.csr_matrix(np.ones((4, 7))), np.full(4, -1), []))
+    assert W.shape == (0, 7) and idf.shape == (7,)

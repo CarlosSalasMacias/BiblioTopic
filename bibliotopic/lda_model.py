@@ -82,6 +82,8 @@ def arun(beta, theta, doc_len):  # Arun et al. (2010): menor es mejor
     cm2 = doc_len @ theta
     cm2 = np.sort(cm2 / cm2.sum())[::-1]
     cm1 = np.sort(cm1)[::-1]
+    if len(cm1) < len(cm2):  # vocabulario menor que k: los valores singulares que faltan son cero
+        cm1 = np.concatenate([cm1, np.zeros(len(cm2) - len(cm1))])
     eps = 1e-12
     return float(np.sum(cm1 * np.log((cm1 + eps) / (cm2 + eps))) +
                  np.sum(cm2 * np.log((cm2 + eps) / (cm1 + eps))))

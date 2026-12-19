@@ -189,6 +189,10 @@ def _openalex_fields(df: pd.DataFrame) -> pd.DataFrame:
     is_ids = ids.map(lambda xs: bool(xs) and sum(bool(_OA_ID.match(x)) for x in xs) >= 0.5 * len(xs))
     d.loc[is_ids, "CR"] = ""
     d["LA"] = d["LA"].map(lambda s_: "; ".join(_language_name(x) for x in split_languages(s_)))
+    if "AF" not in d:
+        d["AF"] = ""
+    d["AF"] = d["AF"].where(d["AF"].str.strip() != "",
+                            d["AU"].map(lambda s_: "; ".join(a.strip() for a in s_.split(";") if a.strip())))
     d["AU"] = d["AU"].map(lambda s_: "; ".join(_oa_author(a) for a in s_.split(";") if a.strip()))
     d["UT"] = d["UT"].str.replace(r"^https?://openalex\.org/", "", regex=True).str.strip()
     # Exportación Text (.txt) de la web: «[Autor] Institución, BR» y RP «…, DE». El código final de dos letras
@@ -232,7 +236,14 @@ def _country_name(code: str) -> str:
     try:
         import pycountry
         k = pycountry.countries.get(alpha_2=c.upper())
-        return k.name if k else c
+        if not k:
+            return c
+        # sin comas («Bolivia, Plurinational State of»), que partirían la dirección
+        n = getattr(k, "common_name", None) or k.name
+        if "," in n:  # «Congo, The Democratic Republic of the» -> «Democratic Republic of the Congo»
+            a, b = [x.strip() for x in n.split(",", 1)]
+            n = re.sub(r"^the\s+", "", b + " " + a, flags=re.I)
+        return n
     except Exception:
         return c
 
@@ -316,6 +327,7 @@ def _strip_accents(s: str) -> str:
 def norm_author(a: str) -> str:
     """'Dai, XY' / 'Dai X.Y.' / 'Dai, X.-Y.' -> 'DAI XY'."""
     a = _strip_accents(re.sub(r"\(\d+\)", "", a)).strip().strip(".")
+    a = re.sub(r"[\u2010\u2011\u2012\u2013\u2014\u2212]", "-", a)  # guiones tipográficos -> «-»
     if not a:
         return ""
     if "," in a:
@@ -461,6 +473,8 @@ def combine_openalex(frames: list[pd.DataFrame], fmts: list[str]) -> tuple[list[
         if k not in look.index:
             continue
         n += 1
+        if "FILE" in t.columns and "FILE" in look.columns:
+            t.at[i, "FILE"] = f"{t.at[i, 'FILE']} + {look.at[k, 'FILE']}"
         for col in FIELDS:
             if col in look.columns and col in t.columns and str(t.at[i, col]).strip() in ("", "nan", "None"):
                 v = look.at[k, col]
@@ -469,6 +483,54 @@ def combine_openalex(frames: list[pd.DataFrame], fmts: list[str]) -> tuple[list[
     extra = c[~c["_k"].isin(set(t["_k"]))]
     out = pd.concat([t, extra], ignore_index=True).drop(columns="_k")
     return rest + [out], n
+
+
+def _oa_candidates(full: str) -> list[str]:
+    """Formas «APELLIDO(S) INICIALES» posibles de un nombre en orden natural, del apellido más largo al más corto
+    (las partículas iniciales del apellido se descartan como en WoS: «de Souza Menezes» -> también «SOUZA MENEZES»)."""
+    w = _strip_accents(full).replace(".", " ").split()
+    out = []
+    for i in range(1, len(w)):
+        for ini in dict.fromkeys(("".join(x[0] for x in w[:i] if x[0].isalpha()),
+                                  "".join(x[0] for x in w[:i] if x[0].isalpha() and x.lower() not in _PARTICLES))):
+            sur = w[i:]
+            out.append(norm_author(" ".join(sur) + ", " + ini))
+            while len(sur) > 1 and sur[0].lower() in _PARTICLES:
+                sur = sur[1:]
+                out.append(norm_author(" ".join(sur) + ", " + ini))
+    return out
+
+
+_PARTICLES = {"de", "da", "do", "dos", "das", "del", "la", "van", "von", "der", "le", "di", "e", "y"}
+
+
+def harmonize_openalex_authors(raw: pd.DataFrame) -> tuple[pd.DataFrame, int]:
+    """OpenAlex da los nombres en orden natural y no marca dónde empieza el apellido. Para no partir los apellidos
+    compuestos («Rojas Espinoza», «Gonçalves de Souza Menezes»), cada autor de OpenAlex se compara con las formas
+    de autor de los registros de WoS y Scopus del mismo corpus: si una partición de su nombre completo (AF)
+    coincide con un autor de esas bases, se usa esa forma. Si no, se mantiene «última palabra + iniciales».
+    Devuelve el lote y el número de nombres cambiados."""
+    oa = raw["DB"] == "OpenAlex"
+    if not oa.any() or (~oa).sum() == 0 or "AF" not in raw:
+        return raw, 0
+    known = {a for s_ in raw.loc[~oa, "AU"] for a in str(s_).split("; ") if a}
+    raw = raw.copy()
+    n = 0
+    for i in raw.index[oa]:
+        au = [a for a in str(raw.at[i, "AU"]).split("; ") if a]
+        af = [a.strip() for a in str(raw.at[i, "AF"]).split(";") if a.strip()]
+        if len(au) != len(af):
+            continue
+        new = []
+        for a, full in zip(au, af):
+            if "," in full or a in known:
+                new.append(a)
+                continue
+            hit = next((c for c in _oa_candidates(full) if c in known), None)
+            n += hit is not None and hit != a
+            new.append(hit or a)
+        raw.at[i, "AU"] = "; ".join(new)
+    return raw, n
 
 
 def merge(frames: list[pd.DataFrame], return_links: bool = False):
@@ -484,7 +546,9 @@ def merge(frames: list[pd.DataFrame], return_links: bool = False):
     raw = pd.concat(frames, ignore_index=True)
     if "FILE" not in raw:
         raw["FILE"] = ""
-    stats = {"records_by_db": raw["DB"].value_counts().to_dict(), "records_total": len(raw)}
+    raw, n_names = harmonize_openalex_authors(raw)
+    stats = {"records_by_db": raw["DB"].value_counts().to_dict(), "records_total": len(raw),
+             "openalex_names_harmonized": n_names}
     raw["_tnorm"] = raw["TI"].map(norm_title)
     raw["_score"] = raw.apply(_completeness, axis=1)
     raw["_g"] = _dedup_groups(raw)

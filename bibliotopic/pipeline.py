@@ -608,11 +608,22 @@ class Session:
         mcs = c["min_cluster_size"]
         if not mcs and c.get("min_cluster_size_rule") == "v1":
             mcs = max(10, int(round(self.corpus.n_docs * 0.005)))
-        self.bert = BERTResult(self.corpus, reduced_list, xy, emb_name, nr_topics=self.bert_nr_topics(),
-                               min_cluster_size=mcs, min_samples=c.get("min_samples"),
-                               outlier_threshold=c.get("outlier_threshold", 0.0),
-                               umap_seeds=self.umap_settings()["seeds"],
-                               stab_subsample=c.get("stab_subsample", 0.0))
+        try:
+            self.bert = BERTResult(self.corpus, reduced_list, xy, emb_name, nr_topics=self.bert_nr_topics(),
+                                   min_cluster_size=mcs, min_samples=c.get("min_samples"),
+                                   outlier_threshold=c.get("outlier_threshold", 0.0),
+                                   umap_seeds=self.umap_settings()["seeds"],
+                                   stab_subsample=c.get("stab_subsample", 0.0))
+        except ValueError as e:
+            if "HDBSCAN no formó ningún tema" not in str(e):
+                raise
+            # corpus demasiado pequeño: se omite BERTopic (y la comparación) y el análisis continúa con LDA
+            self.bert = None
+            c["analyses"] = [a for a in c["analyses"] if a not in ("bertopic", "compare")]
+            c["bertopic_skipped"] = str(e)
+            return {"k": 0, "native": 0, "outliers": 100.0, "outliers_after": 100.0,
+                    "warning": str(e).replace("Reduzca min_cluster_size (opciones avanzadas) o desactive BERTopic; ",
+                                              "Se omitió BERTopic y el análisis continúa; ")}
         self.bert_mcs_sens = None
         if c.get("mcs_sensitivity", True):
             # sensibilidad a min_cluster_size (mismo UMAP; solo se repite HDBSCAN): elegido, ½ y ¼

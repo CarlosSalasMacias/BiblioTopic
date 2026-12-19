@@ -37,11 +37,15 @@ def class_counts(X, labels, classes):
     for c in classes:
         idx = np.where(labels == c)[0]
         rows.append(sp.csr_matrix(X[idx].sum(axis=0)))
+    if not rows:  # ningún tema (HDBSCAN no formó grupos)
+        return sp.csr_matrix((0, X.shape[1]))
     return sp.vstack(rows).tocsr()
 
 
 def ctfidf(counts, reduce_frequent_words=True):
     """W(t,c) = tf_norm(t,c) · log(1 + A / f_t), igual que ClassTfidfTransformer de BERTopic."""
+    if counts.shape[0] == 0:
+        return np.zeros((0, counts.shape[1])), np.zeros(counts.shape[1])
     tf = normalize(counts, norm="l1", axis=1)
     if reduce_frequent_words:
         tf = tf.copy()
@@ -53,8 +57,14 @@ def ctfidf(counts, reduce_frequent_words=True):
     return np.asarray((tf @ sp.diags(idf)).todense()), idf
 
 
+SMALL_N = 60  # por debajo, un mínimo de 15 documentos por tema dejaría como mucho tres o cuatro grupos
+
+
 def auto_min_cluster_size(n):
-    """Tamaño mínimo de grupo automático: máx(15, 0.5 % de N)."""
+    """Tamaño mínimo de grupo automático: máx(15, 0.5 % de N); en corpus de menos de 60 documentos,
+    máx(5, N/4), para que HDBSCAN pueda formar más de un tema."""
+    if n < SMALL_N:
+        return max(5, n // 4)
     return max(15, int(round(0.005 * n)))
 
 
@@ -129,6 +139,10 @@ class BERTResult:
         self.umap_seeds = list(umap_seeds or [])
         self.topics_raw, self.native_topics, self.ctfidf, idf = fit_topics(
             X, reduced_list[0], nr_topics, self.min_cluster_size, self.min_samples)
+        if self.ctfidf.shape[0] == 0:
+            raise ValueError(f"BERTopic: HDBSCAN no formó ningún tema con {n} documentos y un tamaño mínimo de "
+                             f"grupo de {self.min_cluster_size}. Reduzca min_cluster_size (opciones avanzadas) o "
+                             "desactive BERTopic; con tan pocos documentos, LDA suele bastar.")
         self.k = self.ctfidf.shape[0]
         self.outlier_rate = float((self.topics_raw == -1).mean())
         self.topics, sim = reassign_outliers(X, self.topics_raw, self.ctfidf, idf, threshold=self.outlier_threshold)

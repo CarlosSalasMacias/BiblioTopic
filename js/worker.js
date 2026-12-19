@@ -670,6 +670,7 @@ json.dumps(None if _kc is None else {**{k: v for k, v in _kc.items() if k != "ta
   } catch (e) {
     // De un error de Python se muestra solo el mensaje final (p. ej., «ValueError: …»), no la traza completa
     let msg = String(e.message || e);
+    console.error("BiblioTopic (traza completa):", msg);
     const m = msg.match(/(?:ValueError|KeyError|RuntimeError): ([^\n]+)\s*$/);
     if (m) msg = m[1].replace(/^'|'$/g, "");
     post("error", { msg });
