@@ -24,7 +24,10 @@ h2 { margin: 0 0 14px; font-size: 19px; display: flex; align-items: center; gap:
 h3 { font-size: 16px; margin: 20px 0 8px; }
 .n { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
      background: var(--accent); color: #fff; font-size: 14px; }
-.uploads { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.uploads { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+@media (max-width: 900px) { .uploads { grid-template-columns: 1fr 1fr; } }
+.drop.opt { border-style: dotted; }
+.drop strong small { font-weight: 400; font-size: 12px; color: var(--muted); }
 @media (max-width: 640px) { .uploads { grid-template-columns: 1fr; } }
 .drop { border: 2px dashed var(--line); border-radius: 10px; padding: 18px; display: flex;
         flex-direction: column; gap: 4px; cursor: pointer; transition: border-color .15s; }
@@ -119,7 +122,7 @@ button.ai { border-color: #8C6BB1; color: #8C6BB1; }
 @keyframes gateflash { 0%, 100% { box-shadow: none; } 50% { box-shadow: 0 0 0 4px rgba(180, 35, 24, .35); } }
 
 .ovcard { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 16px 18px; margin: 14px 0; }
-.ovnums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.ovnums { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
 .ovnums span { display: block; font-size: 13px; color: var(--muted); }
 .ovnums b { display: block; font-size: 30px; font-weight: 600; letter-spacing: -0.01em; }
 .ovnums b.ok { color: var(--ok); }
@@ -130,6 +133,7 @@ button.ai { border-color: #8C6BB1; color: #8C6BB1; }
 .ovbar .sc, .ovleg .sc { background: #3a78b5; }
 .ovbar .both, .ovleg .both { background: #4f9e83; }
 .ovbar .wos, .ovleg .wos { background: #d39a4a; }
+.ovbar .oa, .ovleg .oa { background: #8a6bbf; }
 @media (max-width: 520px) { .ovnums b { font-size: 22px; } }
 
 .palette-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 10px; }

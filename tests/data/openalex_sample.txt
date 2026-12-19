@@ -1,0 +1,3741 @@
+FN OpenAlex
+VR 1.0
+PT J
+AU Evert Thomas
+   Rachel Atkinson
+   Diego Zavaleta
+   Carlos Rodriguez
+   Sphyros Lastra
+   Fredy F. Yovera
+   Karina Arango
+   Abel Pezo
+   Javier Aguilar
+   Miriam Tames
+   Ana Ramos
+   Wilbert Cruz
+   Roberto Cosme
+   E. Rojas Espinoza
+   Carmen Rosa Chavez
+   Brenton Ladd
+AF Evert Thomas
+   Rachel Atkinson
+   Diego Zavaleta
+   Carlos Rodriguez
+   Sphyros Lastra
+   Fredy F. Yovera
+   Karina Arango
+   Abel Pezo
+   Javier Aguilar
+   Miriam Tames
+   Ana Ramos
+   Wilbert Cruz
+   Roberto Cosme
+   E. Rojas Espinoza
+   Carmen Rosa Chavez
+   Brenton Ladd
+TI The distribution of cadmium in soil and cacao beans in Peru
+SO The Science of The Total Environment
+LA en
+DT article
+DE cadmium
+   cocoa beans
+   soil cadmium
+   spatial distribution
+   predictive mapping
+   random forest
+   precipitation seasonality
+   soil pH
+   mining
+   alluvial deposits
+   Peru
+AB Peru is the eighth largest producer of cacao beans globally, but high cadmium contents are constraining access to international markets which have set upper thresholds for permitted concentrations in chocolate and derivatives. Preliminary data have suggested that high cadmium concentrations in cacao beans are restricted to specific regions in the country, but to date no reliable maps exist of expected cadmium concentrations in soils and cacao beans. Drawing on >2000 representative samples of cacao beans and soils we developed multiple national and regional random forest models to develop predictive maps of cadmium in soil and cacao beans across the area suitable for cacao cultivation. Our model projections show that elevated concentrations of cadmium in cacao soils and beans are largely restricted to the northern parts of the country in the departments of Tumbes, Piura, Amazonas and Loreto, as well as some very localized pockets in the central departments of Huánuco and San Martin. Unsurprisingly, soil cadmium was the by far most important predictor of bean cadmium. Aside from the south-eastern to north-western spatial trend of increasing cadmium values in soils and beans, the most important predictors of both variables in nation-wide models were geology, rainfall seasonality, soil pH and rainfall. At regional level, alluvial deposits and mining operations were also associated with higher cadmium levels in cacao beans. Based on our predictive map of cadmium in cacao beans we estimate that while at a national level <20 % of cacao farming households might be impacted by the cadmium regulations, in the most affected department of Piura this could be as high as 89 %.
+C1 Bioversity International, Lima, Peru. Electronic address: e.thomas@cgiar.org
+   Bioversity International, Lima, Peru
+   Bioversity International, Lima, Peru
+   Bioversity International, Lima, Peru
+   Servicio Nacional de Sanidad y Calidad Agroalimentaria (SENASA), Lima, Peru
+   Bioversity International, Lima, Peru; Instituto Nacional de Innovación Agraria (INIA), Lima, Peru
+   Bioversity International, Lima, Peru
+   Instituto Nacional de Innovación Agraria (INIA), Lima, Peru
+   Bioversity International, Lima, Peru; Cooperativa Agraria Norandino, Piura, Peru
+   Bioversity International, Lima, Peru
+   Cooperativa Agraria Norandino, Piura, Peru
+   Bioversity International, Lima, Peru
+   Bioversity International, Lima, Peru
+   Servicio Nacional de Sanidad y Calidad Agroalimentaria (SENASA), Lima, Peru
+   Servicio Nacional de Sanidad y Calidad Agroalimentaria (SENASA), Lima, Peru
+   Servicio Nacional de Sanidad y Calidad Agroalimentaria (SENASA), Lima, Peru
+   Instituto Nacional de Innovación Agraria (INIA), Lima, Peru
+   Instituto Nacional de Innovación Agraria (INIA), Lima, Peru
+   Cooperativa Agraria Norandino, Piura, Peru
+   Ministerio de Desarrollo Agrario y Riego del Perú (MIDAGRI), Lima, Peru
+   Universidad Científica del Sur, Lima, Peru
+CR https://openalex.org/W213233939
+   https://openalex.org/W765200568
+   https://openalex.org/W1869492886
+   https://openalex.org/W1875061881
+   https://openalex.org/W1971898036
+   https://openalex.org/W1971975890
+   https://openalex.org/W1984403916
+   https://openalex.org/W1993184453
+   https://openalex.org/W2009557896
+   https://openalex.org/W2017456909
+   https://openalex.org/W2019761862
+   https://openalex.org/W2037242463
+   https://openalex.org/W2062798502
+   https://openalex.org/W2125727710
+   https://openalex.org/W2136773574
+   https://openalex.org/W2146451746
+   https://openalex.org/W2270936398
+   https://openalex.org/W2440247599
+   https://openalex.org/W2493219903
+   https://openalex.org/W2508790874
+   https://openalex.org/W2554392785
+   https://openalex.org/W2561357360
+   https://openalex.org/W2588003345
+   https://openalex.org/W2614464134
+   https://openalex.org/W2727890735
+   https://openalex.org/W2743261708
+   https://openalex.org/W2753122547
+   https://openalex.org/W2793997912
+   https://openalex.org/W2806177889
+   https://openalex.org/W2888060923
+   https://openalex.org/W2894947120
+   https://openalex.org/W2896481774
+   https://openalex.org/W2916721994
+   https://openalex.org/W2952516441
+   https://openalex.org/W2966457192
+   https://openalex.org/W3031628120
+   https://openalex.org/W3033366539
+   https://openalex.org/W3045427463
+   https://openalex.org/W3083480917
+   https://openalex.org/W3108256289
+   https://openalex.org/W3134217418
+   https://openalex.org/W3141780785
+   https://openalex.org/W3154367987
+   https://openalex.org/W3164932612
+   https://openalex.org/W4210372785
+   https://openalex.org/W4241142369
+   https://openalex.org/W4313332288
+   https://openalex.org/W7045812228
+TC 67
+PY 2023
+DI 10.1016/j.scitotenv.2023.163372
+UT W4364374279
+ER
+
+PT J
+AU Babar Hussain
+   Shibin Liu
+   Shafeeq Ur Rahman
+   Santos Leiva
+   Khadija Javed
+   Shengyan Pu
+   Muhammad Farooq
+AF Babar Hussain
+   Shibin Liu
+   Shafeeq Ur Rahman
+   Santos Leiva
+   Khadija Javed
+   Shengyan Pu
+   Muhammad Farooq
+TI Cadmium Prevalence in Cacao (Theobroma cacao L.) and Potential Remediation Strategies
+SO Journal of soil science and plant nutrition
+LA en
+DT review
+DE cadmium
+   Theobroma cacao
+   cadmium accumulation in plants
+   cadmium remediation
+   biochar
+   organic amendments
+   liming
+   micronutrient application
+   chocolate raw material
+C1 State Key Laboratory of Geohazard Prevention and Geoenvironment Protection, Chengdu University of Technology, Chengdu, 610059, China
+   State Key Laboratory of Geohazard Prevention and Geoenvironment Protection, Chengdu University of Technology, Chengdu, 610059, China
+   Water Science and Environmental Engineering Research Center, College of Chemical and Environmental Engineering, Shenzhen University, Shenzhen, 518060, China
+   Instituto de Investigación Para El Desarrollo Sustentable de Ceja de Selva, Universidad Nacional Toribio Rodríguez de Mendoza de Amazonas, Chachapoyas, Peru
+   Department of Plant Pathology, Agriculture College, Guizhou University, Guiyang, 550025, China
+   Faculty of Mountain Agriculture and Environmental Sciences, Kohsar University Murree, Murree, 47150, Pakistan
+   State Key Laboratory of Geohazard Prevention and Geoenvironment Protection, Chengdu University of Technology, Chengdu, 610059, China
+   Department of Plant Sciences, College of Agricultural, Marine Sciences Sultan Qaboos University, Al-Khoud 123, Seeb, Oman
+CR https://openalex.org/W27746658
+   https://openalex.org/W49148229
+   https://openalex.org/W140060726
+   https://openalex.org/W765200568
+   https://openalex.org/W891599851
+   https://openalex.org/W1549552139
+   https://openalex.org/W1909934572
+   https://openalex.org/W1967578778
+   https://openalex.org/W1970346188
+   https://openalex.org/W1974345483
+   https://openalex.org/W1979717945
+   https://openalex.org/W1983386922
+   https://openalex.org/W1986400285
+   https://openalex.org/W1993961348
+   https://openalex.org/W1998239644
+   https://openalex.org/W2000311149
+   https://openalex.org/W2000772012
+   https://openalex.org/W2006900176
+   https://openalex.org/W2014610125
+   https://openalex.org/W2020840533
+   https://openalex.org/W2021850250
+   https://openalex.org/W2024967145
+   https://openalex.org/W2027544363
+   https://openalex.org/W2031757065
+   https://openalex.org/W2033350533
+   https://openalex.org/W2045879954
+   https://openalex.org/W2067583128
+   https://openalex.org/W2078394714
+   https://openalex.org/W2085307027
+   https://openalex.org/W2089549656
+   https://openalex.org/W2092273834
+   https://openalex.org/W2112287886
+   https://openalex.org/W2136773574
+   https://openalex.org/W2140499143
+   https://openalex.org/W2195953414
+   https://openalex.org/W2236491414
+   https://openalex.org/W2270936398
+   https://openalex.org/W2274778262
+   https://openalex.org/W2395010943
+   https://openalex.org/W2400682768
+   https://openalex.org/W2440247599
+   https://openalex.org/W2519970655
+   https://openalex.org/W2545886142
+   https://openalex.org/W2561357360
+   https://openalex.org/W2593828240
+   https://openalex.org/W2603248001
+   https://openalex.org/W2615633302
+   https://openalex.org/W2622878138
+   https://openalex.org/W2623223689
+   https://openalex.org/W2727890735
+   https://openalex.org/W2743261708
+   https://openalex.org/W2753122547
+   https://openalex.org/W2761961538
+   https://openalex.org/W2789689135
+   https://openalex.org/W2790344144
+   https://openalex.org/W2793152338
+   https://openalex.org/W2793996440
+   https://openalex.org/W2799672649
+   https://openalex.org/W2802694151
+   https://openalex.org/W2806177889
+   https://openalex.org/W2888060923
+   https://openalex.org/W2890675352
+   https://openalex.org/W2890954322
+   https://openalex.org/W2891875915
+   https://openalex.org/W2898493257
+   https://openalex.org/W2898498813
+   https://openalex.org/W2900259326
+   https://openalex.org/W2901065930
+   https://openalex.org/W2906560428
+   https://openalex.org/W2908682281
+   https://openalex.org/W2916721994
+   https://openalex.org/W2936683638
+   https://openalex.org/W2937531598
+   https://openalex.org/W2942692274
+   https://openalex.org/W2963725411
+   https://openalex.org/W2963799090
+   https://openalex.org/W2966457192
+   https://openalex.org/W2980043040
+   https://openalex.org/W2989978768
+   https://openalex.org/W2993801836
+   https://openalex.org/W2999164259
+   https://openalex.org/W3007102577
+   https://openalex.org/W3009184302
+   https://openalex.org/W3012968427
+   https://openalex.org/W3041970552
+   https://openalex.org/W3043788804
+   https://openalex.org/W3046852141
+   https://openalex.org/W3080715268
+   https://openalex.org/W3084289853
+   https://openalex.org/W3108256289
+   https://openalex.org/W3113351348
+   https://openalex.org/W3118370487
+   https://openalex.org/W3141780785
+   https://openalex.org/W3161349482
+   https://openalex.org/W3170005713
+   https://openalex.org/W3177246892
+   https://openalex.org/W4214770239
+   https://openalex.org/W4247114541
+   https://openalex.org/W4247210204
+TC 15
+PY 2023
+DI 10.1007/s42729-023-01349-6
+UT W4383217801
+ER
+
+PT J
+AU David Argüello
+   Eduardo Chávez
+   Eduardo Gutiérrez
+   M. Pittomvils
+   Jesse Dekeyrel
+   Hester Blommaert
+   Erik Smolders
+AF David Argüello
+   Eduardo Chávez
+   Eduardo Gutiérrez
+   M. Pittomvils
+   Jesse Dekeyrel
+   Hester Blommaert
+   Erik Smolders
+TI Soil amendments to reduce cadmium in cacao (Theobroma cacao L.): A comprehensive field study in Ecuador.
+SO Chemosphere
+LA en
+DT article
+DE cadmium
+   Theobroma cacao
+   soil amendment
+   liming
+   gypsum
+   compost
+   soil pH
+   cadmium uptake
+   cocoa beans
+   acid soils
+   zinc
+C1 KU Leuven, Division of Soil and Water Management, Kasteelpark Arenberg 20, 3001 BE, Heverlee, Belgium; Escuela Superior Politécnica Del Litoral, ESPOL, Facultad de Ciencias de La Vida, Campus Gustavo Galindo Km. 30.5 Vía Perimetral, P.O. Box 09-01-5863, Guayaquil, Ecuador
+   Escuela Superior Politécnica Del Litoral, ESPOL, Facultad de Ciencias de La Vida, Campus Gustavo Galindo Km. 30.5 Vía Perimetral, P.O. Box 09-01-5863, Guayaquil, Ecuador
+   KU Leuven, Division of Soil and Water Management, Kasteelpark Arenberg 20, 3001 BE, Heverlee, Belgium
+   Escuela Superior Politécnica Del Litoral, ESPOL, Facultad de Ciencias de La Vida, Campus Gustavo Galindo Km. 30.5 Vía Perimetral, P.O. Box 09-01-5863, Guayaquil, Ecuador. Electronic address: fchavez@espol.edu.ec
+   Escuela Superior Politécnica Del Litoral, ESPOL, Facultad de Ciencias de La Vida, Campus Gustavo Galindo Km. 30.5 Vía Perimetral, P.O. Box 09-01-5863, Guayaquil, Ecuador
+   Escuela Superior Politécnica Del Litoral, ESPOL, Facultad de Ciencias de La Vida, Campus Gustavo Galindo Km. 30.5 Vía Perimetral, P.O. Box 09-01-5863, Guayaquil, Ecuador; Kansas State University, Department of Agronomy, Throckmorton Hall, 1712, Claflin Road, Manhattan, KS, USA
+   Escuela Superior Politécnica Del Litoral, ESPOL, Facultad de Ciencias de La Vida, Campus Gustavo Galindo Km. 30.5 Vía Perimetral, P.O. Box 09-01-5863, Guayaquil, Ecuador
+   Kansas State University, Department of Agronomy, Throckmorton Hall, 1712, Claflin Road, Manhattan, KS, USA
+   KU Leuven, Division of Soil and Water Management, Kasteelpark Arenberg 20, 3001 BE, Heverlee, Belgium
+   KU Leuven, Division of Soil and Water Management, Kasteelpark Arenberg 20, 3001 BE, Heverlee, Belgium
+   Université Grenoble Alpes, Université Savoie Mont Blanc, CNRS, IRD, IFSTTAR, ISTERRE, Grenoble, France
+   KU Leuven, Division of Soil and Water Management, Kasteelpark Arenberg 20, 3001 BE, Heverlee, Belgium
+CR https://openalex.org/W50494926
+   https://openalex.org/W765200568
+   https://openalex.org/W1601020443
+   https://openalex.org/W1964085723
+   https://openalex.org/W1977794746
+   https://openalex.org/W1994562923
+   https://openalex.org/W2006448206
+   https://openalex.org/W2010480084
+   https://openalex.org/W2017507190
+   https://openalex.org/W2020305771
+   https://openalex.org/W2034966036
+   https://openalex.org/W2038995298
+   https://openalex.org/W2043444853
+   https://openalex.org/W2050830598
+   https://openalex.org/W2063944905
+   https://openalex.org/W2070443811
+   https://openalex.org/W2075157513
+   https://openalex.org/W2086122090
+   https://openalex.org/W2086965353
+   https://openalex.org/W2091193403
+   https://openalex.org/W2143577461
+   https://openalex.org/W2275207926
+   https://openalex.org/W2285819490
+   https://openalex.org/W2471579480
+   https://openalex.org/W2545886142
+   https://openalex.org/W2727890735
+   https://openalex.org/W2729731444
+   https://openalex.org/W2743261708
+   https://openalex.org/W2753122547
+   https://openalex.org/W2804548009
+   https://openalex.org/W2888060923
+   https://openalex.org/W2890675352
+   https://openalex.org/W2907432786
+   https://openalex.org/W2916721994
+   https://openalex.org/W2920109314
+   https://openalex.org/W2945822108
+   https://openalex.org/W2963799090
+   https://openalex.org/W3043788804
+   https://openalex.org/W3141780785
+   https://openalex.org/W3154367987
+   https://openalex.org/W4310540285
+   https://openalex.org/W4318052098
+TC 38
+PY 2023
+DI 10.1016/j.chemosphere.2023.138318
+UT W4323852138
+ER
+
+PT J
+AU Antonio Ortiz-Álvarez
+   Stanislav V. Magnitskiy
+   Elías Alexander Silva-Arero
+   Caren Rodriguez‐Medina
+   Xavier Argout
+   Ángela María Castaño-Marín
+AF Antonio Ortiz-Álvarez
+   Stanislav V. Magnitskiy
+   Elías Alexander Silva-Arero
+   Caren Rodriguez‐Medina
+   Xavier Argout
+   Ángela María Castaño-Marín
+TI Cadmium Accumulation in Cacao Plants (Theobroma cacao L.) under Drought Stress
+SO Agronomy
+LA en
+DT article
+DE cadmium accumulation
+   Theobroma cacao
+   drought stress
+   translocation factor
+   leaf water potential
+   transpiration rate
+   full-sib progenies
+   rootstock
+   metal translocation
+   water stress tolerance
+   contaminated soil
+AB The objective of this study was to determine Cd accumulation under water-deficit conditions by young cacao plants. The study was conducted under greenhouse conditions. Two full-sib families (IMC67 × PA121 and SCA6 × PA121), obtained through controlled crosses, and an open pollinated half-sib seedling family of IMC67, widely used as rootstock in Colombia, were employed. Plants were grown in Cd-contaminated soil (0.356 mg kg−1) without external sources of the metal. They were subjected to water deficit by suspending irrigation for consecutive periods of 19 and 27 days (D19 and D27), followed by rehydration. Water stress reduced leaf water potential (Ψleaf) with values from −1.51 to −2.09 MPa, with full-sib family SCA6 × PA121 being the most tolerant to water deficit. Cd concentration was influenced by biomass reduction (observed in IMC67 × PA121 and SCA6 × PA121) and transpiration rate (evident in IMC67) caused by water deficit. Full-sib progenies IMC67 × PA121 and SCA6 × PA121 accumulated more Cd in the plants than open pollinated IMC67, with higher Cd accumulation in leaves. The translocation factor (TF) revealed that the aboveground organs of the progenies were enriched with Cd (TF > 4). Water deficit increased Cd translocation from roots to leaves in IMC67 × PA121 and IMC 67, while there were no significant changes in SCA6 × PA121. Full-sib family SCA6 × PA121 stood out as the most promising progenies due to their water-stress tolerance and Cd accumulation stability. This study introduces a discussion about the influence of water stress on Cd accumulation in Theobroma cacao.
+C1 Facultad de Ciencias Agrarias, Universidad Nacional de Colombia, Sede Bogotá, Bogotá 111321, Colombia
+   Facultad de Ciencias Agrarias, Universidad Nacional de Colombia, Sede Bogotá, Bogotá 111321, Colombia
+   Corporación Colombiana de Investigación Agropecuaria—Agrosavia Km 14 Vía Mosquera, Bogotá 250047, Colombia
+   Corporación Colombiana de Investigación Agropecuaria—Agrosavia Km 14 Vía Mosquera, Bogotá 250047, Colombia
+   Centre de Coopération International en Recherche Agronomique Pour le Développment—CIRAD, UMR AGAP Institut, F-34398 Montpellier, France
+   UMR AGAP Institut, Univ Montpellier, CIRAD, INRAE, Institut Agro, F-34398 Montpellier, France
+   Corporación Colombiana de Investigación Agropecuaria—Agrosavia Km 14 Vía Mosquera, Bogotá 250047, Colombia
+CR https://openalex.org/W49671443
+   https://openalex.org/W127642046
+   https://openalex.org/W765200568
+   https://openalex.org/W891599851
+   https://openalex.org/W951682772
+   https://openalex.org/W1964168256
+   https://openalex.org/W1979826026
+   https://openalex.org/W1980090141
+   https://openalex.org/W1983415460
+   https://openalex.org/W1988839942
+   https://openalex.org/W1997777352
+   https://openalex.org/W2008725171
+   https://openalex.org/W2013360010
+   https://openalex.org/W2014646185
+   https://openalex.org/W2017862949
+   https://openalex.org/W2033350533
+   https://openalex.org/W2033841875
+   https://openalex.org/W2038376381
+   https://openalex.org/W2044924621
+   https://openalex.org/W2054239854
+   https://openalex.org/W2060587577
+   https://openalex.org/W2067758774
+   https://openalex.org/W2080800269
+   https://openalex.org/W2089891913
+   https://openalex.org/W2092014359
+   https://openalex.org/W2092912481
+   https://openalex.org/W2098251663
+   https://openalex.org/W2104947400
+   https://openalex.org/W2126388575
+   https://openalex.org/W2128567246
+   https://openalex.org/W2139936546
+   https://openalex.org/W2148246571
+   https://openalex.org/W2151021987
+   https://openalex.org/W2152768689
+   https://openalex.org/W2166943954
+   https://openalex.org/W2181228110
+   https://openalex.org/W2260349982
+   https://openalex.org/W2331708665
+   https://openalex.org/W2463426944
+   https://openalex.org/W2466878032
+   https://openalex.org/W2564161422
+   https://openalex.org/W2622936221
+   https://openalex.org/W2702134540
+   https://openalex.org/W2727890735
+   https://openalex.org/W2743261708
+   https://openalex.org/W2771005002
+   https://openalex.org/W2777277863
+   https://openalex.org/W2805192311
+   https://openalex.org/W2806177889
+   https://openalex.org/W2866815595
+   https://openalex.org/W2888060923
+   https://openalex.org/W2905104741
+   https://openalex.org/W2915044331
+   https://openalex.org/W2925304964
+   https://openalex.org/W2942692274
+   https://openalex.org/W2962679080
+   https://openalex.org/W2966457192
+   https://openalex.org/W2970424360
+   https://openalex.org/W2982104496
+   https://openalex.org/W2982455966
+   https://openalex.org/W2997916380
+   https://openalex.org/W3013020445
+   https://openalex.org/W3017035840
+   https://openalex.org/W3096387268
+   https://openalex.org/W3118370487
+   https://openalex.org/W3154367987
+   https://openalex.org/W3155749956
+   https://openalex.org/W3182076052
+   https://openalex.org/W3196296349
+   https://openalex.org/W3198020284
+   https://openalex.org/W3212861502
+   https://openalex.org/W4200133998
+   https://openalex.org/W4210372785
+   https://openalex.org/W4220985060
+   https://openalex.org/W4220989287
+TC 14
+PY 2023
+DI 10.3390/agronomy13102490
+UT W4387121167
+ER
+
+PT J
+AU Hester Blommaert
+AF Hester Blommaert
+TI Tracing cadmium in cacao : from soil to bean
+SO theses.fr (ABES)
+LA fr
+DT dissertation
+DE cadmium
+   Theobroma cacao
+   cadmium speciation
+   cadmium accumulation in plants
+   cocoa fermentation
+   grafting
+   cultivar selection
+   oxalate crystals
+   sulfur-containing ligands
+   manganese uptake
+   cadmium bioavailability
+   chocolate consumption
+   soil amendment
+AB Traçage du cadmium dans le cacao : du sol à la fève La consommation de produits chocolatés est une source significative d’absorption de cadmium (Cd) chez les humains. Des réglementations mondiales ont entrainé des initiatives visant à réduire la teneur en cadmium des fèves de cacao. Les principales stratégies proposées sont i) l’amendement des sols visant à réduire la biodisponibilité du Cd, ii) la sélection des cultivars et la greffe, et iii) les traitements pendant la fermentation des fèves. Le manque de connaissances sur les processus impliqués entrave le développement de ces stratégies. Ce travail vise à améliorer la compréhension des voies et des formes chimiques (spéciation) du Cd lors de son transfert du sol aux fèves, et pendant la fermentation. Tout d'abord, cette étude s’est intéressée aux voies du Cd dans les cacaoyers. Des cultivars à forte et faible accumulation de Cd et un cultivar greffé (faible accumulateur greffé sur un porte greffe différent) ont été comparés. L’analyse des concentrations et des rapports isotopiques du Cd ont été combinées avec des techniques de spéciation et d'imagerie micro et nanométrique pour élucider la distribution et les formes de stockage du Cd. L'absorption totale de Cd était 2,9 et 1,7 fois plus élevée chez le fort accumulateur par rapport au faible et au greffé, respectivement. La principale différence se situe à l'entrée du Cd dans la plante car les distributions entre organes sont similaires entre cultivars. Les données suggèrent des mécanismes d'absorption similaires pour le manganèse (Mn) et le Cd. Par contre, le Cd absorbé se distribue différemment du Mn dans la plante, et est principalement retenu dans les branches (57% du Cd total de l'arbre). L'incorporation du Cd dans les cristaux d’oxalate de Ca (racines et branches) ainsi que la liaison aux ligands S (racines) sont les principaux mécanismes de rétention observés dans le cultivar à forte accumulation. Dans tous les cultivars, les données suggèrent que le Cd est transféré dans les fèves via le phloème à partir des branches. Ensuite, la mobilité du Cd dans le phloème a été analysée en hydroponie avec un traceur isotopique stable (108Cd). Les racines de plantules de cacao ont été divisées en deux compartiments, enrichis en traceur 108Cd ou non enrichis. L'abondance isotopique du 108Cd augmente rapidement dans les parties aériennes, mais aussi dans la racine du compartiment sans traceur après 11 jours. Le Cd est remobilisé dans les tissus en développement via le phloème. Cependant, la fraction remobilisée est faible par rapport au flux lié à la transpiration (xylème) des racines aux feuilles. Par extrapolation des relations source-puits, ces résultats suggèrent que le Cd dans les fèves (puits du phloème) proviendrait de la remobilisation. Enfin, nous avons identifié des changements de spéciation du Cd dans les fèves au cours de la fermentation. Nous avons étudié des fèves faiblement et fortement concentrées en Cd. Dans les fèves non fermentées, la spéciation du Cd était dominée par les ligands soufrés (S) et oxygénés (O) dans les fèves à forte et faible concentration, respectivement. Après incubation à plus de 45°C et dans des conditions acides (pH <5), la concentration de Cd dans les fèves était divisée par 1,5, et le Cd était lié à des ligands O dans les deux fèves. Une combinaison de changements de pH et/ou de décomposition du phytate peut expliquer la mobilité accrue du Cd pendant la fermentation et la migration du Cd de la fève vers la solution. Ce travail a confirmé que la greffe et la sélection des cultivars sont des stratégies d'atténuation prometteuses à moyen et à long terme. Les amendements du sol risquent d’être inefficaces les premières années suivant l'application, en raison de l'important réservoir de Cd dans les arbres qui est la source de Cd dans les fèves. À court terme, l'optimisation des processus de fermentation est une stratégie d'atténuation plus viable.
+C1 Université Grenoble Alpes
+CR https://openalex.org/W4895571
+   https://openalex.org/W34523818
+   https://openalex.org/W162768330
+   https://openalex.org/W207434408
+   https://openalex.org/W213906810
+   https://openalex.org/W235145357
+   https://openalex.org/W286416353
+   https://openalex.org/W313601316
+   https://openalex.org/W422224057
+   https://openalex.org/W572947109
+   https://openalex.org/W641385692
+   https://openalex.org/W765200568
+   https://openalex.org/W810541191
+   https://openalex.org/W891599851
+   https://openalex.org/W998601600
+   https://openalex.org/W1479701905
+   https://openalex.org/W1488794426
+   https://openalex.org/W1501894073
+   https://openalex.org/W1529362576
+   https://openalex.org/W1533061265
+   https://openalex.org/W1546514537
+   https://openalex.org/W1549552139
+   https://openalex.org/W1575211880
+   https://openalex.org/W1578363155
+   https://openalex.org/W1601020443
+   https://openalex.org/W1601620056
+   https://openalex.org/W1604124253
+   https://openalex.org/W1845405934
+   https://openalex.org/W1880986852
+   https://openalex.org/W1945277223
+   https://openalex.org/W1950284078
+   https://openalex.org/W1951688279
+   https://openalex.org/W1952679093
+   https://openalex.org/W1965280698
+   https://openalex.org/W1965702061
+   https://openalex.org/W1966027718
+   https://openalex.org/W1970300024
+   https://openalex.org/W1970658270
+   https://openalex.org/W1975029478
+   https://openalex.org/W1977049672
+   https://openalex.org/W1978723720
+   https://openalex.org/W1981251819
+   https://openalex.org/W1986122034
+   https://openalex.org/W1986544341
+   https://openalex.org/W1987533616
+   https://openalex.org/W1987909056
+   https://openalex.org/W1989869721
+   https://openalex.org/W1993036604
+   https://openalex.org/W1995769967
+   https://openalex.org/W1998303487
+   https://openalex.org/W1998541160
+   https://openalex.org/W2000090586
+   https://openalex.org/W2003009756
+   https://openalex.org/W2003479357
+   https://openalex.org/W2010876863
+   https://openalex.org/W2011167016
+   https://openalex.org/W2013599309
+   https://openalex.org/W2014610125
+   https://openalex.org/W2017507190
+   https://openalex.org/W2018261155
+   https://openalex.org/W2018862642
+   https://openalex.org/W2018900243
+   https://openalex.org/W2020840533
+   https://openalex.org/W2024861524
+   https://openalex.org/W2025449646
+   https://openalex.org/W2025985587
+   https://openalex.org/W2029742834
+   https://openalex.org/W2030623715
+   https://openalex.org/W2030841587
+   https://openalex.org/W2042091358
+   https://openalex.org/W2042790312
+   https://openalex.org/W2044650757
+   https://openalex.org/W2045242649
+   https://openalex.org/W2050950490
+   https://openalex.org/W2051516267
+   https://openalex.org/W2052951368
+   https://openalex.org/W2053801791
+   https://openalex.org/W2053879602
+   https://openalex.org/W2054039862
+   https://openalex.org/W2056429029
+   https://openalex.org/W2057133019
+   https://openalex.org/W2058811099
+   https://openalex.org/W2061483818
+   https://openalex.org/W2062278836
+   https://openalex.org/W2063944905
+   https://openalex.org/W2065123366
+   https://openalex.org/W2066677812
+   https://openalex.org/W2067045469
+   https://openalex.org/W2067309788
+   https://openalex.org/W2067686648
+   https://openalex.org/W2071533702
+   https://openalex.org/W2073528115
+   https://openalex.org/W2074680957
+   https://openalex.org/W2075435443
+   https://openalex.org/W2077615978
+   https://openalex.org/W2083289801
+   https://openalex.org/W2085178438
+   https://openalex.org/W2085461770
+   https://openalex.org/W2088329642
+   https://openalex.org/W2088639479
+   https://openalex.org/W2089256592
+   https://openalex.org/W2092827111
+   https://openalex.org/W2092912481
+   https://openalex.org/W2095165094
+   https://openalex.org/W2098968421
+   https://openalex.org/W2099334567
+   https://openalex.org/W2100251242
+   https://openalex.org/W2102347664
+   https://openalex.org/W2103852156
+   https://openalex.org/W2105052969
+   https://openalex.org/W2110677655
+   https://openalex.org/W2110802603
+   https://openalex.org/W2113626726
+   https://openalex.org/W2114635832
+   https://openalex.org/W2117620078
+   https://openalex.org/W2122678109
+   https://openalex.org/W2124946184
+   https://openalex.org/W2125662243
+   https://openalex.org/W2127932578
+   https://openalex.org/W2130999504
+   https://openalex.org/W2131850886
+   https://openalex.org/W2132826463
+   https://openalex.org/W2140589960
+   https://openalex.org/W2146877833
+   https://openalex.org/W2147916997
+   https://openalex.org/W2154397036
+   https://openalex.org/W2156483927
+   https://openalex.org/W2159827101
+   https://openalex.org/W2163287509
+   https://openalex.org/W2166544082
+   https://openalex.org/W2167590372
+   https://openalex.org/W2168745285
+   https://openalex.org/W2183139240
+   https://openalex.org/W2194795166
+   https://openalex.org/W2236491414
+   https://openalex.org/W2270936398
+   https://openalex.org/W2270992764
+   https://openalex.org/W2279399555
+   https://openalex.org/W2285819490
+   https://openalex.org/W2298243816
+   https://openalex.org/W2323781912
+   https://openalex.org/W2331409270
+   https://openalex.org/W2337068968
+   https://openalex.org/W2339370121
+   https://openalex.org/W2440247599
+   https://openalex.org/W2466878032
+   https://openalex.org/W2476609122
+   https://openalex.org/W2489296320
+   https://openalex.org/W2490944867
+   https://openalex.org/W2492640666
+   https://openalex.org/W2492827889
+   https://openalex.org/W2494449366
+   https://openalex.org/W2499305242
+   https://openalex.org/W2499402793
+   https://openalex.org/W2500094049
+   https://openalex.org/W2519427736
+   https://openalex.org/W2528004969
+   https://openalex.org/W2545886142
+   https://openalex.org/W2554392785
+   https://openalex.org/W2561357360
+   https://openalex.org/W2564413304
+   https://openalex.org/W2590264751
+   https://openalex.org/W2590627010
+   https://openalex.org/W2593828240
+   https://openalex.org/W2600401073
+   https://openalex.org/W2602485145
+   https://openalex.org/W2606834698
+   https://openalex.org/W2615032354
+   https://openalex.org/W2622936221
+   https://openalex.org/W2727890735
+   https://openalex.org/W2732804243
+   https://openalex.org/W2735352796
+   https://openalex.org/W2743261708
+   https://openalex.org/W2753122547
+   https://openalex.org/W2764324776
+   https://openalex.org/W2766562580
+   https://openalex.org/W2767655860
+   https://openalex.org/W2768094972
+   https://openalex.org/W2768636578
+   https://openalex.org/W2774076609
+   https://openalex.org/W2774321968
+   https://openalex.org/W2777833983
+   https://openalex.org/W2783295779
+   https://openalex.org/W2783868672
+   https://openalex.org/W2784594061
+   https://openalex.org/W2789908663
+   https://openalex.org/W2790564858
+   https://openalex.org/W2794870965
+   https://openalex.org/W2799604924
+   https://openalex.org/W2800866908
+   https://openalex.org/W2804548009
+   https://openalex.org/W2804916359
+   https://openalex.org/W2806177889
+   https://openalex.org/W2809120171
+   https://openalex.org/W2883609279
+   https://openalex.org/W2888060923
+   https://openalex.org/W2889535449
+   https://openalex.org/W2890675352
+   https://openalex.org/W2890954322
+   https://openalex.org/W2892444290
+   https://openalex.org/W2895784943
+   https://openalex.org/W2902394009
+   https://openalex.org/W2902918979
+   https://openalex.org/W2913206521
+   https://openalex.org/W2916721994
+   https://openalex.org/W2920109314
+   https://openalex.org/W2921073457
+   https://openalex.org/W2942692274
+   https://openalex.org/W2950600792
+   https://openalex.org/W2963799090
+   https://openalex.org/W2965551799
+   https://openalex.org/W2966536289
+   https://openalex.org/W2968035011
+   https://openalex.org/W2969271060
+   https://openalex.org/W2974902291
+   https://openalex.org/W2980546057
+   https://openalex.org/W2982104496
+   https://openalex.org/W2990711209
+   https://openalex.org/W2997803004
+   https://openalex.org/W2997916380
+   https://openalex.org/W2998903651
+   https://openalex.org/W3003945493
+   https://openalex.org/W3007102577
+   https://openalex.org/W3007833538
+   https://openalex.org/W3013020445
+   https://openalex.org/W3030005166
+   https://openalex.org/W3033366539
+   https://openalex.org/W3036774369
+   https://openalex.org/W3037507553
+   https://openalex.org/W3042635176
+   https://openalex.org/W3043788804
+   https://openalex.org/W3045674622
+   https://openalex.org/W3046852141
+   https://openalex.org/W3081932835
+   https://openalex.org/W3086628621
+   https://openalex.org/W3096107234
+   https://openalex.org/W3098338075
+   https://openalex.org/W3101916646
+   https://openalex.org/W3108256289
+   https://openalex.org/W3111401295
+   https://openalex.org/W3120977981
+   https://openalex.org/W3126391787
+   https://openalex.org/W3137572548
+   https://openalex.org/W3141780785
+   https://openalex.org/W3151749116
+   https://openalex.org/W3157495234
+   https://openalex.org/W3160159464
+   https://openalex.org/W3160921646
+   https://openalex.org/W3193673674
+   https://openalex.org/W3202585088
+   https://openalex.org/W4200133998
+   https://openalex.org/W4206130615
+   https://openalex.org/W4206252404
+   https://openalex.org/W4214770239
+   https://openalex.org/W4224275130
+   https://openalex.org/W4225685497
+   https://openalex.org/W4231831474
+   https://openalex.org/W4234154900
+   https://openalex.org/W4241670211
+   https://openalex.org/W4247114541
+   https://openalex.org/W4251971359
+   https://openalex.org/W4252848550
+   https://openalex.org/W4253597769
+   https://openalex.org/W4253739710
+   https://openalex.org/W4254704901
+   https://openalex.org/W4290963885
+   https://openalex.org/W4300009529
+   https://openalex.org/W4310540285
+   https://openalex.org/W4313560126
+   https://openalex.org/W4318052098
+   https://openalex.org/W4323804870
+   https://openalex.org/W4323852138
+   https://openalex.org/W7214231601
+TC 1
+PY 2023
+DI 10.70675/c21cca68zabc0z45a2z9c6ez2b2ef84e8a70
+UT W7151426488
+ER
+
+PT J
+AU Ruth Vanderschueren
+   Léna Wantiez
+   Hester Blommaert
+   Julia Flores
+   Eduardo Chávez
+   Erik Smolders
+AF Ruth Vanderschueren
+   Léna Wantiez
+   Hester Blommaert
+   Julia Flores
+   Eduardo Chávez
+   Erik Smolders
+TI Revealing the pathways of cadmium uptake and translocation in cacao trees (Theobroma cacao L.): A 108Cd pulse-chase experiment
+SO The Science of The Total Environment
+LA en
+DT article
+DE cadmium uptake
+   cadmium translocation
+   cacao tree
+   Theobroma cacao
+   phloem transport
+   xylem transport
+   pulse-chase experiments
+   cadmium bioaccumulation
+C1 Division of Soil and Water Management, KU Leuven, Kasteelpark Arenberg 20, 3001 Heverlee, Belgium
+   Division of Soil and Water Management, KU Leuven, Kasteelpark Arenberg 20, 3001 Heverlee, Belgium
+   Division of Soil and Water Management, KU Leuven, Kasteelpark Arenberg 20, 3001 Heverlee, Belgium; Université Grenoble Alpes, Université Savoie Mont Blanc, CNRS, IRD, IFSTTAR, ISTERRE, Grenoble, France
+   Division of Soil and Water Management, KU Leuven, Kasteelpark Arenberg 20, 3001 Heverlee, Belgium
+   Université Grenoble Alpes, Université Savoie Mont Blanc, CNRS, IRD, IFSTTAR, ISTERRE, Grenoble, France
+   Escuela Superior Politécnica del Litoral, ESPOL, Facultad de Ciencias de la Vida, Campus Gustavo Galindo Km. 30.5 Vía Perimetral, P.O. Box 09-01-5863, Guayaquil, Ecuador
+   Escuela Superior Politécnica del Litoral, ESPOL, Facultad de Ciencias de la Vida, Campus Gustavo Galindo Km. 30.5 Vía Perimetral, P.O. Box 09-01-5863, Guayaquil, Ecuador
+   Division of Soil and Water Management, KU Leuven, Kasteelpark Arenberg 20, 3001 Heverlee, Belgium. Electronic address: erik.smolders@kuleuven.be
+   Division of Soil and Water Management, KU Leuven, Kasteelpark Arenberg 20, 3001 Heverlee, Belgium
+CR https://openalex.org/W1520069757
+   https://openalex.org/W1986122034
+   https://openalex.org/W2067309788
+   https://openalex.org/W2122294036
+   https://openalex.org/W2141469046
+   https://openalex.org/W2163287509
+   https://openalex.org/W2236491414
+   https://openalex.org/W2270936398
+   https://openalex.org/W2285819490
+   https://openalex.org/W2476609122
+   https://openalex.org/W2743261708
+   https://openalex.org/W2753122547
+   https://openalex.org/W2806177889
+   https://openalex.org/W2888060923
+   https://openalex.org/W2902394009
+   https://openalex.org/W2942692274
+   https://openalex.org/W2964699278
+   https://openalex.org/W2967801547
+   https://openalex.org/W2982104496
+   https://openalex.org/W3043788804
+   https://openalex.org/W3098338075
+   https://openalex.org/W3141780785
+   https://openalex.org/W4200133998
+   https://openalex.org/W4310540285
+TC 26
+PY 2023
+DI 10.1016/j.scitotenv.2023.161816
+UT W4318052098
+ER
+
+PT J
+AU Valentina Joya-Barrero
+   Carme Huguet
+   Jillian Pearse
+AF Valentina Joya-Barrero
+   Carme Huguet
+   Jillian Pearse
+TI Natural and Anthropogenic Sources of Cadmium in Cacao Crop Soils of Santander, Colombia
+SO Soil Systems
+LA en
+DT article
+DE cadmium
+   Theobroma cacao
+   cocoa beans
+   soil contamination
+   anthropogenic sources
+   parent rock
+   organic fertilizer
+   bioaccumulation
+   metal bioavailability
+   cadmium uptake by plants
+   cadmium reduction
+   soil microbes
+   fertilizer testing
+   Santander, Colombia
+AB Elevated cadmium (Cd) levels in cacao products have been detected in a major cacao-producing region of Colombia, with concentrations well above those permitted for export and posing a potential threat to human health. Geochemical and petrographic analyses of fertilizer, soil and rocks from three farms were used to determine the origin of Cd. Parent rocks were the main source of the Cd in soils, while organic fertilizer may have further contributed to elevated metal content in one farm. High Cd levels in the organic fertilizer were most likely due to bioaccumulation, since it was sourced from animals in the same area. Even though the soil pH range, elevated OM content and the presence of Mn and K diminish bioavailability, the extremely high Cd content in soils results nonetheless in significant uptake by the plants and subsequent accumulation in cocoa beans. Traditional methods to reduce Cd adsorption, such as the addition of calcium, will not be effective in this case. Instead, the selection of cacao species that are naturally low accumulators and amendment with soil microorganisms with mineralization and biotransformation capabilities, as well as testing of fertilizers before application, could all be cost-effective solutions to reduce Cd in the final product.
+C1 Department of Geosciences, Los Andes University, Bogotá 111711, Colombia
+   Department of Geosciences, Los Andes University, Bogotá 111711, Colombia
+   Department of Geological Sciences, California State University, Long Beach, CA 90840, USA
+CR https://openalex.org/W765200568
+   https://openalex.org/W891599851
+   https://openalex.org/W1523748678
+   https://openalex.org/W1549552139
+   https://openalex.org/W1676410057
+   https://openalex.org/W1884252669
+   https://openalex.org/W1967614308
+   https://openalex.org/W1967984089
+   https://openalex.org/W1970658270
+   https://openalex.org/W1976869534
+   https://openalex.org/W1994562923
+   https://openalex.org/W2009185073
+   https://openalex.org/W2009426515
+   https://openalex.org/W2010553550
+   https://openalex.org/W2035623289
+   https://openalex.org/W2076030511
+   https://openalex.org/W2104440497
+   https://openalex.org/W2184449723
+   https://openalex.org/W2244982081
+   https://openalex.org/W2274778262
+   https://openalex.org/W2343723709
+   https://openalex.org/W2346905224
+   https://openalex.org/W2406169569
+   https://openalex.org/W2483175429
+   https://openalex.org/W2493219903
+   https://openalex.org/W2606613477
+   https://openalex.org/W2622878138
+   https://openalex.org/W2743261708
+   https://openalex.org/W2753122547
+   https://openalex.org/W2789689135
+   https://openalex.org/W2796162149
+   https://openalex.org/W2888060923
+   https://openalex.org/W2896481774
+   https://openalex.org/W2901122596
+   https://openalex.org/W2916721994
+   https://openalex.org/W2920109314
+   https://openalex.org/W2942692274
+   https://openalex.org/W2966457192
+   https://openalex.org/W2970443356
+   https://openalex.org/W2980427099
+   https://openalex.org/W2982104496
+   https://openalex.org/W3016340529
+   https://openalex.org/W3043467684
+   https://openalex.org/W3141780785
+   https://openalex.org/W3153536758
+   https://openalex.org/W3154367987
+   https://openalex.org/W4211010266
+   https://openalex.org/W4233519004
+   https://openalex.org/W4234154900
+   https://openalex.org/W4243365531
+TC 31
+PY 2023
+DI 10.3390/soilsystems7010012
+UT W4319297599
+ER
+
+PT J
+AU Donald Adrián Galvis Neira
+   Yeirme Yaneth Jaimes Suárez
+   Jairo Rojas Molina
+   Rosalba Ruiz
+   Clara León-Moreno
+   Fabrício E. L. Carvalho
+AF Donald Adrián Galvis Neira
+   Yeirme Yaneth Jaimes Suárez
+   Jairo Rojas Molina
+   Rosalba Ruiz
+   Clara León-Moreno
+   Fabrício E. L. Carvalho
+TI Unveiling Cacao Rootstock-Genotypes with Potential Use in the Mitigation of Cadmium Bioaccumulation
+SO Plants
+LA en
+DT article
+DE Theobroma cacao
+   cadmium bioaccumulation
+   cadmium tolerance
+   rootstock genotype
+   cadmium translocation factor
+   genotypic variation
+   cadmium phytoremediation
+AB The accumulation of high cadmium (Cd) levels in cacao beans (Theobroma cacao) generate several commercial and health issues. We hypothesized that cacao phenotypic and genotypic diversity could provide new insights to decrease Cd accumulation in cacao beans. Nine cacao rootstock genotypes were evaluated for up to 90 days under 0, 6, and 12 (mg·kg-1) of CdCl2 exposure and Cd content and plant growth dynamics were measured in leaves, stems, and roots. Data revealed that all cacao genotypes studied here were highly tolerant to Cd, since they presented tolerance index ≥ 60%. In shoots, EET61 and PA46 presented the higher (~270 mg·kg DW-1) and lower (~20 mg·kg DW-1) Cd concentration, respectively. Accordingly, only the EET61 showed an increase in the shoot cadmium translocation factor over the 90 days of exposure. However, when analyzing cadmium allocation to different organs based on total plant dry mass production, none of the genotypes maintained high Cd compartmentalization into roots, since P46, which was the genotype with the highest allocation of Cd to the roots, presented only 20% of total cadmium per plant in this plant organ and 80% allocated into the shoots, under Cd 12 (mg·kg-1) and after 90 days of exposure. Thus, genotypic/phenotypic variability in cacao rootstocks may provide valuable strategies for maximizing the reduction in Cd content in shoots. In this sense, IMC67 and PA46 were the ones that stood out in the present study.
+C1 Centro de Investigación La Suiza, Corporación Colombiana de Investigación Agropecuaria (Agrosavia), Rionegro 250047, Colombia
+   Facultad de Ciencias Básicas, Universidad de Córdoba, Montería 230002, Colombia
+   Centro de Investigación La Suiza, Corporación Colombiana de Investigación Agropecuaria (Agrosavia), Rionegro 250047, Colombia
+   Centro de Investigación La Suiza, Corporación Colombiana de Investigación Agropecuaria (Agrosavia), Rionegro 250047, Colombia
+   Facultad de Ciencias Básicas, Universidad de Córdoba, Montería 230002, Colombia
+   Centro de Investigación La Suiza, Corporación Colombiana de Investigación Agropecuaria (Agrosavia), Rionegro 250047, Colombia
+   Centro de Investigación La Suiza, Corporación Colombiana de Investigación Agropecuaria (Agrosavia), Rionegro 250047, Colombia
+CR https://openalex.org/W1764196437
+   https://openalex.org/W1964001024
+   https://openalex.org/W1967490454
+   https://openalex.org/W1971252033
+   https://openalex.org/W1985042034
+   https://openalex.org/W1994171658
+   https://openalex.org/W2006426662
+   https://openalex.org/W2026178384
+   https://openalex.org/W2052480614
+   https://openalex.org/W2053511457
+   https://openalex.org/W2068595801
+   https://openalex.org/W2113626726
+   https://openalex.org/W2129391197
+   https://openalex.org/W2134224159
+   https://openalex.org/W2142150916
+   https://openalex.org/W2148914893
+   https://openalex.org/W2157545049
+   https://openalex.org/W2168030850
+   https://openalex.org/W2233575791
+   https://openalex.org/W2253866952
+   https://openalex.org/W2417627831
+   https://openalex.org/W2440247599
+   https://openalex.org/W2597462464
+   https://openalex.org/W2604525666
+   https://openalex.org/W2727890735
+   https://openalex.org/W2743261708
+   https://openalex.org/W2806177889
+   https://openalex.org/W2888060923
+   https://openalex.org/W2890954322
+   https://openalex.org/W2917822753
+   https://openalex.org/W2942692274
+   https://openalex.org/W2952740519
+   https://openalex.org/W2963955582
+   https://openalex.org/W2964699278
+   https://openalex.org/W3089922536
+   https://openalex.org/W3095507239
+   https://openalex.org/W3110429302
+   https://openalex.org/W3111401295
+   https://openalex.org/W3126770169
+   https://openalex.org/W3136031677
+   https://openalex.org/W3154367987
+   https://openalex.org/W3170005713
+   https://openalex.org/W3209281332
+   https://openalex.org/W4200133998
+   https://openalex.org/W4214770239
+TC 21
+PY 2023
+DI 10.3390/plants12162941
+UT W4385812191
+ER
+
+PT J
+AU Ruth Vanderschueren
+   Jasmien Doevenspeck
+   Lieselot Goethals
+   Mirjana Andjelković
+   Nadia Waegeneers
+   Erik Smolders
+AF Ruth Vanderschueren
+   Jasmien Doevenspeck
+   Lieselot Goethals
+   Mirjana Andjelković
+   Nadia Waegeneers
+   Erik Smolders
+TI The contribution of cacao consumption to the bioaccessible dietary cadmium exposure in the Belgian population
+SO Food and Chemical Toxicology
+LA en
+DT article
+DE dietary cadmium exposure
+   chocolate
+   dark chocolate
+   wheat flour
+   food frequency questionnaire
+   24-hour dietary recall
+   Belgian population
+   dietary risk assessment
+C1 Division of Soil and Water Management, KU Leuven, Kasteelpark Arenberg 20, 3001, Heverlee, Belgium
+   Division of Soil and Water Management, KU Leuven, Kasteelpark Arenberg 20, 3001, Heverlee, Belgium
+   Division of Soil and Water Management, KU Leuven, Kasteelpark Arenberg 20, 3001, Heverlee, Belgium
+   Service Risk and Health Impact Assessment, Sciensano, Juliette Wytsmanstraat 14, 1050, Brussels, Belgium
+   Service Risk and Health Impact Assessment, Sciensano, Juliette Wytsmanstraat 14, 1050, Brussels, Belgium
+   Division of Soil and Water Management, KU Leuven, Kasteelpark Arenberg 20, 3001, Heverlee, Belgium. Electronic address: Erik.Smolders@kuleuven.be
+   Division of Soil and Water Management, KU Leuven, Kasteelpark Arenberg 20, 3001, Heverlee, Belgium
+CR https://openalex.org/W1905178827
+   https://openalex.org/W1966027718
+   https://openalex.org/W1982487036
+   https://openalex.org/W1986287389
+   https://openalex.org/W1988013656
+   https://openalex.org/W1989095321
+   https://openalex.org/W1989480289
+   https://openalex.org/W2042091358
+   https://openalex.org/W2065123366
+   https://openalex.org/W2067309788
+   https://openalex.org/W2075435443
+   https://openalex.org/W2087954616
+   https://openalex.org/W2104049853
+   https://openalex.org/W2117620078
+   https://openalex.org/W2157772146
+   https://openalex.org/W2160446463
+   https://openalex.org/W2166352102
+   https://openalex.org/W2236491414
+   https://openalex.org/W2275362516
+   https://openalex.org/W2783868672
+   https://openalex.org/W2920925854
+   https://openalex.org/W2967801547
+   https://openalex.org/W4200446195
+   https://openalex.org/W4238369423
+   https://openalex.org/W4247114541
+   https://openalex.org/W7028753500
+TC 28
+PY 2023
+DI 10.1016/j.fct.2023.113599
+UT W4313560126
+ER
+
+PT J
+AU Elnaz Barati
+   Rebekah E. T. Moore
+   Ihsan Ullah
+   Katharina Kreissig
+   Barry J. Coles
+   Jim M. Dunwell
+   Mark Rehkämper
+AF Elnaz Barati
+   Rebekah E. T. Moore
+   Ihsan Ullah
+   Katharina Kreissig
+   Barry J. Coles
+   Jim M. Dunwell
+   Mark Rehkämper
+TI An investigation of zinc isotope fractionation in cacao (Theobroma cacao L.) and comparison of zinc and cadmium isotope compositions in hydroponic plant systems under high cadmium stress
+SO Scientific Reports
+LA en
+DT article
+DE zinc isotope fractionation
+   Theobroma cacao
+   cadmium stress
+   zinc uptake
+   zinc translocation
+   cadmium translocation
+   stable isotopes
+   hydroponic plants
+   root-to-shoot translocation
+AB This study aims to establish whether zinc (Zn) and cadmium (Cd) share similar physiological mechanisms for uptake and translocation in cacao plants (Theobroma cacao L.). Multiple-collector ICP-MS was used to determine the Zn stable isotope compositions in the roots, stems and leaves of 19 diverse cacao genotypes grown in hydroponics with 20 µmol L-1 CdCl2. Additional plants of one genotype were grown in hydroponic solutions containing lower Cd concentrations (0 and 5 µmol L-1 added CdCl2). Regardless of the Cd concentration used in the exposures, the Zn stable isotope compositions show the same systematic patterns in plant organs, with δ66Znroot > δ66Znstem > δ66Znleaf (δ66Zn denotes relative differences in 66Zn/64Zn ratios in parts per thousand). The mean Zn stable isotope fractionation between the plants and the hydroponic solutions was ε66Znuptake = -1.15 ± 0.36‰ (2SD), indicating preferential uptake of isotopically light Zn by plants from the hydroponic solution. The mean stable isotope fractionation factor associated with translocation of Zn from roots to shoots, ε66Znseq-mob = + 0.52 ± 0.36‰ (2SD), shows that isotopically heavy Zn is preferentially sequestered in the cacao roots, whilst isotopically light Zn is mobilised to the leaves. A comparison with the Cd stable isotope compositions of the same plants shows that both isotopically light Zn and Cd are preferentially taken up by cacao plants. In contrast to Zn, however, the cacao roots retain isotopically light Cd and transfer isotopically heavy Cd to the leaves.
+C1 Department of Earth Science and Engineering, Imperial College London, London, UK. eb1818@ic.ac.uk
+   Department of Earth Science and Engineering, Imperial College London, London, UK
+   Department of Earth Science and Engineering, Imperial College London, London, UK
+   School of Agriculture, Policy and Development, University of Reading, Reading, UK
+   Department of Earth Science and Engineering, Imperial College London, London, UK
+   Department of Earth Science and Engineering, Imperial College London, London, UK
+   School of Agriculture, Policy and Development, University of Reading, Reading, UK
+   Department of Earth Science and Engineering, Imperial College London, London, UK
+CR https://openalex.org/W87463999
+   https://openalex.org/W765200568
+   https://openalex.org/W891905951
+   https://openalex.org/W1524978295
+   https://openalex.org/W1828380084
+   https://openalex.org/W1966467864
+   https://openalex.org/W1968083501
+   https://openalex.org/W1968829940
+   https://openalex.org/W1974669309
+   https://openalex.org/W1981050178
+   https://openalex.org/W1985356900
+   https://openalex.org/W2007851219
+   https://openalex.org/W2019180529
+   https://openalex.org/W2026178384
+   https://openalex.org/W2031921245
+   https://openalex.org/W2043933916
+   https://openalex.org/W2047062196
+   https://openalex.org/W2061846814
+   https://openalex.org/W2067838278
+   https://openalex.org/W2073329425
+   https://openalex.org/W2089671620
+   https://openalex.org/W2090481564
+   https://openalex.org/W2122294036
+   https://openalex.org/W2123607666
+   https://openalex.org/W2129416242
+   https://openalex.org/W2131460491
+   https://openalex.org/W2159554322
+   https://openalex.org/W2264552914
+   https://openalex.org/W2312333120
+   https://openalex.org/W2312572079
+   https://openalex.org/W2462557741
+   https://openalex.org/W2466627295
+   https://openalex.org/W2555459736
+   https://openalex.org/W2560955326
+   https://openalex.org/W2566676043
+   https://openalex.org/W2585007529
+   https://openalex.org/W2588742316
+   https://openalex.org/W2666833690
+   https://openalex.org/W2743261708
+   https://openalex.org/W2753122547
+   https://openalex.org/W2774321968
+   https://openalex.org/W2801854322
+   https://openalex.org/W2809959158
+   https://openalex.org/W2888060923
+   https://openalex.org/W2888529779
+   https://openalex.org/W2890954322
+   https://openalex.org/W2895860202
+   https://openalex.org/W2909191297
+   https://openalex.org/W2921164842
+   https://openalex.org/W2942692274
+   https://openalex.org/W2963520106
+   https://openalex.org/W2982104496
+   https://openalex.org/W2999766669
+   https://openalex.org/W3007102577
+   https://openalex.org/W3011805103
+   https://openalex.org/W3013020445
+   https://openalex.org/W3046852141
+   https://openalex.org/W3095507239
+   https://openalex.org/W3098338075
+   https://openalex.org/W3137572548
+   https://openalex.org/W3141780785
+   https://openalex.org/W3202585088
+   https://openalex.org/W3203033673
+   https://openalex.org/W3209970205
+   https://openalex.org/W4200112035
+   https://openalex.org/W4212926861
+   https://openalex.org/W4213096196
+   https://openalex.org/W4213208999
+   https://openalex.org/W4224275130
+   https://openalex.org/W4303980971
+TC 12
+PY 2023
+DI 10.1038/s41598-023-30899-z
+UT W4353072320
+ER
+
+PT J
+AU Henry A. Cordoba-Novoa
+   Jeimmy Cáceres-Zambrano
+   Esperanza Torres Rojas
+AF Henry A. Cordoba-Novoa
+   Jeimmy Cáceres-Zambrano
+   Esperanza Torres Rojas
+TI Isolation of native cadmium-tolerant bacteria and fungi from cacao (Theobroma cacao L.) - Cultivated soils in central Colombia
+SO Heliyon
+LA en
+DT article
+DE cadmium-tolerant bacteria
+   cadmium tolerance
+   Theobroma cacao
+   heavy metal contamination
+   soil cadmium
+   cadmium bioaccumulation
+   Pseudomonas
+   Burkholderia
+   Metarhizium
+   Annulohypoxylon
+   soil nutrient cycling
+   soil management
+AB Cadmium (Cd) is one of the most toxic heavy metals for human health. It can be present in multiple food products, including cocoa cultivated in regions with high soil Cd concentrations. A strategy to minimize Cd uptake by cacao trees is using cadmium-tolerant bacteria (CdtB) and filamentous fungi (CdtF) to reduce Cd availability in soils. We isolated culturable CdtB and CdtF from different locations in a cocoa-producing region in central Colombia. A total of 42 CdtB and 30 CdtF morphotypes were isolated from locations with varying natural Cd concentrations. In vitro characterizations showed that in addition to their resistance to Cd, bacteria and fungi are involved in the nutrient cycling of N, P, and C in the soil. Bacterial morphotypes from genera Pseudomonas and Burkholderia grew in concentrations up to 140 mg kg-1 Cd. Among the isolated fungi, P. igniaria, Metarhizium sp., and Annulohypoxylon sp. were the most resistant, with the highest average Cd bioaccumulation, Cd remotion, and tolerance. We present new information about the native culturable bacterial morphotypes associated with cacao plants and, to the best of our knowledge, this is the first report of Cd-TF associated with cacao crops. Our results expand the knowledge about culturable CdtB and CdtF in cacao-cultivated soils and their interaction with key soil elements, with the potential to develop integrated soil management strategies.
+C1 Faculty of Agricultural Sciences, Agrobiodiversity and Biotecnhology Research Group, Universidad Nacional de Colombia, Bogotá D.C
+   Faculty of Agricultural Sciences, Universidad Nacional de Colombia, Bogotá D.C., Colombia
+   Faculty of Agricultural Sciences, Agrobiodiversity and Biotecnhology Research Group, Universidad Nacional de Colombia, Bogotá D.C
+   Faculty of Agricultural Sciences, Universidad Nacional de Colombia, Bogotá D.C., Colombia
+   Faculty of Agricultural Sciences, Agrobiodiversity and Biotecnhology Research Group, Universidad Nacional de Colombia, Bogotá D.C
+   Faculty of Agricultural Sciences, Universidad Nacional de Colombia, Bogotá D.C., Colombia
+CR https://openalex.org/W68330423
+   https://openalex.org/W134386632
+   https://openalex.org/W154043348
+   https://openalex.org/W371409399
+   https://openalex.org/W765200568
+   https://openalex.org/W1549552139
+   https://openalex.org/W1560352563
+   https://openalex.org/W1563113779
+   https://openalex.org/W1679009902
+   https://openalex.org/W1903143607
+   https://openalex.org/W1925348179
+   https://openalex.org/W1951432627
+   https://openalex.org/W1964625349
+   https://openalex.org/W1970346188
+   https://openalex.org/W1971990526
+   https://openalex.org/W1973369720
+   https://openalex.org/W1979016689
+   https://openalex.org/W1983997026
+   https://openalex.org/W1992847845
+   https://openalex.org/W1995017141
+   https://openalex.org/W2002714080
+   https://openalex.org/W2002763463
+   https://openalex.org/W2008665651
+   https://openalex.org/W2013433351
+   https://openalex.org/W2018572750
+   https://openalex.org/W2022255441
+   https://openalex.org/W2022356808
+   https://openalex.org/W2022434891
+   https://openalex.org/W2024797230
+   https://openalex.org/W2026036017
+   https://openalex.org/W2027689285
+   https://openalex.org/W2030966943
+   https://openalex.org/W2031664179
+   https://openalex.org/W2042042964
+   https://openalex.org/W2048861743
+   https://openalex.org/W2049008075
+   https://openalex.org/W2049361684
+   https://openalex.org/W2051694065
+   https://openalex.org/W2057285125
+   https://openalex.org/W2065139830
+   https://openalex.org/W2067309788
+   https://openalex.org/W2068740659
+   https://openalex.org/W2071678372
+   https://openalex.org/W2072655659
+   https://openalex.org/W2074126222
+   https://openalex.org/W2078829686
+   https://openalex.org/W2079406695
+   https://openalex.org/W2080233581
+   https://openalex.org/W2083137430
+   https://openalex.org/W2089089348
+   https://openalex.org/W2092544281
+   https://openalex.org/W2092632987
+   https://openalex.org/W2092912481
+   https://openalex.org/W2094861945
+   https://openalex.org/W2095214824
+   https://openalex.org/W2097706568
+   https://openalex.org/W2097737960
+   https://openalex.org/W2103996592
+   https://openalex.org/W2104980372
+   https://openalex.org/W2107338600
+   https://openalex.org/W2115832415
+   https://openalex.org/W2120218267
+   https://openalex.org/W2120686070
+   https://openalex.org/W2121402080
+   https://openalex.org/W2122777563
+   https://openalex.org/W2124057752
+   https://openalex.org/W2127147011
+   https://openalex.org/W2129031161
+   https://openalex.org/W2133862453
+   https://openalex.org/W2134171228
+   https://openalex.org/W2135847383
+   https://openalex.org/W2138285303
+   https://openalex.org/W2141817984
+   https://openalex.org/W2150747368
+   https://openalex.org/W2157138567
+   https://openalex.org/W2169699019
+   https://openalex.org/W2171527912
+   https://openalex.org/W2199912834
+   https://openalex.org/W2205789542
+   https://openalex.org/W2230795799
+   https://openalex.org/W2236491414
+   https://openalex.org/W2290517255
+   https://openalex.org/W2311203695
+   https://openalex.org/W2315850169
+   https://openalex.org/W2346201980
+   https://openalex.org/W2404493524
+   https://openalex.org/W2417056951
+   https://openalex.org/W2461820405
+   https://openalex.org/W2464538377
+   https://openalex.org/W2561357360
+   https://openalex.org/W2562864277
+   https://openalex.org/W2564364396
+   https://openalex.org/W2602786599
+   https://openalex.org/W2609957552
+   https://openalex.org/W2611408476
+   https://openalex.org/W2727890735
+   https://openalex.org/W2735170573
+   https://openalex.org/W2742504379
+   https://openalex.org/W2743066213
+   https://openalex.org/W2753122547
+   https://openalex.org/W2755353116
+   https://openalex.org/W2766201642
+   https://openalex.org/W2789689135
+   https://openalex.org/W2803540966
+   https://openalex.org/W2804060790
+   https://openalex.org/W2804932199
+   https://openalex.org/W2811429006
+   https://openalex.org/W2887649691
+   https://openalex.org/W2890735437
+   https://openalex.org/W2906705089
+   https://openalex.org/W2908405655
+   https://openalex.org/W2912799455
+   https://openalex.org/W2920109314
+   https://openalex.org/W2964692210
+   https://openalex.org/W2973919625
+   https://openalex.org/W3007102577
+   https://openalex.org/W3016009242
+   https://openalex.org/W3016478555
+   https://openalex.org/W3018223776
+   https://openalex.org/W3032853127
+   https://openalex.org/W3036557520
+   https://openalex.org/W3154367987
+   https://openalex.org/W3193776298
+   https://openalex.org/W3209281332
+   https://openalex.org/W3216214081
+   https://openalex.org/W4214770239
+   https://openalex.org/W4300948073
+   https://openalex.org/W7000207046
+TC 12
+PY 2023
+DI 10.1016/j.heliyon.2023.e22489
+UT W4388764819
+ER
+
+PT J
+AU Hester Blommaert
+   Géraldine Sarret
+   Eduardo Chávez
+   Erik Smolders
+   Ruth Vanderschueren
+AF Hester Blommaert
+   Géraldine Sarret
+   Eduardo Chávez
+   Erik Smolders
+   Ruth Vanderschueren
+TI Cadmium Speciation in Cacao Beans Changes During a Fermentation-Like Incubation
+SO Food Chemistry
+LA en
+DT article
+DE cadmium
+   cadmium speciation
+   cocoa beans
+   fermentation
+   cadmium solubility
+   sulfur-containing ligands
+   oxygen ligands
+   pH effect
+   cadmium migration
+   X-ray absorption spectroscopy
+   speciation calculations
+C1 Université Grenoble Alpes, Université Savoie Mont Blanc, CNRS, IRD, Univ. G. Eiffel, ISTerre, Grenoble, France. Electronic address: erik.smolders@kuleuven.be
+   ISTerre - Institut des Sciences de la Terre (ISTerre, OSUG-C (Maison des Géosciences), 1381, rue de la Piscine, 38610 GIERES
+ISTerre, Université Savoie Mont Blanc, Campus Scientifique, 73376 Le Bourget-du-Lac Cedex - France)
+   Université Grenoble Alpes, Université Savoie Mont Blanc, CNRS, IRD, Univ. G. Eiffel, ISTerre, Grenoble, France. Electronic address: Geraldine.sarret@univ-grenoble-alpes.fr
+   ISTerre - Institut des Sciences de la Terre (ISTerre, OSUG-C (Maison des Géosciences), 1381, rue de la Piscine, 38610 GIERES
+ISTerre, Université Savoie Mont Blanc, Campus Scientifique, 73376 Le Bourget-du-Lac Cedex - France)
+   Escuela Superior Politécnica del Litoral, ESPOL, Facultad de Ciencias de la Vida, Campus Gustavo Galindo Km. 30.5 Vía Perimetral, P.O. Box 09-01-5863, Guayaquil, Ecuador. Electronic address: fchavez@espol.edu.ec
+   ESPOL - Escuela Superior Politécnica del Litoral [Guayaquil] (Campus Gustavo Galindo - 2019 - Guayaquil - Ecuador)
+   Division of Soil and Water Management, KU Leuven, Kasteelpark Arenberg 20, 3001 Heverlee, Belgium. Electronic address: erik.smolders@kuleuven.be
+   KULeuven, Heverlee Belgium (France)
+   Division of Soil and Water Management, KU Leuven, Kasteelpark Arenberg 20, 3001 Heverlee, Belgium. Electronic address: ruth.vanderschueren@gmail.com
+   KULeuven, Heverlee Belgium (France)
+CR https://openalex.org/W998601600
+   https://openalex.org/W1575211880
+   https://openalex.org/W1995275534
+   https://openalex.org/W2000090586
+   https://openalex.org/W2050950490
+   https://openalex.org/W2053879602
+   https://openalex.org/W2075435443
+   https://openalex.org/W2110802603
+   https://openalex.org/W2194795166
+   https://openalex.org/W2236491414
+   https://openalex.org/W2499305242
+   https://openalex.org/W2500094049
+   https://openalex.org/W2606834698
+   https://openalex.org/W2783868672
+   https://openalex.org/W2888060923
+   https://openalex.org/W2965551799
+   https://openalex.org/W2966457192
+   https://openalex.org/W2967801547
+   https://openalex.org/W2980546057
+   https://openalex.org/W2998903651
+   https://openalex.org/W3086628621
+   https://openalex.org/W3141780785
+   https://openalex.org/W3157495234
+   https://openalex.org/W3160159464
+   https://openalex.org/W3193673674
+   https://openalex.org/W4290963885
+   https://openalex.org/W4310540285
+   https://openalex.org/W4313893464
+TC 8
+PY 2023
+DI 10.1016/j.foodchem.2023.137068
+UT W4385679541
+ER
+
+PT J
+AU Kevin Carrillo-Montoya
+   Mariela Florencia Martínez
+   Laura Ramírez
+   David Argüello
+   Eduardo Chávez
+AF Kevin Carrillo-Montoya
+   Mariela Florencia Martínez
+   Laura Ramírez
+   David Argüello
+   Eduardo Chávez
+TI Cadmium (Cd) distribution and soil-plant relationship in cacao farms in Costa Rica
+SO Environmental Monitoring and Assessment
+LA en
+DT article
+DE cadmium
+   Theobroma cacao
+   plant-soil interactions
+   soil contamination
+   soil organic carbon
+   leaf nutrient content
+   orchard management
+   altitude
+   Huetar Norte
+   Costa Rica
+AB The current cadmium (Cd) regulations in chocolate threatens cacao supply chain in different Latin American countries. The factors involve in cadmium accumulation in cacao beans have been poorly studied in Central America. The objective of this research was to identify the geographical location of Cd hotspots as well as soil and management factors contributing to Cd concentration in cacao beans. A survey was carried out and soil, leaves and beans samples were taken in 150 producing farms in the three major cacao regions in Costa Rica. Total soil Cd concentration was found in a range of < 0.1 to 1.05 mg kg− 1 (mean 0.22 mg kg− 1), these concentrations are within the range of uncontaminated soils. Bean Cd concentration was found in a range of 0.12 to 3.23 average (0.56 mg kg− 1) and 22% of the samples exceeded a selected threshold of 0.8 mg kg− 1. These elevated Cd concentrations were distributed mostly in the Huetar Caribe and Huetar Norte regions. Variability in bean Cd concentration were better explained with total soil Cd and % of soil organic carbon (SOC) (R2 = 0.62, p < 0.05). In addition, bean Cd concentration was affected by leaf nutrient content and management practices. Leaf Zn and P were positively correlated to bean Cd while K and Mn were negatively correlated (p < 0,05). Likewise, altitude and orchard age were also negatively correlated. Overall, this study highlights that Cd contamination does not occur in the extend of other Latin American countries such as Ecuador, Colombia or Honduras. Nevertheless, research is needed in hotspot areas to assess the feasibility of mitigation strategies, particularly the use of mineral or organic amendments, which will allow better planning for existing development or expansion of new cacao-growing areas in the country.
+C1 Instituto Nacional de Innovación y Transferencia en Tecnología Agropecuaria, INTA, P.O Box 382-1007, San José, Costa Rica. kcarrillo@inta.go.cr
+   Instituto Nacional de Innovación y Transferencia en Tecnología Agropecuaria, INTA, P.O Box 382-1007, San José, Costa Rica
+   Instituto Nacional de Innovación y Transferencia en Tecnología Agropecuaria, INTA, P.O Box 382-1007, San José, Costa Rica
+   Instituto Nacional de Innovación y Transferencia en Tecnología Agropecuaria, INTA, P.O Box 382-1007, San José, Costa Rica
+   Escuela Superior Politécnica del Litoral, ESPOL, Facultad de Ciencias de la Vida, Campus Gustavo Galindo, P.O. Box 09-01-5863, Km 30.5 Vía Perimetral, Guayaquil, Ecuador
+   Escuela Superior Politécnica del Litoral, ESPOL, Facultad de Ciencias de la Vida, Campus Gustavo Galindo, P.O. Box 09-01-5863, Km 30.5 Vía Perimetral, Guayaquil, Ecuador
+CR https://openalex.org/W765200568
+   https://openalex.org/W1549552139
+   https://openalex.org/W1601020443
+   https://openalex.org/W1974345483
+   https://openalex.org/W2005185280
+   https://openalex.org/W2020840533
+   https://openalex.org/W2077701817
+   https://openalex.org/W2093932583
+   https://openalex.org/W2107539564
+   https://openalex.org/W2107876966
+   https://openalex.org/W2121899243
+   https://openalex.org/W2140964565
+   https://openalex.org/W2163287509
+   https://openalex.org/W2236491414
+   https://openalex.org/W2285819490
+   https://openalex.org/W2314045446
+   https://openalex.org/W2589028960
+   https://openalex.org/W2606412069
+   https://openalex.org/W2609564218
+   https://openalex.org/W2727890735
+   https://openalex.org/W2743261708
+   https://openalex.org/W2753122547
+   https://openalex.org/W2802692624
+   https://openalex.org/W2888060923
+   https://openalex.org/W2916721994
+   https://openalex.org/W2962679080
+   https://openalex.org/W2967801547
+   https://openalex.org/W2982104496
+   https://openalex.org/W2985411447
+   https://openalex.org/W2996509104
+   https://openalex.org/W2997916380
+   https://openalex.org/W3092337181
+   https://openalex.org/W3112121750
+   https://openalex.org/W3141780785
+   https://openalex.org/W3154367987
+   https://openalex.org/W3180218733
+   https://openalex.org/W4210372785
+   https://openalex.org/W4234154900
+   https://openalex.org/W4247114541
+   https://openalex.org/W4252221995
+   https://openalex.org/W4310540285
+   https://openalex.org/W4364374279
+TC 14
+PY 2023
+DI 10.1007/s10661-023-11817-2
+UT W4386726427
+ER
+
+PT J
+AU Geomar Vallejos-Torres
+   Nery Gaona-Jiménez
+   Alberto Alva-Arévalo
+   Christopher Paredes
+   Andi Lozano-Chung
+   Jorge Saavedra
+   Luis Arévalo
+   Keneth Reátegui Del Águila
+   Wilfredo Mendoza
+   César Marín
+AF Geomar Vallejos-Torres
+   Nery Gaona-Jiménez
+   Alberto Alva-Arévalo
+   Christopher Paredes
+   Andi Lozano-Chung
+   Jorge Saavedra
+   Luis Arévalo
+   Keneth Reátegui Del Águila
+   Wilfredo Mendoza
+   César Marín
+TI Cadmium uptake and mycorrhization by cacao clones in agroforestry and monoculture systems of Peruvian Amazon
+SO Bioagro
+LA en
+DT article
+DE cadmium uptake
+   mycorrhizal colonization
+   cacao clones
+   cocoa agroforestry
+   production systems
+   soil cadmium
+   extraradical mycelium
+   Peruvian Amazon
+AB The production system influences the cadmium (Cd) content and mycorrhization in cocoa plantations. The objective of this study was to determine the effects of different production systems on Cd uptake and the presence of mycorrhizas in cacao clones in field conditions, in the Peruvian Amazon. Twelve subplots of 108 m2 were selected in representative cocoa cultivation systems under agroforestry (AF) and monoculture (MON), with the cocoa clones ICS and CCN. Significant differences and data distribution were evaluated using ANOVA, principal component analysis, and Tukey's tests. Mycorrhizal colonization was higher in the AF_ICS system (71.11%) while the length of the extraradical mycelium was higher in the AF_CCN system (17.23%). The highest Cd content in soils was found under the AF_CCN and AF_ICS systems, both with 0.39 mg kg-1. The Cd content in cacao roots, leaves, and beans were higher in the MON_CCN system with 1.87, 2.06, and 1.12 mg kg-1 respectively. Cocoa monocultures (with both clones) generally showed lower levels of mycorrhizal colonization than agroforestry systems, which in turn (also for both clones) presented higher Cd content in beans, even exceeding the limit established by the world health authorities.
+C1 Universidad César Vallejo, Maronilla, Cacatachi, San Martín, Perú. Centro de Investigación e Innovación para el Cambio Climático (CiiCC), Universidad Santo Tomás. Valdivia, Chile
+   Centro de Investigación e Innovación para el Cambio Climático (CiiCC), Universidad Santo Tomás. Valdivia, Chile
+   Universidad César Vallejo, Maronilla, Cacatachi, San Martín, Perú. Geomar
+   Universidad César Vallejo, Maronilla, Cacatachi, San Martín, Perú
+   Universidad César Vallejo, Maronilla, Cacatachi, San Martín, Perú. Geomar
+   Universidad Nacional de San Martín, Tarapoto, San Martín, Perú
+   Universidad Nacional Autónoma de Alto Amazonas (UNAAA), Loreto, Alto Amazonas, Yurimaguas. Perú
+   Universidad Nacional Autónoma de Alto Amazonas (UNAAA), Loreto, Alto Amazonas, Yurimaguas
+   Universidad Nacional de San Martín, Tarapoto, San Martín, Perú
+   Universidad Nacional Autónoma de Alto Amazonas (UNAAA), Loreto, Alto Amazonas, Yurimaguas. Perú
+   Universidad Nacional Autónoma de Alto Amazonas (UNAAA), Loreto, Alto Amazonas, Yurimaguas
+   Universidad Nacional Autónoma de Alto Amazonas (UNAAA), Loreto, Alto Amazonas, Yurimaguas. Perú
+   Universidad Nacional Autónoma de Alto Amazonas (UNAAA), Loreto, Alto Amazonas, Yurimaguas
+   Universidad Nacional Intercultural de la Amazonía, Pucallpa, Perú
+   Universidad Católica Sedes Sapientiae, Los Olivos, Lima, Perú
+   Centro de Investigación e Innovación para el Cambio Climático (CiiCC), Universidad Santo Tomás. Valdivia, Chile. Amsterdam Institute for Life and Environment, section Ecology & Evolution, Vrije Universiteit Amsterdam, Netherlands
+   Amsterdam Institute for Life and Environment, section Ecology & Evolution, Vrije Universiteit Amsterdam, Netherlands 237
+   Centro de Investigación e Innovación para el Cambio Climático (CiiCC), Universidad Santo Tomás. Valdivia, Chile
+CR https://openalex.org/W26326045
+   https://openalex.org/W765200568
+   https://openalex.org/W891599851
+   https://openalex.org/W933397285
+   https://openalex.org/W1931273707
+   https://openalex.org/W1967679886
+   https://openalex.org/W1972904011
+   https://openalex.org/W2066260395
+   https://openalex.org/W2085258124
+   https://openalex.org/W2122489925
+   https://openalex.org/W2137584529
+   https://openalex.org/W2270936398
+   https://openalex.org/W2422368486
+   https://openalex.org/W2509703410
+   https://openalex.org/W2561357360
+   https://openalex.org/W2614129778
+   https://openalex.org/W2727890735
+   https://openalex.org/W2753122547
+   https://openalex.org/W2790580708
+   https://openalex.org/W2792482912
+   https://openalex.org/W2793464072
+   https://openalex.org/W2884909851
+   https://openalex.org/W2888060923
+   https://openalex.org/W2915347831
+   https://openalex.org/W2916721994
+   https://openalex.org/W2942692274
+   https://openalex.org/W2963799090
+   https://openalex.org/W2997916380
+   https://openalex.org/W3007102577
+   https://openalex.org/W3016478555
+   https://openalex.org/W3022502855
+   https://openalex.org/W3042218289
+   https://openalex.org/W3092337181
+   https://openalex.org/W3095274116
+   https://openalex.org/W3113346291
+   https://openalex.org/W3174204540
+   https://openalex.org/W4205948387
+   https://openalex.org/W4206283425
+TC 11
+PY 2023
+DI 10.51372/bioagro353.7
+UT W4386415533
+ER
+
+PT J
+AU Enma Elena Espinoza Echeverría
+   María Elizabeth Canchingre-Bone
+   Dolores De Lourdes Andrade Benalcázar
+   Sócrates Francisco Serrano Guerrero
+AF Enma Elena Espinoza Echeverría
+   María Elizabeth Canchingre-Bone
+   Dolores De Lourdes Andrade Benalcázar
+   Sócrates Francisco Serrano Guerrero
+TI Presence of cadmium in cocoa (Theobroma cacao, L.) soils in the province of Esmeraldas-Ecuador
+SO Sapienza: International Journal of Interdisciplinary Studies
+LA en
+DT article
+DE cadmium
+   Theobroma cacao
+   soil contamination
+   heavy metal uptake by plants
+   cocoa beans
+   Esmeraldas province
+   food safety
+AB The province of Esmeraldas, where the research was carried out, is recognized for the quality of its fine aroma cocoa (Theobroma cacao, L.), which is highly sought after internationally, but the regulation for cadmium by the European Union has restricted its commercialization, for Therefore, with the objective of evaluating the presence of cadmium in the soil, leaves and almonds, to establish its mobility and absorption by the plant, 51 farms from the Eloy Alfaro, Muisne and Atacames cantons were sampled that have cocoa crops of more than 5 years of age, applying a zig zag sampling, the lowest average values of cadmium in the soil were found in Colón Eloy (0.064 ppm. Kg-1), while the highest were obtained in the soils of Muisne and Atacames (0.147 and 0.145 ppm. Kg-1 respectively); in the leaves, the data were 6.96 and 11.50 ppm. Kg-1 for these locations, respectively. In cocoa beans, both in Colón Eloy, Muisne and Atacames, they were high (1.09; 1.99 and 2.08 ppm. Kg-1, respectively) with respect to the maximum limits of Cd, established by the European Union (0.10 to 0.80 μg .kg-1). It is concluded that the analyzed samples yielded values greater than 0.1 ppm. Kg-1 considered contaminants, due to the fact that Cd, due to its mobility, is easily absorbed by cocoa plants, which is reflected in its content in the leaves and fruits, for Therefore, remedial measures must be applied to help producers recover their commercialization in the world.
+C1 Technical University Luis Vargas Torres de Esmeraldas, Ecuador
+   Technical University Luis Vargas Torres de Esmeraldas, Ecuador
+   Technical University Luis Vargas Torres de Esmeraldas, Ecuador
+   Technical University Luis Vargas Torres de Esmeraldas, Ecuador
+CR https://openalex.org/W765200568
+   https://openalex.org/W2290476238
+   https://openalex.org/W2763276929
+   https://openalex.org/W2888060923
+   https://openalex.org/W2966101003
+   https://openalex.org/W2966853542
+   https://openalex.org/W2993650324
+   https://openalex.org/W3007102577
+   https://openalex.org/W3026885243
+   https://openalex.org/W3171988607
+   https://openalex.org/W3183396774
+   https://openalex.org/W3199861435
+   https://openalex.org/W4205187879
+   https://openalex.org/W4206283425
+   https://openalex.org/W4224248549
+   https://openalex.org/W4294653649
+   https://openalex.org/W4303832831
+   https://openalex.org/W4303832967
+   https://openalex.org/W4313247407
+   https://openalex.org/W4318207142
+   https://openalex.org/W4318253635
+   https://openalex.org/W4323345623
+   https://openalex.org/W7008735461
+TC 3
+PY 2023
+DI 10.51798/sijis.v4i2.682
+UT W4385668501
+ER
+
+PT J
+AU Sandra Lorena Zavala-Guerrero
+   Abby Solange Da Cruz-Rodriguez
+   J. Zavala
+   Steve Dann Camargo Hinostroza
+   N. Balbin
+AF Sandra Lorena Zavala-Guerrero
+   Abby Solange Da Cruz-Rodriguez
+   J. Zavala
+   Steve Dann Camargo Hinostroza
+   N. Balbin
+TI Effect of Compost and Humus of Organic Solid Waste on the Reduction of Cadmium in the Soil and in Different Organic of Seedlings Theobroma cacao (CACAO) in Nursery
+SO Environmental science and engineering
+LA en
+DT conference-paper
+DE compost
+   humus
+   organic solid waste
+   cadmium
+   soil contamination
+   Theobroma cacao
+   cocoa seedlings
+   nurseries
+   cadmium bioavailability
+   organic matter
+   humic substances
+   cadmium adsorption
+   seedling growth
+C1 Universidad Nacional Agraria de La Selva, Tingo María, Perú
+   Universidad Nacional Agraria de La Selva, Tingo María, Perú
+   Universidad Nacional Agraria de La Selva, Tingo María, Perú
+   Universidad Continental, Huancayo, Perú
+   Universidad Continental, Huancayo, Perú
+CR https://openalex.org/W2395010943
+TC 0
+PY 2023
+DI 10.1007/978-981-19-9440-1_5
+UT W4385222193
+ER
+
+PT J
+AU Nicolle Moreira de Almeida
+   Alex-Alan Furtado de Almeida
+   Nayara de Almeida Santos
+   Irma Yuliana Mora-Ocampo
+   Carlos Priminho Pirovani
+AF Nicolle Moreira de Almeida
+   Alex-Alan Furtado de Almeida
+   Nayara de Almeida Santos
+   Irma Yuliana Mora-Ocampo
+   Carlos Priminho Pirovani
+TI Leaf proteomic profiles in cacao scion-rootstock combinations tolerant and intolerant to cadmium toxicity
+SO Plant Physiology and Biochemistry
+LA en
+DT article
+DE Theobroma cacao
+   cadmium toxicity
+   cadmium tolerance
+   scion-rootstock combinations
+   leaf proteome
+   cadmium accumulation
+   antioxidant enzymes
+   ascorbate peroxidase
+   superoxide dismutase
+   metalloproteins
+   ferredoxin
+   rubredoxin
+   thioredoxin
+   ABC transporters
+   reactive oxygen species
+   CCN-51
+   cadmium detoxification
+C1 Department of Biological Sciences, State University of Santa Cruz, Highway Jorge Amado, Km 16, 45662-900, Ilhéus, BA, Brazil. Electronic address: collealmeida@yahoo.com.br
+   Department of Biological Sciences, State University of Santa Cruz, Highway Jorge Amado, Km 16, 45662-900, Ilhéus, BA, Brazil
+   Department of Biological Sciences, State University of Santa Cruz, Highway Jorge Amado, Km 16, 45662-900, Ilhéus, BA, Brazil. Electronic address: alexalan.uesc@gmail.com
+   Department of Biological Sciences, State University of Santa Cruz, Highway Jorge Amado, Km 16, 45662-900, Ilhéus, BA, Brazil
+   Department of Biological Sciences, State University of Santa Cruz, Highway Jorge Amado, Km 16, 45662-900, Ilhéus, BA, Brazil. Electronic address: nayara1santos@live.com
+   Department of Biological Sciences, State University of Santa Cruz, Highway Jorge Amado, Km 16, 45662-900, Ilhéus, BA, Brazil
+   Department of Biological Sciences, State University of Santa Cruz, Highway Jorge Amado, Km 16, 45662-900, Ilhéus, BA, Brazil. Electronic address: yuliproteomica@gmail.com
+   Department of Biological Sciences, State University of Santa Cruz, Highway Jorge Amado, Km 16, 45662-900, Ilhéus, BA, Brazil
+   Department of Biological Sciences, State University of Santa Cruz, Highway Jorge Amado, Km 16, 45662-900, Ilhéus, BA, Brazil. Electronic address: pirovanicp@gmail.com
+   Department of Biological Sciences, State University of Santa Cruz, Highway Jorge Amado, Km 16, 45662-900, Ilhéus, BA, Brazil
+CR https://openalex.org/W140060726
+   https://openalex.org/W887333893
+   https://openalex.org/W1503273986
+   https://openalex.org/W1824207682
+   https://openalex.org/W1963897967
+   https://openalex.org/W1964313477
+   https://openalex.org/W1967223467
+   https://openalex.org/W1980431510
+   https://openalex.org/W1981251819
+   https://openalex.org/W1985968098
+   https://openalex.org/W1996922638
+   https://openalex.org/W1998603660
+   https://openalex.org/W2003210646
+   https://openalex.org/W2006189460
+   https://openalex.org/W2006653730
+   https://openalex.org/W2014662834
+   https://openalex.org/W2022248861
+   https://openalex.org/W2024356586
+   https://openalex.org/W2026006387
+   https://openalex.org/W2028648357
+   https://openalex.org/W2032354733
+   https://openalex.org/W2041493424
+   https://openalex.org/W2050656784
+   https://openalex.org/W2053220783
+   https://openalex.org/W2058811099
+   https://openalex.org/W2060860316
+   https://openalex.org/W2065706688
+   https://openalex.org/W2078901461
+   https://openalex.org/W2092912481
+   https://openalex.org/W2098264451
+   https://openalex.org/W2100323315
+   https://openalex.org/W2100837269
+   https://openalex.org/W2112677400
+   https://openalex.org/W2124605331
+   https://openalex.org/W2128423825
+   https://openalex.org/W2131019943
+   https://openalex.org/W2132413143
+   https://openalex.org/W2135495896
+   https://openalex.org/W2141381879
+   https://openalex.org/W2141526484
+   https://openalex.org/W2146592050
+   https://openalex.org/W2147663934
+   https://openalex.org/W2156738261
+   https://openalex.org/W2164283892
+   https://openalex.org/W2170843464
+   https://openalex.org/W2172271307
+   https://openalex.org/W2229319487
+   https://openalex.org/W2236491414
+   https://openalex.org/W2284455097
+   https://openalex.org/W2292187449
+   https://openalex.org/W2416187693
+   https://openalex.org/W2471277916
+   https://openalex.org/W2560529824
+   https://openalex.org/W2561357360
+   https://openalex.org/W2583909037
+   https://openalex.org/W2611363539
+   https://openalex.org/W2622936221
+   https://openalex.org/W2727890735
+   https://openalex.org/W2752396376
+   https://openalex.org/W2783080184
+   https://openalex.org/W2793701757
+   https://openalex.org/W2797326673
+   https://openalex.org/W2799669072
+   https://openalex.org/W2801069618
+   https://openalex.org/W2805985794
+   https://openalex.org/W2810810006
+   https://openalex.org/W2899302777
+   https://openalex.org/W2919882957
+   https://openalex.org/W2922584268
+   https://openalex.org/W2954027458
+   https://openalex.org/W2963985731
+   https://openalex.org/W2966048227
+   https://openalex.org/W2966457192
+   https://openalex.org/W2989668768
+   https://openalex.org/W3005053632
+   https://openalex.org/W3008400334
+   https://openalex.org/W3011403806
+   https://openalex.org/W3011435593
+   https://openalex.org/W3026008178
+   https://openalex.org/W3046852141
+   https://openalex.org/W3109149997
+   https://openalex.org/W3120532131
+   https://openalex.org/W3134528864
+   https://openalex.org/W3162325531
+   https://openalex.org/W3211440219
+   https://openalex.org/W3212861502
+   https://openalex.org/W4205190445
+   https://openalex.org/W4210256188
+   https://openalex.org/W4220712552
+   https://openalex.org/W4220989287
+   https://openalex.org/W4223451578
+   https://openalex.org/W4248172720
+   https://openalex.org/W4294216483
+TC 8
+PY 2023
+DI 10.1016/j.plaphy.2023.107987
+UT W4386520599
+ER
+
+PT J
+AU Julián E. López
+   Santiago Builes
+   Alejandro Gil
+   Tatiana Restrepo
+   Adriana Aristizábal
+   Catalina Arroyave
+AF Julián E. López
+   Santiago Builes
+   Alejandro Gil
+   Tatiana Restrepo
+   Adriana Aristizábal
+   Catalina Arroyave
+TI Effects of Different Liming Materials on the Uptake of Cadmium and Mineral Nutrients in Cacao Plants
+SO ACS Agricultural Science & Technology
+LA en
+DT article
+DE cadmium uptake
+   liming materials
+   soil pH
+   cocoa beans
+   mineral absorption
+   alkaline earth cations
+   cation exchange
+   specific adsorption
+   magnesium
+   calcium
+AB Considerable attention has been focused on the bioaccumulation of Cd in cacao beans due to trade restrictions associated with the Cd content in cacao-derived products. It is essential to develop countermeasures to reduce plant-available Cd. Even though liming is commonly considered as an accepted practice to increase the soil pH and hence reduce the uptake of Cd by plants, cacao farmers usually report mixed results upon field application, in some cases even reporting that liming can increase Cd content in cacao beans. Herein, we compared the effect of different liming materials on soil pH, plant growth, and Cd and mineral nutrient uptake by cacao plants. It was found that the continuous use of liming could have the unwanted effect of increasing Cd uptake even if the pH in the upper layers of the soil is increased significantly; this is dependent on (i) the type of soil and (ii) the type of liming material used and is attributed to the release of soil-bound Cd due to the increase of ion activity of alkaline earth cations in the soil and the competition for available specific adsorption and cation exchange sites. In general, mineral uptake was enhanced by the increase of soil pH, except for Mg and Ca, which were strongly affected by the type of liming material applied. These results highlight that not only are the pH levels important to reduce the Cd concentration in cacao beans but also it is important to consider the soil properties and the composition of the liming material being used.
+C1 Environmental Engineering Department, Universidad de Medellín, Carrera 87 #30-65, 050026 Medellín, Colombia
+   Facultad de Arquitectura e Ingeniería, Programa de Ingeniería Ambiental, Institución Universitaria Colegio Mayor de Antioquia, Carrera 78 # 65−46, 050034 Medellín, Colombia
+   Escuela de Ciencias Aplicadas e Ingeniería, Universidad EAFIT, Carrera 49 #7 sur 50, 050022 Medellín, Colombia
+   Compañía Nacional de Chocolates S.A.S, Carrera 43 #1A Sur 143, 050022 Medellín, Colombia
+   Compañía Nacional de Chocolates S.A.S, Carrera 43 #1A Sur 143, 050022 Medellín, Colombia
+   Escuela de Ciencias Aplicadas e Ingeniería, Universidad EAFIT, Carrera 49 #7 sur 50, 050022 Medellín, Colombia
+   Environmental Engineering Department, Universidad de Medellín, Carrera 87 #30-65, 050026 Medellín, Colombia
+CR https://openalex.org/W1968774232
+   https://openalex.org/W1973569220
+   https://openalex.org/W1974065587
+   https://openalex.org/W1977123579
+   https://openalex.org/W1988090512
+   https://openalex.org/W2001514007
+   https://openalex.org/W2002709469
+   https://openalex.org/W2006538337
+   https://openalex.org/W2039338884
+   https://openalex.org/W2039873680
+   https://openalex.org/W2043081027
+   https://openalex.org/W2052480614
+   https://openalex.org/W2064282961
+   https://openalex.org/W2076123841
+   https://openalex.org/W2086965353
+   https://openalex.org/W2094365609
+   https://openalex.org/W2191448043
+   https://openalex.org/W2298243816
+   https://openalex.org/W2508270731
+   https://openalex.org/W2511822793
+   https://openalex.org/W2609212554
+   https://openalex.org/W2743423301
+   https://openalex.org/W2789689135
+   https://openalex.org/W2790834180
+   https://openalex.org/W2888060923
+   https://openalex.org/W2924067847
+   https://openalex.org/W2943512220
+   https://openalex.org/W2963799090
+   https://openalex.org/W2969545807
+   https://openalex.org/W2996203044
+   https://openalex.org/W3011020466
+   https://openalex.org/W3015908619
+   https://openalex.org/W3034285646
+   https://openalex.org/W3036774369
+   https://openalex.org/W3043788804
+   https://openalex.org/W3106596460
+   https://openalex.org/W3136357887
+   https://openalex.org/W3141780785
+   https://openalex.org/W3162794286
+   https://openalex.org/W4221133477
+   https://openalex.org/W4225614410
+   https://openalex.org/W4234154900
+   https://openalex.org/W4251920043
+   https://openalex.org/W4283312573
+   https://openalex.org/W4291184238
+   https://openalex.org/W4291595954
+   https://openalex.org/W4309047525
+   https://openalex.org/W4313560126
+   https://openalex.org/W4323852138
+TC 13
+PY 2023
+DI 10.1021/acsagscitech.3c00296
+UT W4389323349
+ER
+
+PT J
+AU Elnaz Barati
+   Rebekah E. T. Moore
+   Ihsan Ullah
+   Katharina Kreissig
+   Barry J. Coles
+   Jim M. Dunwell
+   Mark Rehkämper
+AF Elnaz Barati
+   Rebekah E. T. Moore
+   Ihsan Ullah
+   Katharina Kreissig
+   Barry J. Coles
+   Jim M. Dunwell
+   Mark Rehkämper
+TI Publisher Correction: An investigation of zinc isotope fractionation in cacao (Theobroma cacao L.) and comparison of zinc and cadmium isotope compositions in hydroponic plant systems under high cadmium stress
+SO Scientific Reports
+LA en
+DT erratum
+DE zinc isotope fractionation
+   Theobroma cacao
+   cadmium stress
+   hydroponic plants
+   trace element isotopes
+C1 Department of Earth Science and Engineering, Imperial College London, London, UK. eb1818@ic.ac.uk
+   Department of Earth Science and Engineering, Imperial College London, London, UK
+   Department of Earth Science and Engineering, Imperial College London, London, UK
+   School of Agriculture, Policy and Development, University of Reading, Reading, UK
+   Department of Earth Science and Engineering, Imperial College London, London, UK
+   Department of Earth Science and Engineering, Imperial College London, London, UK
+   School of Agriculture, Policy and Development, University of Reading, Reading, UK
+   Department of Earth Science and Engineering, Imperial College London, London, UK
+TC 2
+PY 2023
+DI 10.1038/s41598-023-34474-4
+UT W4376114600
+ER
+
+PT J
+AU Donald Adrián Galvis Neira
+   Yeirme Yaneth Jaimes Suárez
+   Jairo Rojas Molina
+   Rosalba Ruiz
+   Fabrício E. L. Carvalho
+AF Donald Adrián Galvis Neira
+   Yeirme Yaneth Jaimes Suárez
+   Jairo Rojas Molina
+   Rosalba Ruiz
+   Fabrício E. L. Carvalho
+TI Cadmium up Taking and Allocation in Wood Species Associated to Cacao Agroforestry Systems and Its Potential Role for Phytoextraction
+SO Plants
+LA en
+DT article
+DE cadmium phytoextraction
+   cadmium uptake
+   Theobroma cacao
+   Terminalia superba
+   Tabebuia rosea
+   Cariniana pyriformis
+   cadmium accumulation
+   heavy metal-contaminated soil
+AB Trees in cacao Agroforestry systems (AFS) may present a high potential for cadmium (Cd) phytoextraction, helping to reduce Cd in cacao (Theobroma cacao L.) plants grown in contaminated soils. To assess this potential, four forest fine-woody species commonly found in cacao high-productive sites in Colombia (Tabebuia rosea, Terminalia superba, Albizia guachapele, and Cariniana pyriformis) were exposed to contrasting CdCl2 contamination levels (0, 6, and 12 ppm) on a hydroponic medium. Growth dynamics, tolerance index (TI), and Cd concentration and allocation in leaves, stems, and roots were evaluated for up to 90 days after initial exposure. T. superba, A. guachapele, and C. pyriformis were classified as moderately tolerant (TI > 0.6), and T. rosea was considered a sensitive species (TI < 0.35) under 12 ppm Cd contamination. Despite showing a high stem Cd concentration, C. pyriformis also showed the lowest relative growth rate. Among the evaluated forest species, A. guachapele exhibited the highest Cd accumulation capacity per plant (2.02 mg plant-1) but also exhibited a higher Cd allocation to leaves (4%) and a strong decrease in leaf and stem dry mass after 90 days of exposure (~75% and 50% respectively, compared to control treatments). Taking together all the favorable features exhibited by T. superba as compared to other CAFS tree species and recognized phytoextractor tree species in the literature, such as Cd hyperaccumulation, high tolerance index, low Cd concentration in leaves, and high Cd allocation to the stem (harvestable as wood), this species is considered to have a high potential for cadmium phytoextraction in cocoa agroforestry systems.
+C1 Centro de Investigación La Suiza, Corporación Colombiana de Investigación Agropecuaria (Agrosavia), Rionegro 250047, Santander, Colombia
+   Facultad de Ciencias Básicas, Universidad de Córdoba, Montería 230002, Córdoba, Colombia
+   Centro de Investigación La Suiza, Corporación Colombiana de Investigación Agropecuaria (Agrosavia), Rionegro 250047, Santander, Colombia
+   Centro de Investigación La Suiza, Corporación Colombiana de Investigación Agropecuaria (Agrosavia), Rionegro 250047, Santander, Colombia
+   Facultad de Ciencias Básicas, Universidad de Córdoba, Montería 230002, Córdoba, Colombia
+   Centro de Investigación La Suiza, Corporación Colombiana de Investigación Agropecuaria (Agrosavia), Rionegro 250047, Santander, Colombia
+CR https://openalex.org/W105473220
+   https://openalex.org/W331186353
+   https://openalex.org/W1521191803
+   https://openalex.org/W1577441875
+   https://openalex.org/W1963878853
+   https://openalex.org/W1964001024
+   https://openalex.org/W1971252033
+   https://openalex.org/W1978949502
+   https://openalex.org/W1987808369
+   https://openalex.org/W2013874115
+   https://openalex.org/W2014568037
+   https://openalex.org/W2020113179
+   https://openalex.org/W2026178384
+   https://openalex.org/W2030623715
+   https://openalex.org/W2030841587
+   https://openalex.org/W2030921443
+   https://openalex.org/W2056215260
+   https://openalex.org/W2066072004
+   https://openalex.org/W2066260395
+   https://openalex.org/W2068595801
+   https://openalex.org/W2126237621
+   https://openalex.org/W2135063946
+   https://openalex.org/W2140870920
+   https://openalex.org/W2143124255
+   https://openalex.org/W2168745285
+   https://openalex.org/W2171217185
+   https://openalex.org/W2466776909
+   https://openalex.org/W2597462464
+   https://openalex.org/W2604525666
+   https://openalex.org/W2607859647
+   https://openalex.org/W2610519821
+   https://openalex.org/W2743261708
+   https://openalex.org/W2802953689
+   https://openalex.org/W2803800536
+   https://openalex.org/W2888060923
+   https://openalex.org/W2890954322
+   https://openalex.org/W2905104741
+   https://openalex.org/W2913081641
+   https://openalex.org/W2942692274
+   https://openalex.org/W2945862503
+   https://openalex.org/W2946263600
+   https://openalex.org/W2950620870
+   https://openalex.org/W2957608457
+   https://openalex.org/W2990209769
+   https://openalex.org/W3002498148
+   https://openalex.org/W3007102577
+   https://openalex.org/W3022284159
+   https://openalex.org/W3088646389
+   https://openalex.org/W3126038194
+   https://openalex.org/W3127319254
+   https://openalex.org/W3136031677
+   https://openalex.org/W3136526726
+   https://openalex.org/W3154367987
+   https://openalex.org/W4212933128
+   https://openalex.org/W4214770239
+   https://openalex.org/W4234602173
+   https://openalex.org/W4281401133
+   https://openalex.org/W4283734011
+   https://openalex.org/W4283806946
+   https://openalex.org/W4293011248
+   https://openalex.org/W4293733685
+   https://openalex.org/W4297989071
+   https://openalex.org/W4307483270
+   https://openalex.org/W4313814565
+TC 15
+PY 2023
+DI 10.3390/plants12162930
+UT W4385805531
+ER
+
+PT J
+AU Daniel Guarín
+   Nadia Rodríguez Hamamura
+   Jesús Blancas
+   Jhony Armando Benavides-Bolaños
+   John T. Spargo
+   Mark J. Guiltinan
+   Siela N. Maximova
+   Otilia Acha de la Cruz
+   Patrick Joseph Drohan
+AF Daniel Guarín
+   Nadia Rodríguez Hamamura
+   Jesús Blancas
+   Jhony Armando Benavides-Bolaños
+   John T. Spargo
+   Mark J. Guiltinan
+   Siela N. Maximova
+   Otilia Acha de la Cruz
+   Patrick Joseph Drohan
+TI Cadmium contamination in cacao farms of Piura, North Peru: A comprehensive assessment of geogenic and anthropogenic sources and implications for future production
+SO Environmental Challenges
+LA en
+DT article
+DE cadmium contamination
+   Theobroma cacao
+   heavy metal accumulation in plants
+   soil cadmium
+   plant bioaccumulation
+   alluvial soils
+   fluvial sediment transport
+   food safety
+   Piura
+AB Cadmium (Cd) is a heavy metal that poses a threat to food safety via the ingestion of food products with Cd. The uptake of Cd by the cacao tree (Theobroma cacao) has gained attention after the European Union set limits for Cd in chocolate products, the main commodity produced from cacao beans. In this study, we analyzed levels of Cd in soils and plant tissues across five cacao farms in the Piura region of Peru to identify the origins of Cd accumulation, and the natural and human factors controlling its concentration. Our results show that Cd levels varied in the order: leaves (1.25 mg kg−1) > beans (0.78 mg kg−1) > soils at 5 cm (0.68 mg kg−1) > soils at 20cm (0.6 mg kg−1). Our findings suggest that the higher concentration of Cd in plant tissues and surface soils can be explained by readily available Cd from fertilizers and a litter layer being absorbed, cycled, and accumulated by the plant. Moreover, even when fertilizers are within regulatory limits, their continuous application, combined with the biocycling of Cd, may lead to high Cd concentrations in beans and leaves. Conversely, farms on alluvial soils and more stable topographic positions display higher soil and plant Cd concentrations. Likewise, farms located at lower altitudes, with higher contributing areas are more likely to receive Cd transported through sediments and water in the river network. Our results also suggest that variations in the underlying geology and soil mineralogy may be a source of potentially Cd bearing sediments. Overall, this study indicates that the high levels of Cd in plants in the study area are the result of a combined mechanism involving plant bioaccumulation and high Cd in fertilizers for the most part, with a minor contribution from potential Cd bearing minerals in sediments of alluvial soils.
+C1 Ecosystem Science and Management, Pennsylvania State University, University Park, PA 16802, USA
+   Laboratorio LABICER de la Facultad de Ciencias, Universidad Nacional de Ingeniería (UNI), Lima, Perú
+   Laboratorio LABICER de la Facultad de Ciencias, Universidad Nacional de Ingeniería (UNI), Lima, Perú
+   Ecosystem Science and Management, Pennsylvania State University, University Park, PA 16802, USA
+   Department of Plant Sciences, Pennsylvania State University, University Park, PA 16802, USA
+   Department of Plant Sciences, Pennsylvania State University, University Park, PA 16802, USA
+   The Huck Institutes of the Life Sciences, The Pennsylvania State University, University Park, PA 16802, USA
+   Department of Plant Sciences, Pennsylvania State University, University Park, PA 16802, USA
+   The Huck Institutes of the Life Sciences, The Pennsylvania State University, University Park, PA 16802, USA
+   Laboratorio LABICER de la Facultad de Ciencias, Universidad Nacional de Ingeniería (UNI), Lima, Perú
+   Ecosystem Science and Management, Pennsylvania State University, University Park, PA 16802, USA
+CR https://openalex.org/W84789585
+   https://openalex.org/W619196945
+   https://openalex.org/W765200568
+   https://openalex.org/W891599851
+   https://openalex.org/W1549552139
+   https://openalex.org/W1597710764
+   https://openalex.org/W1974650394
+   https://openalex.org/W1980879401
+   https://openalex.org/W1982039988
+   https://openalex.org/W1991851675
+   https://openalex.org/W2022438105
+   https://openalex.org/W2044317218
+   https://openalex.org/W2044924621
+   https://openalex.org/W2045716302
+   https://openalex.org/W2065139830
+   https://openalex.org/W2068970735
+   https://openalex.org/W2081819300
+   https://openalex.org/W2081823524
+   https://openalex.org/W2083949304
+   https://openalex.org/W2084744129
+   https://openalex.org/W2090439236
+   https://openalex.org/W2091261161
+   https://openalex.org/W2115431156
+   https://openalex.org/W2141982374
+   https://openalex.org/W2155315400
+   https://openalex.org/W2158330807
+   https://openalex.org/W2270936398
+   https://openalex.org/W2274778262
+   https://openalex.org/W2510398919
+   https://openalex.org/W2561357360
+   https://openalex.org/W2607210610
+   https://openalex.org/W2607466426
+   https://openalex.org/W2611624213
+   https://openalex.org/W2612664381
+   https://openalex.org/W2617052469
+   https://openalex.org/W2621662590
+   https://openalex.org/W2727890735
+   https://openalex.org/W2743261708
+   https://openalex.org/W2753122547
+   https://openalex.org/W2774321968
+   https://openalex.org/W2790834180
+   https://openalex.org/W2793972690
+   https://openalex.org/W2806177889
+   https://openalex.org/W2883535431
+   https://openalex.org/W2888060923
+   https://openalex.org/W2890675352
+   https://openalex.org/W2895784943
+   https://openalex.org/W2907432786
+   https://openalex.org/W2916721994
+   https://openalex.org/W2920109314
+   https://openalex.org/W2942692274
+   https://openalex.org/W2962679080
+   https://openalex.org/W2963799090
+   https://openalex.org/W2966457192
+   https://openalex.org/W2967801547
+   https://openalex.org/W2982104496
+   https://openalex.org/W2996617806
+   https://openalex.org/W3033366539
+   https://openalex.org/W3043467684
+   https://openalex.org/W3048219363
+   https://openalex.org/W3081930287
+   https://openalex.org/W3107258094
+   https://openalex.org/W3108256289
+   https://openalex.org/W3141780785
+   https://openalex.org/W3155749956
+   https://openalex.org/W3191651101
+   https://openalex.org/W4237932470
+   https://openalex.org/W4310540285
+   https://openalex.org/W4318052098
+   https://openalex.org/W4319297599
+   https://openalex.org/W6885070186
+TC 22
+PY 2023
+DI 10.1016/j.envc.2023.100765
+UT W4387007003
+ER
+
+PT J
+AU Jesse Dekeyrel
+   Léna Wantiez
+   Eduardo Chávez
+   Bart De Ketelaere
+   Erik Smolders
+AF Jesse Dekeyrel
+   Léna Wantiez
+   Eduardo Chávez
+   Bart De Ketelaere
+   Erik Smolders
+TI Monitoring cadmium concentrations in cacao: inter-laboratory variation and the effect of sample size on variability among ready-for-sale beans
+SO Food Additives & Contaminants: Part A
+LA en
+DT article
+DE cadmium
+   Theobroma cacao
+   cocoa beans
+   inter-laboratory variability
+   sampling variability
+   composite sampling
+   sample size
+   analytical accuracy and precision
+   calibration range
+   laboratory certification
+AB Since the implementation of new EU limits on cadmium (Cd) in cacao-derived products, reliable measurements of the Cd concentration in cacao samples have become even more important. This study was set up to analyse the robustness of the measured Cd concentrations in cacao as affected by sampling strategy and by the laboratory receiving these samples. Six different homogenised cacao liquor samples were sent to 25 laboratories, mainly located in Latin America. On average, only 76% of the laboratories reported acceptable results per sample using internationally accepted criteria. More unreliable data was obtained when Atomic Absorption Spectroscopy (AAS) rather than Inductively Coupled Plasma (ICP) instruments were used or where concentrations were outside the calibration range. Subsequently, four commercial lots in Ecuadorian warehouses were sampled to identify the variation among beans, bags and replicate chemical analyses of ground samples. Simulations indicate that a composite sample should be made from at least 10 bags on a pallet and at least 60 beans should be ground prior to analysis to obtain an acceptable CV below 15%. This study shows that current Cd analyses in cacao on the market are neither sufficiently accurate nor precise and that more control on laboratory certifications is needed for reliable screening of Cd in cacao.
+C1 Division of Soil and Water Management, KU Leuven, Heverlee, Belgium
+   Division of Soil and Water Management, KU Leuven, Heverlee, Belgium
+   Facultad de Ciencias de la Vida, Escuela Superior Politécnica del Litoral (ESPOL), Guayaquil, Ecuador
+   Division of Mechatronics, Biostatistics and Sensors (MeBioS), KU Leuven, Heverlee, Belgium
+   Division of Soil and Water Management, KU Leuven, Heverlee, Belgium
+CR https://openalex.org/W765200568
+   https://openalex.org/W2236491414
+   https://openalex.org/W2577669804
+   https://openalex.org/W2753122547
+   https://openalex.org/W2806177889
+   https://openalex.org/W2888060923
+   https://openalex.org/W2890675352
+   https://openalex.org/W2942692274
+   https://openalex.org/W2963799090
+   https://openalex.org/W2966457192
+   https://openalex.org/W2980546057
+   https://openalex.org/W3043788804
+   https://openalex.org/W4205251445
+   https://openalex.org/W4210936732
+   https://openalex.org/W4221133477
+   https://openalex.org/W4364374279
+   https://openalex.org/W6885070186
+TC 5
+PY 2023
+DI 10.1080/19440049.2023.2245901
+UT W4385829954
+ER
+
+PT J
+AU Jegnes Benjamín Meléndez-Mori
+   Juan Carlos Guerrero‐Abad
+   José Jesús Tejada-Alvarado
+   Rosmery Y. Ayala-Tocto
+   Manuel Oliva
+AF Jegnes Benjamín Meléndez-Mori
+   Juan Carlos Guerrero‐Abad
+   José Jesús Tejada-Alvarado
+   Rosmery Y. Ayala-Tocto
+   Manuel Oliva
+TI Genotypic variation in cadmium uptake and accumulation among fine-aroma cacao genotypes from northern Peru: a model hydroponic culture study
+SO Environmental Pollutants and Bioavailability
+LA en
+DT article
+DE cadmium uptake
+   cadmium accumulation
+   Theobroma cacao
+   genotypic variation
+   hydroponics
+   cadmium translocation
+   cocoa trade
+AB The regulation established by the European Union regarding cadmium (Cd) is hindering the global trade of cocoa and cocoa products. The objective was to investigate the variation in Cd uptake and accumulation in plants of five genotypes of ‘fine-aroma’ cocoa grown under hydroponic conditions with the addition of 20 µmol of CdCl2. Our results showed that Cd uptake, translocation, and accumulation at leaf and root tissue levels varied significantly among genotypes. Cd accumulation in the root system was manifested after 24 h of cultivation exposed to Cd, with concentrations ranging from 72.40 mg kg−1 and 112.24 mg kg−1. Polynomial analysis showed a clear relationship between Cd accumulation and plant exposure time. It was observed the INDES 38 genotype is the most promising for future breeding programs because despite high Cd accumulation in its roots (156.75 ± 0.90 mg kg−1), the amount of metal transferred to leaves was low.
+C1 Instituto de Investigación para el Desarrollo Sustentable de Ceja de Selva (INDES-CES), Universidad Nacional Toribio Rodríguez de Mendoza (UNTRM), Chachapoyas, Peru
+   Facultad de Ingeniería y Ciencias Agrarias (FICA), Universidad Nacional Toribio Rodríguez de Mendoza (UNTRM), Chachapoyas, Peru
+   Instituto de Investigación para el Desarrollo Sustentable de Ceja de Selva (INDES-CES), Universidad Nacional Toribio Rodríguez de Mendoza (UNTRM), Chachapoyas, Peru
+   Instituto de Investigación para el Desarrollo Sustentable de Ceja de Selva (INDES-CES), Universidad Nacional Toribio Rodríguez de Mendoza (UNTRM), Chachapoyas, Peru
+   Maestría en Cambio Climático, Agricultura y Desarrollo Rural Sostenible (MACCARD), Escuela de Posgrado (EPG), Universidad Nacional Toribio Rodríguez de Mendoza (UNTRM), Chachapoyas, Peru
+   Instituto de Investigación para el Desarrollo Sustentable de Ceja de Selva (INDES-CES), Universidad Nacional Toribio Rodríguez de Mendoza (UNTRM), Chachapoyas, Peru
+   Instituto de Investigación para el Desarrollo Sustentable de Ceja de Selva (INDES-CES), Universidad Nacional Toribio Rodríguez de Mendoza (UNTRM), Chachapoyas, Peru
+CR https://openalex.org/W110398753
+   https://openalex.org/W199870836
+   https://openalex.org/W1578363155
+   https://openalex.org/W1966957082
+   https://openalex.org/W1968480124
+   https://openalex.org/W1977049821
+   https://openalex.org/W1991564945
+   https://openalex.org/W1994955748
+   https://openalex.org/W2005457161
+   https://openalex.org/W2014312803
+   https://openalex.org/W2014646185
+   https://openalex.org/W2020113179
+   https://openalex.org/W2033952734
+   https://openalex.org/W2044924621
+   https://openalex.org/W2046050121
+   https://openalex.org/W2051226113
+   https://openalex.org/W2052609998
+   https://openalex.org/W2056531967
+   https://openalex.org/W2088349515
+   https://openalex.org/W2093100457
+   https://openalex.org/W2098251663
+   https://openalex.org/W2102347664
+   https://openalex.org/W2134224159
+   https://openalex.org/W2134362016
+   https://openalex.org/W2140589960
+   https://openalex.org/W2153947389
+   https://openalex.org/W2165728755
+   https://openalex.org/W2181198961
+   https://openalex.org/W2279133129
+   https://openalex.org/W2440247599
+   https://openalex.org/W2466878032
+   https://openalex.org/W2513279277
+   https://openalex.org/W2523243379
+   https://openalex.org/W2607144376
+   https://openalex.org/W2727890735
+   https://openalex.org/W2780540241
+   https://openalex.org/W2789495738
+   https://openalex.org/W2792099622
+   https://openalex.org/W2806177889
+   https://openalex.org/W2888060923
+   https://openalex.org/W2889483180
+   https://openalex.org/W2890954322
+   https://openalex.org/W2894947120
+   https://openalex.org/W2895860202
+   https://openalex.org/W2905630135
+   https://openalex.org/W2964699278
+   https://openalex.org/W2966170604
+   https://openalex.org/W2990889785
+   https://openalex.org/W2998651524
+   https://openalex.org/W3004103484
+   https://openalex.org/W3005437214
+   https://openalex.org/W3013020445
+   https://openalex.org/W3029967360
+   https://openalex.org/W3036342373
+   https://openalex.org/W3111401295
+   https://openalex.org/W3137793027
+   https://openalex.org/W3175092004
+   https://openalex.org/W3180043964
+   https://openalex.org/W3209040822
+   https://openalex.org/W3211433376
+   https://openalex.org/W4200133998
+   https://openalex.org/W4283331840
+   https://openalex.org/W4285589603
+   https://openalex.org/W4306179812
+   https://openalex.org/W4311448606
+   https://openalex.org/W4318052098
+   https://openalex.org/W4322620125
+   https://openalex.org/W4353072320
+   https://openalex.org/W4363676300
+   https://openalex.org/W4364374279
+   https://openalex.org/W4384008230
+   https://openalex.org/W4385812191
+   https://openalex.org/W7064719019
+TC 5
+PY 2023
+DI 10.1080/26395940.2023.2287710
+UT W4389057516
+ER
+
+PT J
+AU Víctor Peñafiel Gaibor
+   Mario Guevara Uvidia
+AF Víctor Peñafiel Gaibor
+   Mario Guevara Uvidia
+TI Incidence of the soil for the bioaccumulation of Cadmium in the cocoa kernel (Theobroma cacao L.) of two varieties Fino de Aroma and CCN51 cultivated in the Santa Clara canton, Pastaza province
+SO Medwave
+LA es
+DT conference-abstract
+DE cadmium bioaccumulation
+   Theobroma cacao
+   soil cadmium
+   heavy metals in soil
+   CCN-51
+   cacao varieties
+   soil physicochemical properties
+   soil pollution sources
+   fertilizers and pesticides
+AB Introducción El Theobroma cacao L. es uno de los cultivos de mayor importancia económica en el Ecuador. Sin embargo, la regulación de cadmio en el chocolate amenazó en cierta forma con la sostenibilidad de la producción de cacao en el país y en general con las producciones y exportaciones en el suroeste de América. Así, la tierra donde se cultivó presentó cadmio como metal pesado que fue absorbido por la planta en mínimas cantidades. Por otro lado, otras posibles fuentes el uso de plaguicidas y fertilizantes. Objetivos Analizar la incidencia del suelo para la bioacumulación de cadmio en la almendra de cacao (Theobroma cacao L.) en dos variedades Fino de Aroma y CCN51 cultivadas en el cantón Santa Clara Provincia de Pastaza. Método El presente proyecto se desarrolló dentro de la modalidad de investigación cuantitativa - experimental de campo y de laboratorio. Experimental de campo debido a que las muestras de las dos variedades de cacao fino de aroma y CCN51, así como las muestras de suelo donde se cultivaron las dos variedades se tomaron en una de las fincas del cantón Santa Clara, provincia de Pastaza y experimental debido a que las muestras se analizaron en un laboratorio externo que contaba con todos los equipos necesarios para el desarrollo de la fase experimental. Principales resultados Consta de tres partes fundamentales, la primera se relaciona con la caracterización del tipo de suelo donde se cultivó las dos variedades de cacao en la zona de Santa Clara provincia de Pastaza, la segunda parte describió los resultados obtenidos con el contenido de Cadmio en las variedades de cacao muestreados como son CCN51, Fino de Aroma y, finalmente, se determinó la correlación que podría existir entre los diferentes parámetros físico-química de los dos tipos de suelo con los niveles del metal pesado mediante un análisis estadístico de correlación que permitió aceptar o rechazar la hipótesis nula o alternativa. Conclusiones Al analizar la incidencia del suelo, se evidenció que el contenido de cadmio en el suelo donde se cultivó la variedad Fino de Aroma fue mayor que el encontrado en el suelo donde se cultivó la variedad CCN51. Para las muestras seleccionadas, el contenido de cadmio en cacao de las dos variedades cultivadas en Santa Clara no superó los niveles establecidos por la Unión Europea. En base a los resultados obtenidos con el análisis estadístico de correlación de Pearson, la concentración de cadmio en las almendras de las dos variedades de cacao muestreadas no está correlacionada con la concentración de cadmio de los suelos. En las muestras seleccionadas de cacao existe una variedad que tiene mayor tendencia en acumular cadmio en sus almendras en relación con la otra variedad.
+TC 0
+PY 2023
+DI 10.5867/medwave.2023.s1.uta350
+UT W4387314261
+ER
+
+PT J
+AU Luis Humberto Vásquez Cortez
+   Jaime Vera Chang
+   Juan Humberto Avellaneda Cevallos
+   Frank Guillermo Intriago Flor
+   Diego Armando Tuárez García
+   Cyntia Yadira Erazo Solórzano
+   Kerly Estefanía Alvarado Vásquez
+AF Luis Humberto Vásquez Cortez
+   Jaime Vera Chang
+   Juan Humberto Avellaneda Cevallos
+   Frank Guillermo Intriago Flor
+   Diego Armando Tuárez García
+   Cyntia Yadira Erazo Solórzano
+   Kerly Estefanía Alvarado Vásquez
+TI Inducción de Rhizobium japonicum en la masa fermentativa de dos variedades de cacao (Theobroma cacao L.) como estrategia para la disminución de cadmio
+SO Alternativas
+LA es
+DT article
+DE Rhizobium japonicum
+   cocoa fermentation
+   Theobroma cacao
+   cadmium reduction
+   cocoa paste
+   sensory evaluation
+   fermentation conditions
+   cost-benefit analysis
+   microbial inoculation
+AB El uso de pasta de cacao en la elaboración de chocolate en la Unión Europea debe cumplir con el reglamento 488/2014 para niveles permisible de cadmio. El objetivo principal de la investigación fue determinar si con la aplicación de Rhizobium japonicum en la fermentación existía una reducción de cadmio en las almendras de cacao y a su vez si mejoraba sus condiciones o aspectos sensoriales con la inducción del microorganismo que se indujo una vez cosechado aplicado al cacao fresco, en diferentes concentraciones 3%(60 ml) y 5%(100 ml), durante el tiempo fermentativo se realizó análisis físicos para conocer su pH, °Brix y temperatura. Las almendras secadas al sol durante 6 días, se les realizo la prueba de corte para conocer su estado de fermentación por cada 100 almendras al azar, se realizó a la pasta de cacao un análisis sensorial donde se evalúo aroma, sabor, acidez, amargor, intensidad, con ayuda de un panel de catación semientrenados que consto de 10 personas con el fin de conocer sensorialmente las variables antes mencionadas dando resultados significativos, además se hizo un análisis de costo por tratamiento para así determinar la rentabilidad en función a la inducción de este microorganismo dando como resultado los testigos T1 y T4 ($52,02) y demás inducciones T2,T3,T5,T6 con un promedio de ($53,94) dando como diferencia promedio de 1.92 ctvs. Se fijó conocer cuanto disminuía el cadmio con la aplicación de Rhizobium japonicum para lo cual se envió al laboratorio WSS mismos datos que fueron desde 36 hasta 29 mg/kg de contenido de cadmio.
+C1 Universidad Técnica Estatal de Quevedo 
+Universidad Técnica de Manabí
+   Universidad Técnica Estatal de Quevedo
+   Universidad Técnica Estatal de Quevedo
+   Universidad Técnica de Manabí
+   Universidad Técnica Estatal de Quevedo
+   Universidad Técnica Estatal de Quevedo
+   Universidad Técnica Estatal de Quevedo
+CR https://openalex.org/W176528412
+   https://openalex.org/W1864916904
+   https://openalex.org/W2063616258
+   https://openalex.org/W2103993169
+   https://openalex.org/W2527614335
+   https://openalex.org/W2560318520
+   https://openalex.org/W2808403853
+   https://openalex.org/W2889328571
+   https://openalex.org/W2900918115
+   https://openalex.org/W2902145633
+   https://openalex.org/W3084766146
+   https://openalex.org/W3134439307
+TC 3
+PY 2023
+DI 10.23878/alternativas.v24i3.348
+UT W4411937157
+ER
+
+PT J
+AU Karol Yannela Revilla Escobar
+   Frank Intriago Flor
+   Gema Chávez García
+   Luis Humberto Vásquez Cortez
+   Kerly Estefanía Alvarado Vásquez
+   Jaime Vera Chang
+   Matteo Radice
+   Raju Maddela Naga
+AF Karol Yannela Revilla Escobar
+   Frank Intriago Flor
+   Gema Chávez García
+   Luis Humberto Vásquez Cortez
+   Kerly Estefanía Alvarado Vásquez
+   Jaime Vera Chang
+   Matteo Radice
+   Raju Maddela Naga
+TI Contenido de cadmio y caracterización fisicoquímica de almendras y pasta de cacao (Theobroma cacao)
+SO Innovaciencia Facultad de Ciencias Exactas Físicas y Naturales
+LA en
+DT article
+DE cadmium
+   heavy metals
+   almond
+   cocoa paste
+   Theobroma cacao
+   cocoa beans
+   physicochemical characterization
+   food contamination
+   food safety
+   protein content
+   fat content
+   titratable acidity
+   moisture
+   ash content
+AB Introduction: heavy metals such as cadmium (Cd) are a worldwide concern; recent research has concluded that they are related to health risks caused by the ingestion of contaminated food. Objective: the objective of this research was to evaluate the cadmium content and physicochemical characteristics in almonds and cocoa paste. Materials and Methods: a Completely Randomized Design (CRD) with three replications was used to determine the significant difference between the mean of the treatments using the Duncan post hoc statistical test (p<0.05). Results: for the cadmium content in cocoa beans, values between 0.80±0.0 and 1.08±0.01 mg kg-1 of Cd+2 were determined (B200088 and B200090 consecutively); while the Cd+2 content in cocoa paste did not change significantly during processing, with values similar to those obtained in the raw material. On the other hand, in the physicochemical parameters of the almonds and cocoa paste, the following values were obtained: moisture (7.03 ± 0.02 - 7.45±0.01) and (1.25±0.01 - 1.70±0.04); ash (3.67±0.02 - 4.62±0.03) and (3.13±0.02 - 3.68±0.02); titratable acidity (0.97±0.02 - 1.29±0.02) and (0.91±0.01 - 1.23±0.02); protein content in almonds (11.21±0.02 - 14.19±0.02) and a percentage of fat in cocoa paste (46.19±0.02 - 54.16±0.04). Conclusion: the samples evaluated comply with the requirements established by national and international standards.
+C1 Facultad de Ciencias Aplicadas, Universidad Nacional de Cuyo
+   Facultad de Ciencias Zootécnicas, Universidad Técnica de Manabí
+   Facultad de Ciencias Zootécnicas, Universidad Técnica de Manabí
+   Facultad de Ciencias Zootécnicas, Universidad Técnica de Manabí; Universidad Laica Eloy Alfaro de Manabí; International Junior Chamber (JCI QUEVEDO-ECUADOR)
+   Facultad de Ciencias Zootécnicas, Universidad Técnica de Manabí
+   International Junior Chamber (JCI QUEVEDO-ECUADOR)
+   Universidad Laica Eloy Alfaro de Manabí
+   Facultad de Ciencias Zootécnicas, Universidad Técnica de Manabí; Facultad de Ciencias de la Vida y Tecnológica, Universidad Laica Eloy Alfaro de Manabí; International Junior Chamber (JCI QUEVEDO-ECUADOR)
+   Facultad de Ciencias Zootécnicas, Universidad Técnica de Manabí
+   Facultad de Ciencias de la Vida y Tecnológica, Universidad Laica Eloy Alfaro de Manabí
+   International Junior Chamber (JCI QUEVEDO-ECUADOR)
+   Facultad de Ciencias de la Industria y la Producción, Universidad Técnica del Estado de Quevedo
+   Facultad de Ciencias de la Vida, Universidad Estatal Amazónica
+   Instituto de Investigaciones, Universidad Técnica de Manabí
+CR https://openalex.org/W117115882
+   https://openalex.org/W2293077635
+   https://openalex.org/W2517160095
+   https://openalex.org/W2942692274
+   https://openalex.org/W2955976970
+   https://openalex.org/W2971249103
+   https://openalex.org/W2973571777
+   https://openalex.org/W2993944230
+   https://openalex.org/W3007102577
+   https://openalex.org/W3013020445
+   https://openalex.org/W3088807905
+   https://openalex.org/W3170370004
+   https://openalex.org/W3192169415
+   https://openalex.org/W3196296349
+   https://openalex.org/W3204746728
+   https://openalex.org/W3207798144
+   https://openalex.org/W3210624464
+   https://openalex.org/W4200026291
+   https://openalex.org/W4320712431
+   https://openalex.org/W4321186864
+   https://openalex.org/W4385431165
+   https://openalex.org/W4386408838
+TC 12
+PY 2023
+DI 10.15649/2346075x.3411
+UT W4389335370
+ER
+
+PT J
+AU Helmuth E. Nieves‐Orduña
+AF Helmuth E. Nieves‐Orduña
+TI Genetic diversity of cacao (Theobroma cacao L.) populations and agronomic traits for breeding
+SO eDiss (Georg-August-Universität Göttingen)
+LA en
+DT dissertation
+DE Theobroma cacao
+   genetic diversity
+   germplasm conservation
+   disease resistance
+   black pod disease
+   witches' broom disease
+   frosty pod rot
+   seed quality
+   cadmium
+   flavor
+   polygenic architecture
+   SNP markers
+   cacao breeding
+   genetic groups
+   deforestation
+AB The tropical cacao tree, Theobroma cacao L., is cultivated to produce seeds, the unique raw material for the chocolate industry. Thus, conservation and use of cacao genetic resources in breeding programs are vital for the cacao-chocolate global economy. Wild cacao populations have a wide geographic distribution in their native range along the Amazon basin, but northwestern Amazonia is the hotspot of cacao genetic diversity. From the rich diversity of cacao (at least twelve genetic clusters are identified) the domestication of cacao in South America led to the development of Criollo, whose seeds are characterized by reduced bitterness, a trait appreciated for the international cacao market. Criollo ancestry still is a primary source for the development of cultivated cacao varieties. A narrow genetic base in cultivated cacao and disease vulnerability led to collecting disease resistant genotypes in Amazonia since the 1930s. This was followed by conservation via ex situ collections, agronomic evaluation of accessions to improve and broaden the genetic base of cultivated cacao. Disease resistance and yield are the most important economic traits in cocoa breeding, as diseases can destroy up to 40% of cocoa production. The conservation and utilization of the rich cacao diversity are the primary source of novel alleles necessary to address current and future cacao breeding objectives. The first paper reviews key topics in cacao genetics essential for crop improvement. By analyzing the geographic distribution of wild cacao in Amazonia, which consisted of 4413 observation points compiled from the years 1938 to 2022, and mapping the patterns of genetic variation, new areas for germplasm collection were identified in the border region between Ecuador and Peru in northwestern Amazonia. Despite the deforestation in Amazonia, this analysis suggests that it is still possible to collect wild material in the identified areas. In terms of conservation, germplasm collections in cacao producing countries can benefit from available SNP markers to improve genotype identity and characterization of agronomic traits at early stages. The studies addressing the genetic basis of disease resistance, seed quality traits, and yield suggest a polygenic architecture. For example, at least 44 genes reported and distributed over the ten cacao chromosomes are associated with resistance to three different diseases (Black Pod-BP, Witches’ Broom Disease WBD and Frosty Pod Rot-FPR). Further evaluations with more diverse germplasm and different fungal strains likely will reveal more disease resistance genes and genotypes. Recently, the genetic basis of seed quality traits such as reduced cadmium and flavor has been addressed, but informative molecular markers need to be developed to accelerate breeding. Other traits of particular importance to West Africa, the largest producer of cacao, include heat and drought tolerance. Cacao breeding efforts have not fully exploited heterosis but can profit from modern genome-wide SNP data to develop inbred lines and design crosses, followed by genomic selection of untested hybrids. Overall, cacao breeding requires data generated by standard phenotyping (of different cacao populations) integrated with analytical methods such as genome-wide association studies (GWAS), quantitative trait locus (QTL) mapping, genomic selection, and field trials to identify relevant genotypes for breeding and cultivation. The second paper investigates the phylogeographic structure of cacao using nine informative chloroplast DNA (cpDNA) microsatellite (simple sequence repeat - SSR) markers to genotype 233 cacao samples. Nineteen out of the twenty-three chloroplast haplotypes identified were observed in western Amazonia, including seven geographically restricted haplotypes, confirming northwestern Amazonia as a hotspot for cacao genetic diversity and center of crop domestication. Two observed haplotypes were widespread from west to east along the Amazon basin, suggesting seed dispersal by humans. When comparing the observed haplotypes with previously identified genetic clusters using nuclear SSRs, specific chloroplast haplotypes were observed within eight genetic clusters. Evidence of selection of plant material was provided by the observation of a single haplotype common in cacao farms of west Ecuador and reference Trinitario accessions, the most important breeding population. The identified chloroplast haplotypes can be used to determine the geographic origin of planting material at a finer geographic scale. In addition, these chloroplast haplotypes, in combination with phenotypic assessments, can help to select geographically distinctive varieties for cacao breeding programs. The third paper analyses the population structure of wild and managed cacao (cultivated and breeding populations), identifies agronomic traits under selection, and uncovers valuable cacao genotypes not observed in cultivated and breeding populations. Forty published SNPs associated with disease resistance and 11 SNPs with yield traits were investigated in 346 accessions using the MassARRAY® system. The structure analysis revealed four genetic clusters. Two clusters were overrepresented in managed cacao, which is characterized by admixed individuals, representing artificial hybrids. A cluster overrepresented in managed cacao is linked to the preference for maintaining the superior flavor of cultivated cacao from the Criollo ancestry. Under-utilization of genetic resources such as Guiana cacao was detected in managed cacao, and published agronomic evaluation of this germplasm group showed yield and disease resistance traits. Yield and disease resistance traits (mainly resistance to WBD) show divergence between wild and cultivated cacao (FST > 0.05). This divergence likely reflects selection during domestication, cultivation, and breeding. The identified SNPs showing divergence between wild and cultivated cocoa can be used to improve selection in breeding populations. Agronomic evaluation of wild populations can expand the genetic base for breeding cacao, especially for traits of economic importance such as low seed Cadmium and disease resistance against FPR.
+C1 Georg-August Universität
+   Göttingen, Georg-August Universität
+CR https://openalex.org/W151240648
+   https://openalex.org/W155055994
+   https://openalex.org/W251139397
+   https://openalex.org/W428077266
+   https://openalex.org/W586898569
+   https://openalex.org/W765442048
+   https://openalex.org/W898559093
+   https://openalex.org/W910239112
+   https://openalex.org/W1449219840
+   https://openalex.org/W1467688613
+   https://openalex.org/W1486759904
+   https://openalex.org/W1498188520
+   https://openalex.org/W1535197650
+   https://openalex.org/W1547722351
+   https://openalex.org/W1577936508
+   https://openalex.org/W1642420433
+   https://openalex.org/W1747553234
+   https://openalex.org/W1796517865
+   https://openalex.org/W1906358228
+   https://openalex.org/W1910920621
+   https://openalex.org/W1911828934
+   https://openalex.org/W1962669162
+   https://openalex.org/W1963829819
+   https://openalex.org/W1965334546
+   https://openalex.org/W1967515884
+   https://openalex.org/W1972728747
+   https://openalex.org/W1978761120
+   https://openalex.org/W1979826026
+   https://openalex.org/W1981907695
+   https://openalex.org/W1984351197
+   https://openalex.org/W1985781668
+   https://openalex.org/W1990464809
+   https://openalex.org/W1991033578
+   https://openalex.org/W1991121431
+   https://openalex.org/W1994382803
+   https://openalex.org/W1994635125
+   https://openalex.org/W2003263324
+   https://openalex.org/W2006269296
+   https://openalex.org/W2007258741
+   https://openalex.org/W2013325146
+   https://openalex.org/W2017164658
+   https://openalex.org/W2035839217
+   https://openalex.org/W2042845702
+   https://openalex.org/W2042906299
+   https://openalex.org/W2047181814
+   https://openalex.org/W2048554648
+   https://openalex.org/W2056064088
+   https://openalex.org/W2058471952
+   https://openalex.org/W2058652198
+   https://openalex.org/W2063932856
+   https://openalex.org/W2064353221
+   https://openalex.org/W2070956242
+   https://openalex.org/W2074517922
+   https://openalex.org/W2082606348
+   https://openalex.org/W2083016813
+   https://openalex.org/W2084060145
+   https://openalex.org/W2087940469
+   https://openalex.org/W2088329642
+   https://openalex.org/W2089256592
+   https://openalex.org/W2089682723
+   https://openalex.org/W2092779913
+   https://openalex.org/W2092912481
+   https://openalex.org/W2094995017
+   https://openalex.org/W2096258214
+   https://openalex.org/W2096420865
+   https://openalex.org/W2098126593
+   https://openalex.org/W2099610709
+   https://openalex.org/W2102613755
+   https://openalex.org/W2107415205
+   https://openalex.org/W2112776483
+   https://openalex.org/W2113047434
+   https://openalex.org/W2113626726
+   https://openalex.org/W2113813317
+   https://openalex.org/W2116940170
+   https://openalex.org/W2119199370
+   https://openalex.org/W2119259094
+   https://openalex.org/W2120839343
+   https://openalex.org/W2121070851
+   https://openalex.org/W2122678109
+   https://openalex.org/W2127396309
+   https://openalex.org/W2128883001
+   https://openalex.org/W2129996043
+   https://openalex.org/W2130021805
+   https://openalex.org/W2130136793
+   https://openalex.org/W2131414248
+   https://openalex.org/W2134105845
+   https://openalex.org/W2136773574
+   https://openalex.org/W2137459249
+   https://openalex.org/W2137584913
+   https://openalex.org/W2144098946
+   https://openalex.org/W2146394221
+   https://openalex.org/W2147299002
+   https://openalex.org/W2149123146
+   https://openalex.org/W2149188906
+   https://openalex.org/W2149836365
+   https://openalex.org/W2154779513
+   https://openalex.org/W2155438301
+   https://openalex.org/W2158903448
+   https://openalex.org/W2161555208
+   https://openalex.org/W2162208466
+   https://openalex.org/W2162348455
+   https://openalex.org/W2162938149
+   https://openalex.org/W2163210582
+   https://openalex.org/W2163835198
+   https://openalex.org/W2167501062
+   https://openalex.org/W2168865289
+   https://openalex.org/W2170103184
+   https://openalex.org/W2170510452
+   https://openalex.org/W2171479601
+   https://openalex.org/W2192609763
+   https://openalex.org/W2203546756
+   https://openalex.org/W2211963229
+   https://openalex.org/W2226196927
+   https://openalex.org/W2229662123
+   https://openalex.org/W2262805025
+   https://openalex.org/W2267431652
+   https://openalex.org/W2267970952
+   https://openalex.org/W2270992764
+   https://openalex.org/W2274702495
+   https://openalex.org/W2276488747
+   https://openalex.org/W2277642576
+   https://openalex.org/W2280953710
+   https://openalex.org/W2283056807
+   https://openalex.org/W2285546395
+   https://openalex.org/W2286543525
+   https://openalex.org/W2289548634
+   https://openalex.org/W2293459015
+   https://openalex.org/W2295422249
+   https://openalex.org/W2295862990
+   https://openalex.org/W2317193629
+   https://openalex.org/W2336425587
+   https://openalex.org/W2406147505
+   https://openalex.org/W2414531087
+   https://openalex.org/W2419375736
+   https://openalex.org/W2484165203
+   https://openalex.org/W2484763965
+   https://openalex.org/W2486095643
+   https://openalex.org/W2509047256
+   https://openalex.org/W2521886256
+   https://openalex.org/W2554968253
+   https://openalex.org/W2560220504
+   https://openalex.org/W2584878447
+   https://openalex.org/W2591309898
+   https://openalex.org/W2594233224
+   https://openalex.org/W2594407800
+   https://openalex.org/W2613320175
+   https://openalex.org/W2618381986
+   https://openalex.org/W2621307788
+   https://openalex.org/W2623223689
+   https://openalex.org/W2623832199
+   https://openalex.org/W2626398651
+   https://openalex.org/W2689875962
+   https://openalex.org/W2746869860
+   https://openalex.org/W2754397646
+   https://openalex.org/W2757819669
+   https://openalex.org/W2763276929
+   https://openalex.org/W2764005772
+   https://openalex.org/W2765099526
+   https://openalex.org/W2765291059
+   https://openalex.org/W2772125925
+   https://openalex.org/W2774099216
+   https://openalex.org/W2789568626
+   https://openalex.org/W2791878178
+   https://openalex.org/W2792607116
+   https://openalex.org/W2793100849
+   https://openalex.org/W2793679111
+   https://openalex.org/W2794287967
+   https://openalex.org/W2800995723
+   https://openalex.org/W2801373016
+   https://openalex.org/W2806129222
+   https://openalex.org/W2806177889
+   https://openalex.org/W2885155673
+   https://openalex.org/W2887360219
+   https://openalex.org/W2888060923
+   https://openalex.org/W2890532047
+   https://openalex.org/W2890954322
+   https://openalex.org/W2895860202
+   https://openalex.org/W2898128793
+   https://openalex.org/W2900994740
+   https://openalex.org/W2910102574
+   https://openalex.org/W2911982151
+   https://openalex.org/W2914978578
+   https://openalex.org/W2915427680
+   https://openalex.org/W2920361403
+   https://openalex.org/W2930540043
+   https://openalex.org/W2942692274
+   https://openalex.org/W2945182784
+   https://openalex.org/W2949243189
+   https://openalex.org/W2951273725
+   https://openalex.org/W2951481458
+   https://openalex.org/W2951864531
+   https://openalex.org/W2955215804
+   https://openalex.org/W2964699278
+   https://openalex.org/W2971249103
+   https://openalex.org/W2973411380
+   https://openalex.org/W2975179733
+   https://openalex.org/W2979957144
+   https://openalex.org/W2981137093
+   https://openalex.org/W2984784419
+   https://openalex.org/W2987085419
+   https://openalex.org/W2990764946
+   https://openalex.org/W2994055439
+   https://openalex.org/W2995832881
+   https://openalex.org/W3003987511
+   https://openalex.org/W3005117874
+   https://openalex.org/W3009581029
+   https://openalex.org/W3009832658
+   https://openalex.org/W3010908628
+   https://openalex.org/W3011562281
+   https://openalex.org/W3013020445
+   https://openalex.org/W3023699121
+   https://openalex.org/W3034941848
+   https://openalex.org/W3035708784
+   https://openalex.org/W3036123814
+   https://openalex.org/W3036296561
+   https://openalex.org/W3040757973
+   https://openalex.org/W3045323736
+   https://openalex.org/W3045521026
+   https://openalex.org/W3048561334
+   https://openalex.org/W3059021733
+   https://openalex.org/W3080715268
+   https://openalex.org/W3081559427
+   https://openalex.org/W3084303852
+   https://openalex.org/W3108375586
+   https://openalex.org/W3129461888
+   https://openalex.org/W3135558922
+   https://openalex.org/W3141780785
+   https://openalex.org/W3143824118
+   https://openalex.org/W3154499281
+   https://openalex.org/W3156458251
+   https://openalex.org/W3157803034
+   https://openalex.org/W3158444086
+   https://openalex.org/W3158479040
+   https://openalex.org/W3159509710
+   https://openalex.org/W3161281433
+   https://openalex.org/W3164932612
+   https://openalex.org/W3166322873
+   https://openalex.org/W3166957061
+   https://openalex.org/W3169129125
+   https://openalex.org/W3174776774
+   https://openalex.org/W3179582232
+   https://openalex.org/W3184891404
+   https://openalex.org/W3184896816
+   https://openalex.org/W3185261366
+   https://openalex.org/W3201197837
+   https://openalex.org/W3204090232
+   https://openalex.org/W3204398102
+   https://openalex.org/W3205240419
+   https://openalex.org/W3207200417
+   https://openalex.org/W3211855984
+   https://openalex.org/W3212861502
+   https://openalex.org/W3215339399
+   https://openalex.org/W4200133998
+   https://openalex.org/W4200214987
+   https://openalex.org/W4205238564
+   https://openalex.org/W4205323371
+   https://openalex.org/W4205376094
+   https://openalex.org/W4205813054
+   https://openalex.org/W4206615181
+   https://openalex.org/W4210836105
+   https://openalex.org/W4210915308
+   https://openalex.org/W4211012254
+   https://openalex.org/W4211053525
+   https://openalex.org/W4220989287
+   https://openalex.org/W4225708661
+   https://openalex.org/W4229072916
+   https://openalex.org/W4231500399
+   https://openalex.org/W4232830565
+   https://openalex.org/W4243040600
+   https://openalex.org/W4253233825
+   https://openalex.org/W4281632726
+   https://openalex.org/W4281673650
+   https://openalex.org/W4281742839
+   https://openalex.org/W4283025566
+   https://openalex.org/W4292707198
+   https://openalex.org/W4294724011
+   https://openalex.org/W4294724189
+   https://openalex.org/W4296483256
+   https://openalex.org/W4297198543
+   https://openalex.org/W4302761459
+   https://openalex.org/W4307313258
+   https://openalex.org/W4311932359
+   https://openalex.org/W4353029353
+   https://openalex.org/W4377982404
+   https://openalex.org/W7024491400
+   https://openalex.org/W7033145456
+TC 2
+PY 2023
+DI 10.53846/goediss-10242
+UT W4389560488
+ER
+
+PT J
+AU Jennifer E. Schmidt
+   Mikael Dorman
+   Andrew Ward
+   Alana J. Firl
+AF Jennifer E. Schmidt
+   Mikael Dorman
+   Andrew Ward
+   Alana J. Firl
+TI Rootstock, scion, and microbiome contributions to cadmium mitigation in five Indonesian cocoa cultivars.
+SO Pelita Perkebunan (a Coffee and Cocoa Research Journal)
+LA en
+DT article
+DE cadmium
+   Theobroma cacao
+   rootstock
+   scion
+   grafting
+   soil microbiome
+   rhizosphere microbiome
+   cadmium uptake
+   heavy metal accumulation
+   cacao clones
+   beneficial bacteria
+   beneficial fungi
+AB Reducing levels of heavy metals such as cadmium (Cd) in cacao beans has become an important priority for cacao production in Indonesia. Current mitigation strategies revolve around breeding and the use of soil ameliorants, and in the future, the soil microbiome may also have the potential to reduce Cd bioavailability and uptake by cacao trees. However, there remains a need for locally specific recommendations for low-Cd-accumulating cacao cultivars and knowledge of native beneficial bacteria and fungi. In a greenhouse study using field soil supplemented with Cd, five cacao clones (MCC02, M01, S1, S2, and ICCRI 9) were grafted in a fully factorial design to the same hybrid half sibling rootstocks, plant uptake was measured before and after the addition of cadmium nitrate, and rhizosphere microbial communities were characterized. Rootstock, scion, and graft combinations all significantly affected plant Cd levels, but the ranking of clones differed between low and high Cd soils. Twenty-six bacterial taxa and one fungal taxon were associated with Cd uptake. These results highlight the continued importance of breeding as a cadmium mitigation strategy and support the potential for the soil microbiome to contribute to reducing cadmium uptake in cacao.
+C1 Mars Wrigley
+   ) PT. Effem (Mars Symbioscience) Indonesia, Jl. Andi Tadda, Luwu, Sulawesi Selatan, Indonesia
+   ) PT. Effem (Mars Symbioscience) Indonesia, Jl. Andi Tadda, Luwu, Sulawesi Selatan, Indonesia
+   ) PT. Effem (Mars Symbioscience) Indonesia, Jl. Andi Tadda, Luwu, Sulawesi Selatan, Indonesia
+CR https://openalex.org/W1734863013
+   https://openalex.org/W1985590996
+   https://openalex.org/W2034285706
+   https://openalex.org/W2080283023
+   https://openalex.org/W2088264817
+   https://openalex.org/W2103296919
+   https://openalex.org/W2130889389
+   https://openalex.org/W2150469380
+   https://openalex.org/W2230646957
+   https://openalex.org/W2256459755
+   https://openalex.org/W2270936398
+   https://openalex.org/W2329240871
+   https://openalex.org/W2343723709
+   https://openalex.org/W2401404581
+   https://openalex.org/W2529174566
+   https://openalex.org/W2582743722
+   https://openalex.org/W2774099216
+   https://openalex.org/W2789689135
+   https://openalex.org/W2806910828
+   https://openalex.org/W2900030356
+   https://openalex.org/W2962679080
+   https://openalex.org/W2966457192
+   https://openalex.org/W3039014329
+   https://openalex.org/W3135230142
+   https://openalex.org/W3191553640
+   https://openalex.org/W3211779138
+   https://openalex.org/W3212949187
+   https://openalex.org/W4214504818
+   https://openalex.org/W4281777266
+   https://openalex.org/W4288053326
+   https://openalex.org/W4303832967
+   https://openalex.org/W4307864214
+   https://openalex.org/W4313474600
+TC 4
+PY 2023
+DI 10.22302/iccri.jur.pelitaperkebunan.v39i3.555
+UT W4389940723
+ER
+
+PT J
+AU Mathurin François
+   Maria Carolina Gonçalves Pontes
+   Arthur Lima da Silva
+   Eduardo Mariano‐Neto
+AF Mathurin François
+   Maria Carolina Gonçalves Pontes
+   Arthur Lima da Silva
+   Eduardo Mariano‐Neto
+TI Impacts of cacao agroforestry systems on climate change, soil conservation, and water resources: a review
+SO Water Policy
+LA en
+DT article
+DE cocoa agroforestry
+   agroforestry systems
+   climate change mitigation
+   climate change adaptation
+   soil conservation
+   water quality
+   nutrient loss
+   groundwater quality
+   modern agricultural practices
+   phytoremediation
+   heavy metal contamination
+   aluminum
+   mercury
+   cadmium
+   watershed geology
+   soil properties
+AB Agroforestry is crucial for improving water quality deteriorated by anthropogenic activities due to the use of chemical substances, including nitrogen (N) and phosphorous (P) in modern agricultural practices (MAPs). This state-of-the-art review aims to revise the influence of agroforestry systems (AFS) on climate change, soil conservation, and groundwater quality. The novelty of this review is that AFS can improve water quality, reduce nutrient loss, and support the biological, chemical, and physical properties of the soil. It is worth noting that the surficial geologic controls, slope gradient, soil types, and topographical conditions are factors that alter a watershed dominated by agroforestry areas. In addition, anthropic aspects, including agricultural practices, can also cause loss of water quality in basins dominated by an AFS area. This review is also novel in that it outlines how AFS can be used for the phytoremediation of contaminated soils to reduce aluminum (Al), mercury (Hg), and cadmium (Cd), among others. Therefore, AFS can be used for water decontamination, climate change mitigation, climate adaptation, and soil conservation. Further research is required to investigate the contribution of AFS to soil integrity.
+C1 a Ecologia e Conservação da Biodiversidade, Universidade Estadual de Santa Cruz, Rodovia Jorge Amado, Km 16, Bairro Salobrinho, Ilheus, Bahia CEP 45662-900, Brazil
+   Department of Chemical Engineering and Materials Science, Yuan Ze University, Chung-Li District, Taoyuan City 32003, Taiwan
+   Biology Institute, Federal University of Bahia (UFBA), Salvador 40170-115, Brazil
+   Biology Institute, Federal University of Bahia (UFBA), Salvador 40170-115, Brazil
+   Biology Institute, Federal University of Bahia (UFBA), Salvador 40170-115, Brazil
+CR https://openalex.org/W20040918
+   https://openalex.org/W68827150
+   https://openalex.org/W1617145133
+   https://openalex.org/W1967611464
+   https://openalex.org/W1974285561
+   https://openalex.org/W1975445585
+   https://openalex.org/W1993915444
+   https://openalex.org/W1997333234
+   https://openalex.org/W2009988050
+   https://openalex.org/W2013535704
+   https://openalex.org/W2017194149
+   https://openalex.org/W2018507439
+   https://openalex.org/W2033130523
+   https://openalex.org/W2038913236
+   https://openalex.org/W2043362819
+   https://openalex.org/W2052007376
+   https://openalex.org/W2065117494
+   https://openalex.org/W2072581209
+   https://openalex.org/W2073807014
+   https://openalex.org/W2079127180
+   https://openalex.org/W2084085046
+   https://openalex.org/W2086318198
+   https://openalex.org/W2094808477
+   https://openalex.org/W2106140550
+   https://openalex.org/W2106507111
+   https://openalex.org/W2116923172
+   https://openalex.org/W2118415124
+   https://openalex.org/W2123137021
+   https://openalex.org/W2137408361
+   https://openalex.org/W2142098072
+   https://openalex.org/W2145301232
+   https://openalex.org/W2145899609
+   https://openalex.org/W2148800137
+   https://openalex.org/W2159264013
+   https://openalex.org/W2159814733
+   https://openalex.org/W2161202369
+   https://openalex.org/W2163210582
+   https://openalex.org/W2163442148
+   https://openalex.org/W2166300212
+   https://openalex.org/W2170235969
+   https://openalex.org/W2252406120
+   https://openalex.org/W2265826087
+   https://openalex.org/W2272017528
+   https://openalex.org/W2297847722
+   https://openalex.org/W2317509065
+   https://openalex.org/W2469602211
+   https://openalex.org/W2474050947
+   https://openalex.org/W2493743550
+   https://openalex.org/W2507826087
+   https://openalex.org/W2516712868
+   https://openalex.org/W2562357568
+   https://openalex.org/W2601752462
+   https://openalex.org/W2725422312
+   https://openalex.org/W2738296434
+   https://openalex.org/W2739845888
+   https://openalex.org/W2751093949
+   https://openalex.org/W2751785868
+   https://openalex.org/W2761928740
+   https://openalex.org/W2766575506
+   https://openalex.org/W2782311969
+   https://openalex.org/W2793781269
+   https://openalex.org/W2794802883
+   https://openalex.org/W2801857682
+   https://openalex.org/W2806782244
+   https://openalex.org/W2866815595
+   https://openalex.org/W2884377697
+   https://openalex.org/W2887117996
+   https://openalex.org/W2899141761
+   https://openalex.org/W2905104741
+   https://openalex.org/W2905512808
+   https://openalex.org/W2921433553
+   https://openalex.org/W2941443596
+   https://openalex.org/W2944145468
+   https://openalex.org/W2954609040
+   https://openalex.org/W2964578634
+   https://openalex.org/W2967225385
+   https://openalex.org/W2983868355
+   https://openalex.org/W2991080293
+   https://openalex.org/W2997702646
+   https://openalex.org/W3008936167
+   https://openalex.org/W3016987779
+   https://openalex.org/W3024947424
+   https://openalex.org/W3033514791
+   https://openalex.org/W3037663076
+   https://openalex.org/W3041904632
+   https://openalex.org/W3070087734
+   https://openalex.org/W3081015070
+   https://openalex.org/W3086879322
+   https://openalex.org/W3087098706
+   https://openalex.org/W3092337181
+   https://openalex.org/W3093000314
+   https://openalex.org/W3097473643
+   https://openalex.org/W3106231837
+   https://openalex.org/W3109789238
+   https://openalex.org/W3109890559
+   https://openalex.org/W3119406869
+   https://openalex.org/W3121715680
+   https://openalex.org/W3126735365
+   https://openalex.org/W3128690057
+   https://openalex.org/W3135346844
+   https://openalex.org/W3136526726
+   https://openalex.org/W3158303031
+   https://openalex.org/W3180386983
+   https://openalex.org/W3191657846
+   https://openalex.org/W3192372863
+   https://openalex.org/W3201474053
+   https://openalex.org/W3202989645
+   https://openalex.org/W3212861502
+   https://openalex.org/W4200602371
+   https://openalex.org/W4206290205
+   https://openalex.org/W4213331671
+   https://openalex.org/W4213442825
+   https://openalex.org/W4214502985
+   https://openalex.org/W4214865961
+   https://openalex.org/W4220766115
+   https://openalex.org/W4220923501
+   https://openalex.org/W4224444089
+   https://openalex.org/W4245413518
+   https://openalex.org/W4246003397
+   https://openalex.org/W4253682784
+   https://openalex.org/W4281564284
+   https://openalex.org/W4281742839
+   https://openalex.org/W4283384035
+   https://openalex.org/W4291733925
+   https://openalex.org/W4294805120
+   https://openalex.org/W4389694241
+   https://openalex.org/W7197867446
+TC 37
+PY 2023
+DI 10.2166/wp.2023.164
+UT W4381661221
+ER
+
+PT J
+AU Bernabé Luis-Alaya
+   Marcia Toro
+   Rocío Calsina
+   Katty Ogata-Gutiérrez
+   Alejandra Gil-Polo
+   Ernesto Ormeño‐Orrillo
+   Doris Zúñiga-Dávila
+AF Bernabé Luis-Alaya
+   Marcia Toro
+   Rocío Calsina
+   Katty Ogata-Gutiérrez
+   Alejandra Gil-Polo
+   Ernesto Ormeño‐Orrillo
+   Doris Zúñiga-Dávila
+TI Evaluation of the Presence of Arbuscular Mycorrhizae and Cadmium Content in the Plants and Soils of Cocoa Plantations in San Martin, Peru
+SO Diversity
+LA en
+DT article
+DE arbuscular mycorrhizal symbiosis
+   cadmium
+   Theobroma cacao
+   heavy metals
+   glomalin-related soil protein
+   mycorrhizal colonization
+   Glomeromycota
+   phytostabilization
+   rhizosphere
+   biofertilizers
+   soil contamination
+   San Martín, Peru
+AB Cocoa (Theobroma cacao L.) is an important crop in Peru. International regulations require products derived from cocoa to be free of heavy metals (HMs), such as cadmium. Arbuscular mycorrhizae (AM) contribute to reduced HM content in the plant, preventing its accumulation in the fruit and facilitating the rhizodeposition of HMs through glomalin-related soil proteins (GRSP). We studied the presence of mycorrhizal symbiosis in cocoa plants and cadmium in three plantations in San Martín, Peru. The maximum Cd content detected in soils was 1.09 (mg/kg), an amount below the tolerable limit for agricultural soil (≥1.4 mg/kg). Cocoa roots showed 68–86% active mycorrhizal colonization; agronomic management did not cause differences between plantations. Levels of GRSP were between 7.67 (GRSP-EE) and 13.75 (GRSP-T) mg protein g soil−1. Morphological and molecular analysis of Glomeromycota fungi showed the presence of families Claroideoglomeraceae, Paraglomeraceae, Gigasporaceae, Glomeraceae, Acaulosporaceae, Archaeosporaceae, and Diversisporaceae. Our results show the presence of arbuscular mycorrhizal symbiosis in cocoa plantations and suggest that T. cacao may phytostabilize HM in its rhizosphere through the production of GRSP. The presence of mycorrhizal symbiosis indicates the potential for the preparation of biofertilizers for cocoa since the production of GRSP is promissory for the biostabilization of soil HMs.
+C1 Laboratorio de Ecología Microbiana y Biotecnología, Departamento de Biología, Facultad de Ciencias, Universidad Nacional Agraria La Molina, Lima 15026, Peru
+   Centro de Ecología Aplicada, Instituto de Zoología y Ecología Tropical, Facultad de Ciencias, Universidad Central de Venezuela, Caracas 1041-A, Venezuela
+   Laboratorio de Ecología Microbiana y Biotecnología, Departamento de Biología, Facultad de Ciencias, Universidad Nacional Agraria La Molina, Lima 15026, Peru
+   Laboratorio de Ecología Microbiana y Biotecnología, Departamento de Biología, Facultad de Ciencias, Universidad Nacional Agraria La Molina, Lima 15026, Peru
+   Laboratorio de Ecología Microbiana y Biotecnología, Departamento de Biología, Facultad de Ciencias, Universidad Nacional Agraria La Molina, Lima 15026, Peru
+   Laboratorio de Ecología Microbiana y Biotecnología, Departamento de Biología, Facultad de Ciencias, Universidad Nacional Agraria La Molina, Lima 15026, Peru
+   Laboratorio de Ecología Microbiana y Biotecnología, Departamento de Biología, Facultad de Ciencias, Universidad Nacional Agraria La Molina, Lima 15026, Peru
+   Laboratorio de Ecología Microbiana y Biotecnología, Departamento de Biología, Facultad de Ciencias, Universidad Nacional Agraria La Molina, Lima 15026, Peru
+CR https://openalex.org/W347754604
+   https://openalex.org/W586194724
+   https://openalex.org/W620052024
+   https://openalex.org/W765200568
+   https://openalex.org/W1789028138
+   https://openalex.org/W1819373124
+   https://openalex.org/W1869492886
+   https://openalex.org/W1966892042
+   https://openalex.org/W1967679886
+   https://openalex.org/W1994492062
+   https://openalex.org/W1999165947
+   https://openalex.org/W2012157518
+   https://openalex.org/W2018446490
+   https://openalex.org/W2025571070
+   https://openalex.org/W2025753216
+   https://openalex.org/W2028419389
+   https://openalex.org/W2029212442
+   https://openalex.org/W2032774433
+   https://openalex.org/W2040320779
+   https://openalex.org/W2040422346
+   https://openalex.org/W2052916697
+   https://openalex.org/W2056941154
+   https://openalex.org/W2057063444
+   https://openalex.org/W2066233996
+   https://openalex.org/W2080515902
+   https://openalex.org/W2091160252
+   https://openalex.org/W2100882472
+   https://openalex.org/W2101023341
+   https://openalex.org/W2115944892
+   https://openalex.org/W2122809925
+   https://openalex.org/W2125121305
+   https://openalex.org/W2125382215
+   https://openalex.org/W2128635872
+   https://openalex.org/W2144282014
+   https://openalex.org/W2146058063
+   https://openalex.org/W2161221449
+   https://openalex.org/W2161787041
+   https://openalex.org/W2163081573
+   https://openalex.org/W2270936398
+   https://openalex.org/W2314347024
+   https://openalex.org/W2476004938
+   https://openalex.org/W2500094049
+   https://openalex.org/W2541088423
+   https://openalex.org/W2555041792
+   https://openalex.org/W2561357360
+   https://openalex.org/W2563295119
+   https://openalex.org/W2564307941
+   https://openalex.org/W2609843110
+   https://openalex.org/W2727890735
+   https://openalex.org/W2733555200
+   https://openalex.org/W2743643698
+   https://openalex.org/W2766016059
+   https://openalex.org/W2770547830
+   https://openalex.org/W2783542130
+   https://openalex.org/W2896132938
+   https://openalex.org/W2897315486
+   https://openalex.org/W2916721994
+   https://openalex.org/W2946448251
+   https://openalex.org/W2964731969
+   https://openalex.org/W2967310885
+   https://openalex.org/W2969780325
+   https://openalex.org/W2976400193
+   https://openalex.org/W2998985603
+   https://openalex.org/W3016478555
+   https://openalex.org/W3036917877
+   https://openalex.org/W3092337181
+   https://openalex.org/W3114793746
+   https://openalex.org/W3117423369
+   https://openalex.org/W3118312278
+   https://openalex.org/W3130968289
+   https://openalex.org/W3177507056
+   https://openalex.org/W3196296349
+   https://openalex.org/W4205813054
+   https://openalex.org/W4226083936
+   https://openalex.org/W4254521420
+   https://openalex.org/W4291392595
+   https://openalex.org/W4387356384
+   https://openalex.org/W6886025826
+TC 16
+PY 2023
+DI 10.3390/d15020246
+UT W4319923822
+ER
+
+PT J
+AU Joedson Pinto Barroso
+   Alex-Alan Furtado de Almeida
+   Junea Leandro do Nascimento
+   Bruna Rafaela Machado Oliveira
+   Ivanildes Conceição dos Santos
+   Pedro Antônio Oliveira Mangabeira
+   Dário Ahnert
+   Virupax Chanabasappa Baligar
+AF Joedson Pinto Barroso
+   Alex-Alan Furtado de Almeida
+   Junea Leandro do Nascimento
+   Bruna Rafaela Machado Oliveira
+   Ivanildes Conceição dos Santos
+   Pedro Antônio Oliveira Mangabeira
+   Dário Ahnert
+   Virupax Chanabasappa Baligar
+TI The damage caused by Cd toxicity to photosynthesis, cellular ultrastructure, antioxidant metabolism, and gene expression in young cacao plants are mitigated by high Mn doses in soil
+SO Environmental Science and Pollution Research
+LA en
+DT article
+DE cadmium toxicity
+   manganese
+   Theobroma cacao
+   heavy metal interaction
+   photosynthesis
+   antioxidant metabolism
+   oxidative stress
+   cell ultrastructure
+   programmed cell death
+   soil contamination
+C1 State University of Santa Cruz, Department of Biological Sciences, Highway Jorge Amado, km 16, Ilhéus, BA, 45662-900, Brazil
+   State University of Santa Cruz, Department of Biological Sciences, Highway Jorge Amado, km 16, Ilhéus, BA, 45662-900, Brazil. alexalan.uesc@gmail.com
+   State University of Santa Cruz, Department of Biological Sciences, Highway Jorge Amado, km 16, Ilhéus, BA, 45662-900, Brazil
+   State University of Santa Cruz, Department of Biological Sciences, Highway Jorge Amado, km 16, Ilhéus, BA, 45662-900, Brazil
+   State University of Santa Cruz, Department of Biological Sciences, Highway Jorge Amado, km 16, Ilhéus, BA, 45662-900, Brazil
+   State University of Santa Cruz, Department of Biological Sciences, Highway Jorge Amado, km 16, Ilhéus, BA, 45662-900, Brazil
+   State University of Santa Cruz, Department of Biological Sciences, Highway Jorge Amado, km 16, Ilhéus, BA, 45662-900, Brazil
+   State University of Santa Cruz, Department of Biological Sciences, Highway Jorge Amado, km 16, Ilhéus, BA, 45662-900, Brazil
+   USDA-ARS-Beltsville Agricultural Research Center Beltsville, Beltsville, MD, USA
+CR https://openalex.org/W40315679
+   https://openalex.org/W629312264
+   https://openalex.org/W891599851
+   https://openalex.org/W1547722351
+   https://openalex.org/W1549552139
+   https://openalex.org/W1552704478
+   https://openalex.org/W1786870854
+   https://openalex.org/W1835465815
+   https://openalex.org/W1944729816
+   https://openalex.org/W1963767648
+   https://openalex.org/W1964168256
+   https://openalex.org/W1965300675
+   https://openalex.org/W1965558981
+   https://openalex.org/W1966493111
+   https://openalex.org/W1970346188
+   https://openalex.org/W1970947047
+   https://openalex.org/W1975399357
+   https://openalex.org/W1976817740
+   https://openalex.org/W1977642313
+   https://openalex.org/W1981251819
+   https://openalex.org/W1985042034
+   https://openalex.org/W1985048382
+   https://openalex.org/W1987334274
+   https://openalex.org/W1994454979
+   https://openalex.org/W1996576228
+   https://openalex.org/W1996989024
+   https://openalex.org/W2005991299
+   https://openalex.org/W2017368360
+   https://openalex.org/W2018907935
+   https://openalex.org/W2019117022
+   https://openalex.org/W2028823348
+   https://openalex.org/W2030325441
+   https://openalex.org/W2033007053
+   https://openalex.org/W2033350533
+   https://openalex.org/W2034819695
+   https://openalex.org/W2037816697
+   https://openalex.org/W2044523819
+   https://openalex.org/W2046644468
+   https://openalex.org/W2052480614
+   https://openalex.org/W2052609998
+   https://openalex.org/W2063394531
+   https://openalex.org/W2065706688
+   https://openalex.org/W2067367537
+   https://openalex.org/W2067758774
+   https://openalex.org/W2071697865
+   https://openalex.org/W2071938488
+   https://openalex.org/W2077524540
+   https://openalex.org/W2077826408
+   https://openalex.org/W2078235889
+   https://openalex.org/W2078394714
+   https://openalex.org/W2081198444
+   https://openalex.org/W2085178438
+   https://openalex.org/W2096194919
+   https://openalex.org/W2098156707
+   https://openalex.org/W2098183886
+   https://openalex.org/W2107277218
+   https://openalex.org/W2107795718
+   https://openalex.org/W2108283825
+   https://openalex.org/W2114609378
+   https://openalex.org/W2116858949
+   https://openalex.org/W2120239584
+   https://openalex.org/W2121089943
+   https://openalex.org/W2123791570
+   https://openalex.org/W2124195456
+   https://openalex.org/W2124557056
+   https://openalex.org/W2125788684
+   https://openalex.org/W2126332234
+   https://openalex.org/W2126386203
+   https://openalex.org/W2128089013
+   https://openalex.org/W2132103940
+   https://openalex.org/W2132936909
+   https://openalex.org/W2132941431
+   https://openalex.org/W2136226929
+   https://openalex.org/W2152582923
+   https://openalex.org/W2154140763
+   https://openalex.org/W2155672560
+   https://openalex.org/W2160238765
+   https://openalex.org/W2160660948
+   https://openalex.org/W2163287509
+   https://openalex.org/W2167945444
+   https://openalex.org/W2168467783
+   https://openalex.org/W2172871698
+   https://openalex.org/W2233630110
+   https://openalex.org/W2274778262
+   https://openalex.org/W2324794167
+   https://openalex.org/W2514924849
+   https://openalex.org/W2622936221
+   https://openalex.org/W2727890735
+   https://openalex.org/W2763276929
+   https://openalex.org/W3008400334
+   https://openalex.org/W3046852141
+   https://openalex.org/W3092337181
+   https://openalex.org/W3093105593
+   https://openalex.org/W3102266986
+   https://openalex.org/W3126770169
+   https://openalex.org/W4382726085
+   https://openalex.org/W4386229807
+TC 10
+PY 2023
+DI 10.1007/s11356-023-30561-1
+UT W4387955555
+ER
+
+PT J
+AU Daniel Alfonso Amaya García
+AF Daniel Alfonso Amaya García
+TI Quantum Dots Immobilized on Nanocellulose as Chemical Sensors for the Detection of Cadmium
+SO Universidad Industrial de Santander
+LA es
+DT dissertation
+DE cadmium determination
+   quantum dots
+   CdSe
+   nanocellulose
+   TEMPO-oxidized cellulose nanofibers
+   nanobiosensors
+   chemical sensors
+   in situ generation
+   mechanical dispersion
+   bionanocomposites
+   Santander
+AB La producción de cacao es una actividad económica de gran importancia para la economía santandereana, prueba de esto es que Santander es el departamento con mayor producción. Sin embargo, los suelos santandereanos encaminados al cultivo de cacao tienen altas concentraciones de cadmio. Por lo anterior, la búsqueda de nuevos materiales sensores que permitan realizar mediciones de cadmio en campo y de forma sencilla es práctica, es vital para mantener la competitividad de los productos derivados del cacao en mercados extranjeros. El presente trabajó se enfoco en la obtención de bionanosensores a partir de la inmovilización de TG-CdSe QDs en nanofibras celulosa oxidadas con TEMPO, esto siguiendo una metodología de formación in-situ y una de dispersión mecánica. Los bionanocompositos obtenidos fueron caracterizados y se evaluó su potencial como posibles sensores químicos de cadmio.
+C1 Universidad Industrial de Santander
+TC 0
+PY 2023
+UT W7133402871
+ER
+
+PT J
+AU Ronny G. Huamani-Palomino
+   Pedro Ramos M.
+   Glenda Oliveira
+   Flávio Vinícius Crizóstomo Kock
+   Tiago Venâncio
+   Bryan M. Córdova
+AF Ronny G. Huamani-Palomino
+   Pedro Ramos M.
+   Glenda Oliveira
+   Flávio Vinícius Crizóstomo Kock
+   Tiago Venâncio
+   Bryan M. Córdova
+TI Structural elucidation of pectin extracted from cocoa pod husk (Theobroma Cacao L.): Evaluation of the degree of esterification using FT-IR and 1H NMR
+SO Biomass Conversion and Biorefinery
+LA en
+DT article
+DE pectin
+   cocoa pod husk
+   Theobroma cacao
+   degree of esterification
+   rhamnose
+   galacturonic acid
+   citric acid extraction
+   antioxidant activity
+   agricultural waste valorization
+   cadmium contamination
+C1 Biomaterials Technology Peru S.A.C. Lima, Lima, Perú
+   Group of Biomaterials and Polymers, National University of Engineering. Av. Tupac Amaru 210, Lima 25, Lima, Peru
+   Faculty of Environmental Engineering, National University of Engineering. Av. Tupac Amaru 210, Lima 25, Lima, Peru
+   Group of Biomaterials and Polymers, National University of Engineering. Av. Tupac Amaru 210, Lima 25, Lima, Peru
+   Laboratory of Nuclear Magnetic Resonance, Department of Chemistry, Federal University of São Carlos, São Carlos, Brazil
+   Department of Physical and Environmental Sciences, University of Toronto Scarborough Campus, 1265 Military Trail, Toronto, ON, M1C 1A4, Canada
+   Laboratory of Nuclear Magnetic Resonance, Department of Chemistry, Federal University of São Carlos, São Carlos, Brazil
+   Laboratory of Nuclear Magnetic Resonance, Department of Chemistry, Federal University of São Carlos, São Carlos, Brazil
+   Group of Biomaterials and Polymers, National University of Engineering. Av. Tupac Amaru 210, Lima 25, Lima, Peru
+CR https://openalex.org/W1976768247
+   https://openalex.org/W1984030839
+   https://openalex.org/W1988183191
+   https://openalex.org/W1988932847
+   https://openalex.org/W1998359932
+   https://openalex.org/W2005582307
+   https://openalex.org/W2007380320
+   https://openalex.org/W2012644504
+   https://openalex.org/W2013678889
+   https://openalex.org/W2020905529
+   https://openalex.org/W2023390462
+   https://openalex.org/W2032694454
+   https://openalex.org/W2040562646
+   https://openalex.org/W2053273979
+   https://openalex.org/W2056054028
+   https://openalex.org/W2056637838
+   https://openalex.org/W2059636857
+   https://openalex.org/W2074423998
+   https://openalex.org/W2080487970
+   https://openalex.org/W2080987144
+   https://openalex.org/W2085683287
+   https://openalex.org/W2148617343
+   https://openalex.org/W2269750199
+   https://openalex.org/W2311238628
+   https://openalex.org/W2334342063
+   https://openalex.org/W2498750141
+   https://openalex.org/W2523971610
+   https://openalex.org/W2561357360
+   https://openalex.org/W2564611239
+   https://openalex.org/W2599562108
+   https://openalex.org/W2727890735
+   https://openalex.org/W2743261708
+   https://openalex.org/W2793096675
+   https://openalex.org/W2809553869
+   https://openalex.org/W2811061990
+   https://openalex.org/W2811270632
+   https://openalex.org/W2891378458
+   https://openalex.org/W2892926611
+   https://openalex.org/W2905480034
+   https://openalex.org/W2913706159
+   https://openalex.org/W2922422551
+   https://openalex.org/W2936462229
+   https://openalex.org/W2942238369
+   https://openalex.org/W2942525772
+   https://openalex.org/W2951451792
+   https://openalex.org/W2952145288
+   https://openalex.org/W3016767472
+   https://openalex.org/W3017996323
+   https://openalex.org/W3025620052
+   https://openalex.org/W3026365231
+   https://openalex.org/W3043120908
+   https://openalex.org/W3043707878
+   https://openalex.org/W3087096863
+   https://openalex.org/W3087882456
+   https://openalex.org/W3091367873
+   https://openalex.org/W3111673394
+   https://openalex.org/W3119039273
+   https://openalex.org/W3120848168
+   https://openalex.org/W3134465406
+   https://openalex.org/W3135335930
+   https://openalex.org/W3136822359
+   https://openalex.org/W3138428395
+   https://openalex.org/W3139508978
+   https://openalex.org/W3160108594
+   https://openalex.org/W3174401589
+   https://openalex.org/W4210771338
+   https://openalex.org/W4280614791
+   https://openalex.org/W4283117756
+   https://openalex.org/W4303954692
+   https://openalex.org/W4309037255
+TC 31
+PY 2023
+DI 10.1007/s13399-023-04082-3
+UT W4366121887
+ER
+
+PT J
+AU Jeftey Saint Fleur
+   Wesly Jeune
+   Jephthé Samuel Guervil
+AF Jeftey Saint Fleur
+   Wesly Jeune
+   Jephthé Samuel Guervil
+TI PRÉSENCE DU CADMIUM DANS LES SOLS ET LES FÈVES DE CACAOYERS CULTIVÉS SUR LES SOLS DÉVELOPPÉS SUR DIFFÉRENTS TYPES DE MATÉRIAUX PARENTAUX
+SO HAL
+LA fr
+DT conference-abstract
+DE cadmium
+   cocoa beans
+   cocoa pod
+   soil cadmium
+   parent material
+   alluvial soils
+   andesite
+   rhyodacite
+   diorite
+   tonalite
+   topographic factors
+   altitude
+   slope
+   terrain curvature
+   soil pH
+   soil organic carbon
+   soil texture
+   soil depth
+   soil moisture
+   soil salinity
+AB Cette étude consiste à évaluer l’influence des facteurs qui contrôlent l’absorption du cadmium par les cacaoyers dans les sols de la Plaine du Nord et de la Grande-Rivière-du-Nord . Quinze (15) fermes ont été sélectionnées dans trois sites basés sur trois groupes de matériaux parentaux du sol (Site 1= alluvions, matériaux détritiques et sédiments; Site 2= andésites et rhyodacites ; Site 3= diorites et tonalites). Des échantillons de sol et de fèves de cacao ont été prélevés par groupe lithologique selon un échantillonnage aléatoire et stratifié (cLHS). Les échantillons composites de sol ont été collectés à 15 cm de profondeur et cinq fèves de cacao par cabosse ont été prélevées sur 7 cacaoyers représentatifs de chaque ferme. Les échantillons de sol ont été analysés au laboratoire de sols (ANSERV Labs) de l’université de Floride (UF), tandis que l'analyse des fèves pour la détermination du cadmium (Cd) a été réalisée dans un laboratoire à l'UC Davis (Californie). À l'exception du pH et de N-NO3-, tous les éléments ont été déterminés à l'aide de l’ICP-MS, après extraction au Melich-3. L'influence des paramètres topographiques (élévation, pente et courbure de terrain) sur la distribution du Cd a été évaluée. Des analyse de corrélation et d’ANOVA (p <5%) ont également été effectuées à des fin d’évaluation et de comparaison. La variation du pH du sol a été comprise entre 6,09 et 8,00 avec une moyenne de 7,02±0,53 à 7,46±0,60 pour les sites étudiés. Tous les sites présentaient des teneurs élevées en Ca, Mg et K. Les teneurs en cadmium varient de 0,05 à 0,59 ppm, avec les niveaux les plus élevés correspondant aux sols développés sur des dépôts de sédiments. Néanmoins, la teneur en Cd des fèves s'est avérée plus élevée (1,02 ppm) au niveau des sols formés sur des diorites et des tonalites. Une corrélation modérée positive (r = 0,54) entre les teneurs en phosphore et en cadmium des sols a été vérifiée. Néanmoins, il convient de noter qu'aucune corrélation significative n'a été observée entre le cadmium des sols et le contenu en cadmium des fèves. De plus, le test d’ANOVA n'a montré aucune différence statistiquement significative entre les sites pour le cadmium du sol et celui des fèves de cacao. Dans la majorité des cas, les niveaux de Cd observés dans les fèves sont inférieurs au seuil critique (0,60 ppm) établi par l'Union européenne. Le facteur relief en lien avec le mécanisme d'accumulation influence fortement la biodisponibilité du cadmium. Par ailleurs, il est nécessaire d'approfondir les études sur une possible association entre le contenu en cadmium des fèves et certaines variétés de cacaoyers.
+C1 AVSF - Agronomes et Vétérinaires Sans Frontières (45 bis, avenue de la belle Gabrielle 94736 Nogent-sur-Marne Cédex - France)
+   AVSF - Agronomes et Vétérinaires Sans Frontières (45 bis, avenue de la belle Gabrielle 94736 Nogent-sur-Marne Cédex - France)
+   Université Quisqueya (218 Haut Turgeau, 6113 Port-au-Prince - Haiti)
+   AVSF - Agronomes et Vétérinaires Sans Frontières (45 bis, avenue de la belle Gabrielle 94736 Nogent-sur-Marne Cédex - France)
+TC 0
+PY 2023
+UT W7223436585
+ER
+
+PT J
+AU Herby-Subner Lafleur
+   Wesly Jeune
+   Jephthé Samuel Guervil
+AF Herby-Subner Lafleur
+   Wesly Jeune
+   Jephthé Samuel Guervil
+TI Évaluation comparative de la teneur en cadmium dans les systèmes agroforestiers à base de cacaoyer dans les communes de Dame-Marie et d’Anse-d’Hainault (Grand’Anse, Sud-Ouest d’Haïti)
+SO HAL
+LA fr
+DT conference-abstract
+DE cadmium
+   cocoa beans
+   heavy metals in food
+   soil cadmium
+   soil chemical properties
+   phosphorus
+   ammonia nitrogen
+   soil pH
+   soil cation exchange capacity
+   topography
+   food safety
+   trace element contamination
+   soil-to-plant transfer
+AB L'ingestion de cadmium, un métal lourd présent dans des aliments tels que le cacao, peut entraîner des problèmes de santé graves chez l'homme. La présente étude vise à comparer le contenu en cadmium des fèves de cacao issues des parcelles cacaoyères exploitées en systèmes agroforestiers à Dame Marie et à Anse d’Hainault, Sud’Ouest d’Haiti. Un sous-échantillon composé de 44 échantillons composites de sols et des fèves prélevés dans les parcelles cacaoyères a été utilisé. Les échantillons ont été collectés en s’appuyant sur la méthodologie du cLHS pour être ensuite expédiés aux laboratoires UC Davis (Californie) et A&L Great Lakes (Indiana) en vue de l’analyse du Cadmium des fèves et de certains paramètres chimiques du sol (pH, MO, CEC, Ca, P, K, Mg, S, Zn, Fe, Cu, Mn, NO3-N et NH4). Les analyses ont été réalisées selon des méthodes standard, et divers éléments ont été déterminés à l’ICP (Inductively Coupled Plasma), après extraction. Le logiciel R (CRAN) a servi aux analyses statistiques des données. Les résultats des analyses indiquent une variation en Cadmium des fèves de 0.05 à 3.82 ppm avec une moyenne de 0.32 ± 0.07 ppm pour Anse-d’Hainault et 0.07 à 7.03 ppm avec une moyenne de 1.04 ± 0.08 pour Dame-Marie. Une ANOVA suivie du test post hoc de Tukey (p < 0.05) révèle une différence statistiquement significative entre la concentration en Cadmium des deux zones. Cette différence souligne l’influence des paramètres édaphiques et topographiques sur le contenu en cadmium des fèves. De plus, le phosphore et l’azote ammoniacal présentent des corrélations positives significatives (p < 5 %) avec la teneur en cadmium des fèves, tandis que le magnésium et le cuivre montrent des corrélations négatives. Des recherches approfondies sont nécessaires pour mieux comprendre l'impact de certaines caractéristiques du sol sur le contenu en cadmium des fèves.
+C1 AVSF - Agronomes et Vétérinaires Sans Frontières (45 bis, avenue de la belle Gabrielle 94736 Nogent-sur-Marne Cédex - France)
+   Université Quisqueya (218 Haut Turgeau, 6113 Port-au-Prince - Haiti)
+   AVSF - Agronomes et Vétérinaires Sans Frontières (45 bis, avenue de la belle Gabrielle 94736 Nogent-sur-Marne Cédex - France)
+CR https://openalex.org/W2561357360
+   https://openalex.org/W2753122547
+   https://openalex.org/W3032103849
+TC 0
+PY 2023
+UT W7223438541
+ER
+
+PT J
+TI Cover Image, Volume 68, Issue 2
+SO CSA News
+LA en
+DT paratext
+DE cadmium
+   soil contamination
+   fertilizers
+   Theobroma cacao
+   wheat
+   food safety
+   heavy metals in food
+AB Cover: Cadmium is an element that can be toxic to humans. The metal is also present in soils in varying degrees where it occurs naturally and has been added anthropogenically, including in fertilizers. Concerns arise when that cadmium is taken up into plants that people eat, a process influenced by plant types, location, soil characteristics, and management practices. In recent work, researchers share findings on factors related to cadmium uptake in cacao, wheat, and other crops. In this issue, we compare and contrast that research, looking at how a hodgepodge of cadmium regulations and other factors are affecting growers. We also report on strategies to reduce cadmium levels in the foods we enjoy, from breakfast toast to rice pilaf to holiday chocolate confections. See story on p. 3. Cover photo courtesy of Adobe Stock/Sebastian Duda.
+TC 0
+PY 2023
+DI 10.1002/csan.20957
+UT W4319844009
+ER
+
+PT J
+AU Nataly Rodríguez
+   Javier Silva
+   Fiorella Iaquinta
+   Mariela Pistón
+AF Nataly Rodríguez
+   Javier Silva
+   Fiorella Iaquinta
+   Mariela Pistón
+TI Desarrollo y validación de un método analítico para la determinación de cadmio en cocoa en polvo y preparada con leche. Aplicación en productos del mercado local
+SO INNOTEC
+LA es
+DT article
+DE cadmium
+   cocoa powder
+   food contamination
+   analytical method development
+   method validation
+   food safety
+   maximum levels
+   tolerable intake
+   heavy metals in food
+AB There is a growing concern regarding the cadmium (Cd) levels in cacao products and cocoa derivates. This concern led to the establishment of a tolerable intake and to decrease of the maximum levels (ML). For this reason, levels of Cd on these foods need to be monitored and it is necessary to have reliable and environmentally friendly analytical methods. To fit with this purpose, an analytical method for the determination of Cd in cocoa powder and its preparation with milk was developed and validated. The method turned out to be adequate for the objectives, with the advantage of a minor consumption of acid during the sample preparation that the AOAC International (2016b). This method was applied for the determination of Cd concentration in samples from the local market in Montevideo, Uruguay. Although all samples have a detectable Cd concentration, all where bellow the maximum levels accepted.
+C1 Química Analítica, Departamento Estrella Campos, Facultad de Química, Universidad de la República. Montevideo, Uruguay
+   Química Analítica, Departamento Estrella Campos, Facultad de Química, Universidad de la República. Montevideo, Uruguay
+   Química Analítica, Departamento Estrella Campos, Facultad de Química, Universidad de la República. Montevideo, Uruguay
+   Química Analítica, Departamento Estrella Campos, Facultad de Química, Universidad de la República. Montevideo, Uruguay
+CR https://openalex.org/W1905178827
+   https://openalex.org/W2129761592
+   https://openalex.org/W2274778262
+   https://openalex.org/W2342217595
+   https://openalex.org/W2561357360
+   https://openalex.org/W2768094972
+   https://openalex.org/W3171151682
+   https://openalex.org/W4224242403
+   https://openalex.org/W4247114541
+   https://openalex.org/W4313560126
+TC 3
+PY 2023
+DI 10.26461/25.03
+UT W4367053848
+ER
+
+PT J
+AU Joyce G.N. Kithure
+   Hudumu J.C.
+AF Joyce G.N. Kithure
+   Hudumu J.C.
+TI Determination of Heavy Metals in Cocoa Products Consumed in Nairobi County Kenya
+SO International Journal of Latest Technology in Engineering Management & Applied Science
+LA en
+DT article
+DE heavy metals
+   cocoa products
+   cocoa powder
+   cocoa butter
+   chocolate milk
+   lead
+   copper
+   zinc
+   manganese
+   cadmium
+   permissible exposure limits
+   food safety
+   Theobroma cacao
+   Nairobi County
+AB Cocoa is an important cash crop obtained from the beans of the Theobroma cacao tree belonging to the family Malvaceae. Its products are rich in several classes of phenolic compounds such as Flavanols, procyanidins, and anthocyanins. These compounds are attributed to copious health benefits. In addition to the bioactive compounds, cocoa contains heavy metals whose origin and levels depend on natural and anthropogenic activities. Beyond permissible limits, these metals are linked to deleterious damage to several systems in the human body. This study aims to determine the concentration of some heavy metals in Cocoa products and compare the levels with the permissible exposure limits stipulated by international health agencies. This was achieved by wet digestion of the strategically sampled cocoa products and their analysis using the atomic absorption spectrometry technique. The average concentration of Lead (Pb), Copper (Cu), Zinc (Zn), and Manganese (Mn) in cocoa powder was 0.154±0.021, 0.270±0.037, 0.794±0.063, and 0.334±0.015 respectively. The average concentration of Pb, Cu, Zn, and Mn in cocoa butter was 0.329±0.008, 0.028±0.038, 0.116±0.075, and 0.124±0.008 respectively. The average concentration of Pb, Cu, Zn, and Mn in chocolate milk was 0.463±0.003, 0.042±0.066, 0.296±0.015, and 0.162±0.010 respectively. Cadmium levels were below the detection limit in all the samples. The results obtained in all the samples were within the WHO and KEBS permissible levels in food products.
+CR https://openalex.org/W1776548714
+   https://openalex.org/W2044598486
+   https://openalex.org/W2052769467
+   https://openalex.org/W2063781617
+   https://openalex.org/W2065938547
+   https://openalex.org/W2086755414
+   https://openalex.org/W2088529271
+   https://openalex.org/W2089725877
+   https://openalex.org/W2090768386
+   https://openalex.org/W2117821054
+   https://openalex.org/W2141195273
+   https://openalex.org/W2183175580
+   https://openalex.org/W2317200742
+   https://openalex.org/W2328914416
+   https://openalex.org/W2336419672
+   https://openalex.org/W2396063474
+   https://openalex.org/W2403068015
+   https://openalex.org/W2522138202
+   https://openalex.org/W2588439200
+   https://openalex.org/W2791802926
+   https://openalex.org/W2794007304
+   https://openalex.org/W2797948956
+   https://openalex.org/W2898128793
+   https://openalex.org/W2923381441
+   https://openalex.org/W2924086323
+   https://openalex.org/W2966520620
+   https://openalex.org/W2979828675
+   https://openalex.org/W2990909940
+   https://openalex.org/W3005862540
+   https://openalex.org/W3013520671
+   https://openalex.org/W3032103849
+   https://openalex.org/W3088862415
+   https://openalex.org/W3120221184
+   https://openalex.org/W3130661498
+   https://openalex.org/W4220877555
+   https://openalex.org/W4238729507
+   https://openalex.org/W4245946288
+   https://openalex.org/W4368239193
+TC 2
+PY 2023
+DI 10.51583/ijltemas.2023.12709
+UT W4386196949
+ER
+
+PT J
+AU Ricardo Ramírez
+AF Ricardo Ramírez
+TI Contaminación de suelos y cultivos con metales pesados y nutrientes en Venezuela
+SO Revista de la Facultad de Agronomía
+LA es
+DT article
+DE soil contamination
+   heavy metals
+   cadmium
+   lead
+   phosphorus accumulation
+   soil fertility
+   Theobroma cacao
+   almond
+   potato
+   fertilizers
+   manure
+   food safety
+   food chain contamination
+   Venezuela
+   Andean region
+   plant bioaccumulation
+   soil-to-plant transfer
+AB En Venezuela se ha puesto poca atención a la contaminación de los suelos y cultivos con metales pesados y fertilizantes. Los metales pesados en los suelos constituyen un riesgo para la seguridad alimentaria debido a su toxicidad. En este trabajo se pretende recopilar la poca y dispersa información disponible sobre metales pesados en suelos y cultivos, así como de altos niveles de fósforo en suelos y plantas. El principal contaminante en suelos y almendras del cacao es el cadmio (Cd), en la zona de producción de Miranda, principalmente, seguida en menor proporción en Sur del Lago y Oriente. También se ha encontrado contaminación del cacao con plomo, sin embargo, el número de muestras a nivel nacional fue pequeño, 265. El uso excesivo de fertilizantes y abonos orgánicos en los suelos dedicados al cultivo de la papa, en la región de los Andes, ha dado lugar a la acumulación de P en los suelos por encima del valor considerado alto para el cultivo, 30mg/kg. 60% de las muestras analizadas en los años 2011 a 2015 resultaron con valores de P entre 100 y 250 mg/kg. Soil and crops contamination with heavy metals and nutrients in Venezuela ABSTRACT Not much attention has been paid to the contamination of soils and crops with heavy metals and fertilizers in Venezuela. Heavy metals in soils constitute a risk for food security due to their toxicity. This work aims to collect the in scattered information available on heavy metals in soils and crops as well as high levels of phosphorus in soils and plants. The main contaminant in cocoa soils and almonds is cadmium (Cd), mainly in the Miranda production area, followed to a lesser extent in south of the Maracibo lake and in the east of the country. Contamination of cocoa with lead has also been found, however the number of soil samples at the national level was small, 265. The excessive use of fertilizers and manures in the soils cropped with potatoes, in the high lands of Andes region, has given rise to the accumulation of P in the soils above 30mg/kg t value considered high for the crop, 60% of the samples analyzed in the years 2011 to 2015 resulted in P values between 100 and 250 mg/kg.
+C1 Postgrado de Ciencias del Suelo, Facultad de Agronomía
+CR https://openalex.org/W95159648
+   https://openalex.org/W111066708
+   https://openalex.org/W1516088975
+   https://openalex.org/W1549552139
+   https://openalex.org/W1557685497
+   https://openalex.org/W1597710764
+   https://openalex.org/W1967066710
+   https://openalex.org/W1970346188
+   https://openalex.org/W1972367913
+   https://openalex.org/W1978200609
+   https://openalex.org/W1982623084
+   https://openalex.org/W1984149874
+   https://openalex.org/W1985013184
+   https://openalex.org/W1989109507
+   https://openalex.org/W2001156855
+   https://openalex.org/W2010875052
+   https://openalex.org/W2013874115
+   https://openalex.org/W2020840533
+   https://openalex.org/W2024375767
+   https://openalex.org/W2039567886
+   https://openalex.org/W2041046064
+   https://openalex.org/W2041525776
+   https://openalex.org/W2047935731
+   https://openalex.org/W2062401032
+   https://openalex.org/W2063276169
+   https://openalex.org/W2085461770
+   https://openalex.org/W2086965353
+   https://openalex.org/W2092210113
+   https://openalex.org/W2103474203
+   https://openalex.org/W2105468384
+   https://openalex.org/W2113288556
+   https://openalex.org/W2135184479
+   https://openalex.org/W2149715385
+   https://openalex.org/W2183175580
+   https://openalex.org/W2228921936
+   https://openalex.org/W2276389698
+   https://openalex.org/W2330586123
+   https://openalex.org/W2396532355
+   https://openalex.org/W2414664630
+   https://openalex.org/W2467291557
+   https://openalex.org/W2776629405
+   https://openalex.org/W2946514571
+   https://openalex.org/W4254222397
+TC 5
+PY 2023
+UT W7217517258
+ER
+
+EF

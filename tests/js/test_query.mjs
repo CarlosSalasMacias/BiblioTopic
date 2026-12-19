@@ -23,5 +23,14 @@ q = buildQueries({ concepts: [{ terms: 'heavy metal, metal music, metalhead*', a
 assert.equal(q.scopus, 'TITLE-ABS-KEY ( ( ( "heavy metal" W/3 ( music* OR band* ) ) OR "metal music" OR metalhead* ) )');
 assert.equal(q.wos, 'TS=( ( ( "heavy metal" NEAR/3 ( music* OR band* ) ) OR "metal music" OR metalhead* ) )');
 
+assert.equal(q.openalex, '( ( "heavy metal" AND ( music OR band ) ) OR "metal music" OR metalhead )');
+
+q = buildQueries({ concepts: [{ terms: 'cadmium, "heavy metal"' }, { terms: 'cacao, cocoa' }], yearFrom: 2020, yearTo: 2023,
+  articlesOnly: true, englishOnly: true });
+assert.equal(q.openalex.split("   [")[0], '( cadmium OR "heavy metal" ) AND ( cacao OR cocoa )');
+assert.equal(q.openalexUrl, 'https://openalex.org/works?filter=title_and_abstract.search:'
+  + '(%20cadmium%20OR%20%22heavy%20metal%22%20)%20AND%20(%20cacao%20OR%20cocoa%20),publication_year:2020-2023,'
+  + 'type:article|review,language:en');
+
 assert.equal(buildQueries({ concepts: [{ terms: ' , ' }] }).nConcepts, 0);
 console.log("query.js: ok");

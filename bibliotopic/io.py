@@ -21,6 +21,9 @@ SCOPUS_MAP = {
     "Language of Original Document": "LA", "References": "CR", "EID": "UT",
 }
 
+DBS = ("WoS", "Scopus", "OpenAlex")  # orden de presentación de las bases
+DB_LONG = {"WoS": "Web of Science Core Collection (WoS)", "Scopus": "Scopus", "OpenAlex": "OpenAlex"}
+
 csv.field_size_limit(10**9)
 
 
@@ -34,16 +37,35 @@ def _decode(raw: bytes) -> str:
     return raw.decode("utf-8", errors="replace")
 
 
+_OA_ID = re.compile(r"^(https?://openalex\.org/)?W\d{4,}$", re.I)
+
+
+def _is_openalex_plain(text: str) -> bool:
+    """Texto con etiquetas de WoS exportado por OpenAlex: la línea UT contiene el identificador de OpenAlex."""
+    uts = re.findall(r"^UT (.+)$", text[:200000], re.M)
+    return bool(uts) and sum(bool(_OA_ID.match(u.strip())) for u in uts) >= 0.5 * len(uts)
+
+
+def _is_openalex_csv(first: str) -> bool:
+    cols = {c.strip().strip('"').lower() for c in first.split(",")}
+    return "publication_year" in cols or "display_name" in cols and "id" in cols
+
+
 def detect_format(text: str) -> str:
     head = text.lstrip("﻿")[:3000]
     first = head.split("\n", 1)[0]
+    if (head.startswith("FN ") or re.search(r"^PT [JBSP]\s*$", head, re.M)) and _is_openalex_plain(text.lstrip("﻿")):
+        return "openalex_txt"
+    if _is_openalex_csv(first):
+        return "openalex_csv"
     if first.startswith("PT\t") or "\tAU\t" in first and "\tTI\t" in first:
         return "wos_tab"
     if head.startswith("FN ") or re.search(r"^PT [JBSP]\s*$", head, re.M):
         return "wos_plain"
     if "Source title" in first or ("Authors" in first and "Title" in first and "," in first):
         return "scopus_csv"
-    raise ValueError("Formato no reconocido. Use WoS (Tab-delimited o Plain text) o Scopus (CSV).")
+    raise ValueError("Formato no reconocido. Use WoS (Tab-delimited o Plain text), Scopus (CSV) u OpenAlex "
+                     "(Text .txt o CSV).")
 
 
 def _read_wos_tab(text: str) -> pd.DataFrame:
@@ -53,8 +75,9 @@ def _read_wos_tab(text: str) -> pd.DataFrame:
     return df
 
 
-def _read_wos_plain(text: str) -> pd.DataFrame:
-    multi_newline = {"AU", "AF", "C1", "CR", "C3", "RI", "OI", "BA", "BF"}
+def _read_wos_plain(text: str, list_tags=()) -> pd.DataFrame:
+    """list_tags: etiquetas adicionales con un valor por línea (OpenAlex escribe así sus listas)."""
+    multi_newline = {"AU", "AF", "C1", "CR", "C3", "RI", "OI", "BA", "BF", *list_tags}
     recs, rec, tag = [], {}, None
     for line in text.lstrip("﻿").splitlines():
         if line.startswith("ER"):
@@ -84,6 +107,118 @@ def _read_scopus_csv(text: str) -> pd.DataFrame:
     return out
 
 
+# Columnas de la exportación CSV de OpenAlex (el usuario elige las columnas; se aceptan nombres alternativos)
+OPENALEX_CSV = {
+    "TI": ["title", "display_name"], "PY": ["publication_year"], "DI": ["doi"], "DT": ["type"],
+    "LA": ["language"], "TC": ["cited_by_count"], "UT": ["id"],
+    "AB": ["abstract", "abstract_inverted_index"],
+    "AU": ["authorships.author.display_name", "author_names", "authors"],
+    "SO": ["primary_location.source.display_name", "source_display_name", "source"],
+    "ID": ["keywords.display_name", "keywords"],
+    "TOPICS": ["primary_topic.display_name", "topics.display_name"],
+    "C1": ["authorships.raw_affiliation_strings", "authorships.institutions.display_name"],
+    "CTRY": ["authorships.countries", "countries_distinct_count_names"],
+    "CR": ["referenced_works"],
+}
+
+
+def _read_openalex_csv(text: str) -> pd.DataFrame:
+    df = pd.read_csv(io.StringIO(text.lstrip("﻿")), dtype=str, keep_default_na=False)
+    df.columns = [c.strip().lstrip("﻿") for c in df.columns]
+    low = {c.lower(): c for c in df.columns}
+    out = {}
+    for tag, names in OPENALEX_CSV.items():
+        col = next((low[n] for n in names if n in low), None)
+        v = df[col] if col else pd.Series("", index=df.index)
+        out[tag] = v.astype(str).str.replace(r"\s*\|\s*", "; ", regex=True)  # OpenAlex separa valores con «|»
+    out = pd.DataFrame(out)
+    if out["AB"].str.startswith("{").any():  # índice invertido -> texto
+        out["AB"] = out["AB"].map(_abstract_from_index)
+    return out
+
+
+def _abstract_from_index(v: str) -> str:
+    import json
+    try:
+        inv = json.loads(v) if str(v).startswith("{") else None
+    except ValueError:
+        return str(v)
+    if not inv:
+        return str(v or "")
+    pos = sorted((p, w) for w, ps in inv.items() for p in ps)
+    return " ".join(w for _, w in pos)
+
+
+def _language_name(code: str) -> str:
+    """Código ISO 639-1 de OpenAlex («en», «es») -> nombre en inglés, como en WoS y Scopus."""
+    c = str(code or "").strip()
+    if len(c) != 2:
+        return c
+    try:
+        import pycountry
+        lg = pycountry.languages.get(alpha_2=c.lower())
+        return lg.name if lg else c
+    except Exception:  # pycountry no disponible
+        return {"en": "English", "es": "Spanish", "pt": "Portuguese", "fr": "French", "de": "German",
+                "it": "Italian", "zh": "Chinese", "ja": "Japanese", "ru": "Russian"}.get(c.lower(), c)
+
+
+def _openalex_fields(df: pd.DataFrame) -> pd.DataFrame:
+    """Ajustes propios de OpenAlex antes de la normalización común:
+    - no hay palabras clave de autor: las palabras clave asignadas por OpenAlex van a ID (palabras clave de
+      indexación, como Keywords Plus e Index Keywords) y DE queda vacío;
+    - las referencias citadas son identificadores de OpenAlex (W…): no se usan en cocitación ni acoplamiento,
+      que trabajan con el texto de las referencias de WoS y Scopus;
+    - idioma en código ISO de dos letras -> nombre;
+    - países de las instituciones (si vienen aparte) se añaden a C1 para que se reconozcan."""
+    d = df.copy()
+    for c in ("DE", "ID", "CR", "LA", "UT", "C1"):
+        if c not in d:
+            d[c] = ""
+    d = d.fillna("").astype(str)
+    kw = (d["DE"] + "; " + d["ID"]).str.strip("; ")
+    d["ID"] = kw.map(lambda s_: "; ".join(dict.fromkeys(k.strip() for k in s_.split(";") if k.strip())))
+    d["DE"] = ""
+    ids = d["CR"].map(lambda s_: [x.strip() for x in re.split(r"[;\n]", s_) if x.strip()])
+    d["N_REFS_OA"] = ids.map(len)
+    is_ids = ids.map(lambda xs: bool(xs) and sum(bool(_OA_ID.match(x)) for x in xs) >= 0.5 * len(xs))
+    d.loc[is_ids, "CR"] = ""
+    d["LA"] = d["LA"].map(lambda s_: "; ".join(_language_name(x) for x in split_languages(s_)))
+    d["AU"] = d["AU"].map(lambda s_: "; ".join(_oa_author(a) for a in s_.split(";") if a.strip()))
+    d["UT"] = d["UT"].str.replace(r"^https?://openalex\.org/", "", regex=True).str.strip()
+    if "CTRY" in d:
+        extra = d["CTRY"].map(lambda s_: "; ".join(_country_name(x) for x in re.split(r"[;,]", s_) if x.strip()))
+        d["C1"] = (d["C1"] + "; " + extra).str.strip("; ")
+    return d
+
+
+def _oa_author(name: str) -> str:
+    """OpenAlex da el nombre en orden natural («Evert Thomas»): se pasa a «Thomas, E» (apellido = última palabra,
+    salvo partículas como «de», «van»). Los nombres que ya vienen como «Apellido, Nombre» no se tocan."""
+    n = name.strip()
+    if not n or "," in n:
+        return n
+    w = n.split()
+    if len(w) == 1:
+        return n
+    i = len(w) - 1
+    while i > 1 and w[i - 1].lower() in {"de", "da", "do", "dos", "das", "del", "la", "van", "von", "der", "le", "di"}:
+        i -= 1
+    return " ".join(w[i:]) + ", " + "".join(x[0] for x in w[:i] if x[0].isalpha()).upper()
+
+
+def _country_name(code: str) -> str:
+    c = code.strip()
+    if len(c) != 2:
+        return c
+    try:
+        import pycountry
+        k = pycountry.countries.get(alpha_2=c.upper())
+        return k.name if k else c
+    except Exception:
+        return c
+
+
 def read_file(name: str, raw: bytes) -> tuple[pd.DataFrame, str]:
     text = _decode(raw)
     fmt = detect_format(text)
@@ -91,9 +226,16 @@ def read_file(name: str, raw: bytes) -> tuple[pd.DataFrame, str]:
         df = _read_wos_tab(text)
     elif fmt == "wos_plain":
         df = _read_wos_plain(text)
+    elif fmt == "openalex_txt":
+        df = _read_wos_plain(text, list_tags=("DE", "ID"))
+    elif fmt == "openalex_csv":
+        df = _read_openalex_csv(text)
     else:
         df = _read_scopus_csv(text)
-    df = normalize(df, "Scopus" if fmt == "scopus_csv" else "WoS")
+    if fmt.startswith("openalex"):
+        df = _openalex_fields(df)
+    db = {"scopus_csv": "Scopus", "openalex_txt": "OpenAlex", "openalex_csv": "OpenAlex"}.get(fmt, "WoS")
+    df = normalize(df, db)
     df["FILE"] = name
     return df, fmt
 
@@ -128,7 +270,7 @@ DOC_TYPES = ["Article", "Review", "Conference paper", "Book chapter", "Book", "O
 def canonical_doctype(raw: str) -> str:
     """Vocabulario común para WoS y Scopus (sin distinguir mayúsculas; acepta etiquetas múltiples de WoS
     como «Article; Proceedings Paper» o «Article; Early Access»). Vacío = no disponible."""
-    toks = [t.strip().lower() for t in re.split(r"[;,]", str(raw or "")) if t.strip()]
+    toks = [t.strip().lower().replace("-", " ") for t in re.split(r"[;,]", str(raw or "")) if t.strip()]
     if not toks:
         return ""
     if any(t in ("proceedings paper", "conference paper") for t in toks):
@@ -141,7 +283,7 @@ def canonical_doctype(raw: str) -> str:
         return "Book"
     if "article" in toks or toks == ["early access"]:
         return "Article"
-    return "Other"  # editorial material, letter, note, erratum, correction, meeting abstract, data paper...
+    return "Other"  # preprint (OpenAlex), editorial material, letter, note, erratum, correction, meeting abstract, data paper...
 
 
 def split_languages(raw: str) -> list[str]:
@@ -283,7 +425,8 @@ def merge(frames: list[pd.DataFrame], return_links: bool = False):
     """Une los lotes y elimina duplicados conservando la información de todos los registros vinculados.
 
     - Agrupación: DOI o título normalizado + año (±1), con unión transitiva (_dedup_groups).
-    - Registro base: el más completo (empates: más citas, base y UT, para que no dependa del orden).
+    - Registro base: el de WoS o Scopus más completo (OpenAlex solo si el documento no está en ellas; empates:
+      más citas, base y UT, para que no dependa del orden).
     - Campos complementarios: cada campo vacío del registro base se completa con el primer registro del grupo
       que lo tenga; la procedencia se anota en FIELDS_FROM_OTHER (p. ej., «LA←WoS»).
     - Citas: el máximo del grupo. Conflictos (DOI, año o idioma distintos) en CONFLICTS.
@@ -296,14 +439,16 @@ def merge(frames: list[pd.DataFrame], return_links: bool = False):
     raw["_score"] = raw.apply(_completeness, axis=1)
     raw["_g"] = _dedup_groups(raw)
     raw["_tc"] = raw["TC"].fillna(-1)
-    raw = raw.sort_values(["_g", "_score", "_tc", "DB", "UT"], ascending=[True, False, False, True, True],
-                          kind="mergesort")
+    # base: primero los registros de bases curadas (WoS, Scopus); OpenAlex solo completa campos vacíos
+    raw["_cur"] = (raw["DB"] == "OpenAlex").astype(int)
+    raw = raw.sort_values(["_g", "_cur", "_score", "_tc", "DB", "UT"],
+                          ascending=[True, True, False, False, True, True], kind="mergesort")
     raw["_rank"] = raw.groupby("_g").cumcount()
     merged = raw[raw["_rank"] == 0].set_index("_g").copy()
     size = raw.groupby("_g").size()
     merged["DB_SOURCES"] = raw.groupby("_g")["DB"].agg(lambda s_: "+".join(sorted(set(s_), reverse=True)))
     merged["TC"] = raw.groupby("_g")["TC"].max()  # por defecto el máximo entre bases (se documenta)
-    for db_ in ("WoS", "Scopus"):
+    for db_ in [d_ for d_ in DBS if d_ != "OpenAlex" or (raw["DB"] == d_).any()]:
         merged[f"TC_{db_}"] = raw[raw["DB"] == db_].groupby("_g")["TC"].max()
     merged["N_RECORDS"] = size
     merged["FIELDS_FROM_OTHER"] = ""
@@ -507,6 +652,9 @@ def apply_filters(df: pd.DataFrame, year_min=None, year_max=None, doc_types=None
 AUDIT_FIELDS = ["AB", "DE", "ID", "LA", "DT", "PY", "DI", "TC", "C1", "RP", "CR"]
 CRITICAL_FIELDS = ["LA", "DT", "AB", "RP/C1", "DE"]
 CRITICAL_MIN = 0.90
+# OpenAlex no tiene palabras clave de autor y le faltan resúmenes por diseño (no por una exportación incompleta):
+# esos campos se informan aparte y no bloquean el análisis
+CRITICAL_BY_DB = {"OpenAlex": ["LA", "DT", "RP/C1"]}
 
 
 def _availability(d: pd.DataFrame) -> dict:
@@ -524,10 +672,10 @@ def field_audit(frames: list[pd.DataFrame]) -> dict:
     by_db = {db: _availability(g) for db, g in raw.groupby("DB")}
     by_file = {f"{fn} ({g['DB'].iloc[0]})": {**_availability(g), "_n": int(len(g))} for fn, g in raw.groupby("FILE")}
     low = [{"db": db, "field": f, "pct": round(100 * v[f], 1)} for db, v in by_db.items()
-           for f in CRITICAL_FIELDS if v[f] < CRITICAL_MIN]
+           for f in CRITICAL_BY_DB.get(db, CRITICAL_FIELDS) if v[f] < CRITICAL_MIN]
     pct = lambda d: {k: round(100 * v, 1) if not k.startswith("_") else v for k, v in d.items()}  # noqa: E731
     return {"by_db": {k: pct(v) for k, v in by_db.items()}, "by_file": {k: pct(v) for k, v in by_file.items()},
-            "critical": CRITICAL_FIELDS, "critical_min": int(100 * CRITICAL_MIN), "critical_low": low}
+            "critical": CRITICAL_FIELDS, "critical_by_db": CRITICAL_BY_DB, "critical_min": int(100 * CRITICAL_MIN), "critical_low": low}
 
 
 # ------------------------------------------------------ términos de la ecuación de búsqueda
@@ -537,6 +685,23 @@ _LIMITS = re.compile(r"\b(AND\s+(NOT\s+)?)?(LIMIT-TO|EXCLUDE|PUBYEAR|DOCTYPE|LAN
                      r"OA|AFFILCOUNTRY|EXACTKEYWORD|PY|DT|LA|WC|SU|CU|OG|SO|DOP)\b\s*(=|>|<|>=|<=)?\s*"
                      r"(\((?:[^()]|\([^()]*\))*\)|\d{4}|\"[^\"]*\")", re.I)
 _OPS = {"and", "or", "not", "near", "same", "pre", "w", "and not"}
+
+
+def openalex_query(q: str) -> str:
+    """Texto de búsqueda de OpenAlex a partir de lo que pegó el usuario: la consulta o el enlace de openalex.org
+    (se toma el valor de search= o de *.search: dentro de filter=)."""
+    from urllib.parse import parse_qs, unquote, urlparse
+    q = (q or "").strip()
+    if not re.match(r"^https?://", q):
+        return q
+    qs = parse_qs(urlparse(q).query)
+    if qs.get("search"):
+        return qs["search"][0]
+    for f in qs.get("filter", []):
+        m = re.search(r"(?:^|,)[\w.]*search[\w.]*:(.*?)(?=,[a-z_.]+:|$)", unquote(f))
+        if m:
+            return m.group(1)
+    return ""
 
 
 def extract_query_terms(*equations: str) -> list[str]:

@@ -139,17 +139,17 @@ function busy(on) {
 }
 
 // ------------------------------------------------------------------ archivos
-let files = { scopus: [], wos: [] };
-for (const kind of ["scopus", "wos"]) {
+let files = { scopus: [], wos: [], openalex: [] };
+for (const kind of ["scopus", "wos", "openalex"]) {
   $(`f-${kind}`).addEventListener("change", (e) => {
     files[kind] = [...e.target.files];
     $(`l-${kind}`).textContent = files[kind].length ? files[kind].map((f) => f.name).join(", ") : "Ningún archivo";
-    $("b-load").disabled = !(files.scopus.length || files.wos.length) || state.busy;
+    $("b-load").disabled = !(files.scopus.length || files.wos.length || files.openalex.length) || state.busy;
   });
 }
 
 $("b-load").onclick = async () => {
-  const all = [...files.scopus, ...files.wos];
+  const all = [...files.scopus, ...files.wos, ...files.openalex];
   if (!all.length) return;
   busy(true);
   const payload = await Promise.all(all.map(async (f) => ({ name: f.name, data: new Uint8Array(await f.arrayBuffer()) })));
@@ -172,6 +172,12 @@ function showSummary(s) {
   if (av.DE < 30 && av.ID < 30) warns.push("Sin palabras clave: no habrá red de palabras clave.");
   if (av.TC < 30) warns.push("Sin número de citas: no habrá mapa estratégico ni citas por año.");
   if (st.records_by_db.WoS && av.C1 < 30) warns.push("En WoS exporte con «Full Record and Cited References».");
+  if (s.openalex_only) {
+    const sin = s.openalex_only - s.openalex_only_abstract;
+    warns.push(`OpenAlex aporta ${s.openalex_only.toLocaleString()} registros que no están en las otras bases`
+      + (sin ? `; ${sin.toLocaleString()} de ellos no traen resumen: se usan en la bibliometría, pero no en el modelado de temas.` : ".")
+      + " Sus referencias citadas no se usan en la cocitación ni en el acoplamiento bibliográfico.");
+  }
   for (const [f, nom] of [["LA", "idioma"], ["DT", "tipo de documento"]]) {
     const u = Object.entries((s.unknown || {})[f] || {});
     if (u.length) warns.push(`${u.map(([k, v]) => `${k}: ${v.toLocaleString()}`).join(" · ")} registros sin ${nom} informado. `
@@ -264,17 +270,22 @@ function setupPeriod(s) {
 const FIELD_NAMES = { AB: "Resumen", DE: "Palabras clave de autor", ID: "Index Keywords / Keywords Plus", LA: "Idioma",
   DT: "Tipo de documento", PY: "Año", DI: "DOI", TC: "Citas", C1: "Afiliaciones", RP: "Autor de correspondencia",
   CR: "Referencias citadas", "RP/C1": "Correspondencia o afiliación" };
-// Tarjeta de cobertura por base: registros de cada base, únicos y barra solo Scopus / ambas / solo WoS
+// Tarjeta de cobertura por base: registros de cada base, únicos y barra de solapamiento (solo en una base,
+// en varias). Con OpenAlex se muestra además cuántos registros aportó solo esa base.
+const DBS = ["Scopus", "WoS", "OpenAlex"];
 function overlapCard(st) {
   const by = st.records_by_db || {}, ov = st.overlap || {};
-  if (!(by.Scopus && by.WoS)) return "";
-  const parts = [["Solo Scopus", ov.Scopus || 0, "sc"], ["Ambas", ov["WoS+Scopus"] || 0, "both"], ["Solo WoS", ov.WoS || 0, "wos"]];
+  const dbs = DBS.filter((d) => by[d]);
+  if (dbs.length < 2) return "";
+  const cnt = (cond) => Object.entries(ov).reduce((a, [k, v]) => a + (cond(k.split("+")) ? v : 0), 0);
+  const cls = { Scopus: "sc", WoS: "wos", OpenAlex: "oa" };
+  const parts = [...dbs.map((d) => [`Solo ${d}`, cnt((s) => s.length === 1 && s[0] === d), cls[d]])];
+  parts.splice(1, 0, [dbs.length === 2 ? "Ambas" : "En varias bases", cnt((s) => s.length > 1), "both"]);
   const tot = parts.reduce((a, p) => a + p[1], 0) || 1;
   const pct = (n) => (100 * n / tot).toFixed(1);
   return `<div class="ovcard">
     <div class="ovnums">
-      <div><span>Scopus</span><b>${by.Scopus.toLocaleString()}</b></div>
-      <div><span>WoS</span><b>${by.WoS.toLocaleString()}</b></div>
+      ${dbs.map((d) => `<div><span>${d}</span><b>${by[d].toLocaleString()}</b></div>`).join("")}
       <div><span>Registros únicos</span><b class="ok">${st.unique.toLocaleString()}</b></div>
     </div>
     <div class="ovbar" role="img" aria-label="${parts.map((p) => `${p[0]}: ${p[1]}`).join(", ")}">
@@ -286,9 +297,12 @@ function overlapCard(st) {
 function auditHtml(a) {
   if (!a) return "";
   const fields = ["AB", "DE", "ID", "LA", "DT", "PY", "DI", "TC", "C1", "RP", "CR"];
-  const crit = new Set(a.critical);
-  const cell = (v, f) => `<td class="${(crit.has(f) || (f === "C1" || f === "RP")) && v < a.critical_min ? "low" : ""}">${v}</td>`;
-  const row = (name, v) => `<tr><th>${escH(name)}${v._n ? ` <span class="hint">(${v._n.toLocaleString()})</span>` : ""}</th>${fields.map((f) => cell(v[f], f)).join("")}</tr>`;
+  // campos críticos por base (en OpenAlex faltan resúmenes y palabras clave de autor por diseño)
+  const critOf = (db) => new Set(((a.critical_by_db || {})[db]) || a.critical);
+  const dbOf = (name) => (name.match(/\((WoS|Scopus|OpenAlex)\)$/) || [, name])[1];
+  const cell = (v, f, crit) => `<td class="${(crit.has(f) || ((f === "C1" || f === "RP") && crit.has("RP/C1"))) && v < a.critical_min ? "low" : ""}">${v}</td>`;
+  const row = (name, v) => { const crit = critOf(dbOf(name));
+    return `<tr><th>${escH(name)}${v._n ? ` <span class="hint">(${v._n.toLocaleString()})</span>` : ""}</th>${fields.map((f) => cell(v[f], f, crit)).join("")}</tr>`; };
   const head = `<tr><th></th>${fields.map((f) => `<th title="${FIELD_NAMES[f]}">${f}</th>`).join("")}</tr>`;
   const low = a.critical_low;
   return `<details class="audit" ${low.length ? "open" : ""}><summary>Auditoría de campos (% de registros con el campo)</summary>
@@ -370,6 +384,7 @@ $("b-run").onclick = () => {
 const num = (id) => Number($(id).value);
 function searchCfg() {
   return { search_scopus: $("q-scopus").value.trim(), search_wos: $("q-wos").value.trim(),
+    search_openalex: $("q-openalex").value.trim(),
     search_date: $("q-date").value, wos_indexes: [...$("q-idx").querySelectorAll("input:checked")].map((i) => i.value) };
 }
 // Procesos auxiliares para LDA: uno menos que los núcleos lógicos, hasta 6 (cada uno usa ~300 MB de memoria);
@@ -422,7 +437,7 @@ function requestPalette() {
     if (state.loaded && !state.busy) worker.postMessage({ cmd: "palette_preview", cfg: { ...searchCfg(), query_terms: csv($("o-q").value), palette: "auto" } });
   }, 500);
 }
-for (const id of ["q-scopus", "q-wos", "o-q"]) $(id).addEventListener("input", requestPalette);
+for (const id of ["q-scopus", "q-wos", "q-openalex", "o-q"]) $(id).addEventListener("input", requestPalette);
 $("o-palette").addEventListener("change", (e) => {
   const v = e.target.value;
   showPalette(v === "auto" ? state.paletteAuto : localPalette(v));
@@ -436,7 +451,7 @@ $("o-palette").addEventListener("change", (e) => {
 // Rellena el formulario con la configuración de un proyecto guardado, para que «Ejecutar análisis» repita el
 // análisis con las mismas opciones salvo las que el usuario cambie (p. ej., el periodo).
 const CFG_FIELDS = {
-  "o-profile": "profile", "q-scopus": "search_scopus", "q-wos": "search_wos", "q-date": "search_date",
+  "o-profile": "profile", "q-scopus": "search_scopus", "q-wos": "search_wos", "q-openalex": "search_openalex", "q-date": "search_date",
   "o-ymin": "year_min", "o-ymax": "year_max", "o-syn": "synonyms", "o-tc": "citation_source",
   "o-kmin": "k_min", "o-kmax": "k_max", "o-kstep": "k_step", "o-k": "k", "o-kfine": "k_fine_window",
   "o-kseeds": "k_seeds", "o-ldamethod": "lda_method", "o-ldaiter": "lda_max_iter", "o-alpha": "lda_doc_prior",
@@ -581,8 +596,20 @@ function extractQueryTerms(...eqs) {
 }
 let qAuto = true;
 $("o-q").addEventListener("input", () => { qAuto = false; });
-for (const id of ["q-scopus", "q-wos"]) $(id).addEventListener("input", () => {
-  if (qAuto) $("o-q").value = extractQueryTerms($("q-scopus").value, $("q-wos").value).join(", ");
+// OpenAlex: se acepta la consulta o el enlace de openalex.org (se toma el texto de búsqueda del enlace)
+function openalexQuery(q) {
+  q = (q || "").trim();
+  if (!/^https?:\/\//.test(q)) return q;
+  try {
+    const u = new URL(q);
+    if (u.searchParams.get("search")) return u.searchParams.get("search");
+    const m = (u.searchParams.get("filter") || "").match(/(?:^|,)[\w.]*search[\w.]*:(.*?)(?=,[a-z_.]+:|$)/);
+    return m ? m[1] : "";
+  } catch (e) { return ""; }
+}
+for (const id of ["q-scopus", "q-wos", "q-openalex"]) $(id).addEventListener("input", () => {
+  if (qAuto) $("o-q").value = extractQueryTerms($("q-scopus").value, $("q-wos").value,
+    openalexQuery($("q-openalex").value)).join(", ");
 });
 
 // ------------------------------------------------------------------ resultados
@@ -880,7 +907,8 @@ $("b-ai-titles").onclick = async () => {
 $("q-date").value = new Date().toISOString().slice(0, 10);
 function queryText() {
   const q = searchCfg();
-  return [q.search_scopus && `Scopus: ${q.search_scopus}`, q.search_wos && `Web of Science: ${q.search_wos}`]
+  return [q.search_scopus && `Scopus: ${q.search_scopus}`, q.search_wos && `Web of Science: ${q.search_wos}`,
+    q.search_openalex && `OpenAlex: ${q.search_openalex}`]
     .filter(Boolean).join(" | ");
 }
 $("b-doc").onclick = () => {
@@ -931,6 +959,7 @@ worker.onmessage = ({ data: m }) => {
       buildChecks("sections", m.sections, Object.keys(m.sections).filter((k) => !DEFAULT_OFF_SECTIONS.includes(k)));
       $("f-scopus").disabled = false;
       $("f-wos").disabled = false;
+      $("f-openalex").disabled = false;
       $("f-project").disabled = false;
       showRecover();
       break;
@@ -1094,6 +1123,9 @@ worker.postMessage({ cmd: "init" });
     $("qb-out").hidden = !q.nConcepts;
     $("qb-scopus").value = q.scopus;
     $("qb-wos").value = q.wos;
+    $("qb-openalex").value = q.openalex;
+    $("qb-oa-link").href = q.openalexUrl || "#";
+    $("qb-oa-note").hidden = !concepts.some((c) => c.context.trim());
   }
   addRow(); addRow();
   $("qb-add").onclick = () => { addRow(); update(); };
@@ -1109,7 +1141,8 @@ worker.postMessage({ cmd: "init" });
   $("qb-use").onclick = () => {
     $("q-scopus").value = $("qb-scopus").value;
     $("q-wos").value = $("qb-wos").value;
-    for (const id of ["q-scopus", "q-wos"]) $(id).dispatchEvent(new Event("input"));
+    $("q-openalex").value = $("qb-openalex").value.split("   [filtros")[0];
+    for (const id of ["q-scopus", "q-wos", "q-openalex"]) $(id).dispatchEvent(new Event("input"));
     $("qb").open = false;
     $("s-data").scrollIntoView({ behavior: "smooth" });
     toast("Ecuaciones copiadas a «Estrategia de búsqueda» (paso 1). Anote también la fecha en que haga la búsqueda.", 9000);

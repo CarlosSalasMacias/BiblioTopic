@@ -1,5 +1,27 @@
 # Registro de cambios
 
+## 2.2.0 — OpenAlex como tercera fuente opcional (2026-12-19)
+
+- **Carga de OpenAlex** (paso 1, recuadro «OpenAlex (opcional)»): exportación *Text (.txt)* de openalex.org
+  (formato de etiquetas de WoS; se reconoce por el identificador de OpenAlex en UT) o *CSV* (columnas con los
+  nombres de OpenAlex, valores separados por «|»). Idiomas en código ISO → nombre; tipos de OpenAlex
+  (`book-chapter`, `preprint`…) al vocabulario común; nombres de autor en orden natural → «Apellido, Iniciales».
+- **Fusión de tres bases:** en los documentos presentes en WoS o Scopus, su registro es la base y OpenAlex solo
+  completa campos vacíos (resumen, idioma, país…). `DB_SOURCES` admite todas las combinaciones y se añade
+  `TC_OpenAlex`; el origen de las citas puede fijarse en OpenAlex.
+- **Decisiones documentadas en Métodos:** las palabras clave de OpenAlex (automáticas) se tratan como palabras
+  clave de indexación (ID); sus referencias citadas (identificadores W…) no se usan en cocitación ni acoplamiento;
+  los registros sin resumen solo entran en la bibliometría.
+- **Auditoría de campos:** en OpenAlex la falta de resúmenes y de palabras clave de autor no bloquea el análisis
+  (es propia de la base); la interfaz informa cuántos registros aporta solo OpenAlex y cuántos no traen resumen.
+- **Informe:** OpenAlex como fuente (Priem et al., 2022), su ecuación o enlace de búsqueda, frase de solapamiento
+  para tres bases, PRISMA con las tres fuentes y declaración de datos (los registros de OpenAlex son CC0 y pueden
+  compartirse).
+- **Constructor de ecuaciones:** genera también la búsqueda de OpenAlex (título y resumen, con periodo, tipo e
+  idioma) y un enlace para abrirla en openalex.org. Como OpenAlex no tiene operador de proximidad, las palabras de
+  contexto se exigen con AND y el panel lo advierte.
+- Pruebas con 39 registros reales de OpenAlex (CC0): `tests/test_openalex.py` y `tests/data/openalex_sample.*`.
+
 ## 2.1.0 — Revisión metodológica (2026-11-18)
 
 Cambios posteriores a la 2.0.0, a partir de las observaciones de árbitros. `run_config.json` registra la versión con la que se ejecutó cada análisis.

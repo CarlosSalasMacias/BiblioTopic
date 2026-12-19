@@ -1,0 +1,71 @@
+"""OpenAlex como tercera fuente: lectura (texto con etiquetas WoS y CSV), normalización y fusión.
+
+Las muestras de tests/data/openalex_sample.* son 39 registros reales de OpenAlex (datos CC0) sobre cadmio en
+cacao (2023), escritas con el formato descrito en la ayuda de OpenAlex para sus exportaciones."""
+from pathlib import Path
+
+
+from bibliotopic import io as bio
+from bibliotopic.report import overlap_sentence
+
+DATA = Path(__file__).parent / "data"
+
+
+def load(name):
+    return bio.read_file(name, (DATA / name).read_bytes())
+
+
+def test_formats_detected_as_openalex():
+    for name, fmt in (("openalex_sample.txt", "openalex_txt"), ("openalex_sample.csv", "openalex_csv")):
+        df, f = load(name)
+        assert f == fmt and len(df) == 39 and set(df["DB"]) == {"OpenAlex"}
+
+
+def test_openalex_fields_normalized():
+    df, _ = load("openalex_sample.txt")
+    r = df[df["UT"] == "W4364374279"].iloc[0]
+    assert r["DE"] == "" and r["ID"].startswith("cadmium; cocoa beans")  # palabras clave de OpenAlex -> ID
+    assert r["CR"] == ""  # identificadores W… no se usan en cocitación
+    assert r["AU"].startswith("THOMAS E; ATKINSON R")  # «Evert Thomas» -> apellido e inicial
+    assert set(df["LA"]) <= {"English", "Spanish", "French"}  # códigos ISO -> nombres
+    assert {"Article", "Review"} <= set(df["DT"])
+    assert 0.5 < (df["AB"] != "").mean() < 1  # parte de los registros sin resumen
+
+
+def test_wos_file_not_mistaken_for_openalex():
+    txt = "FN Clarivate\nVR 1.0\nPT J\nAU Smith, J\nTI A title\nPY 2020\nUT WOS:000123456700001\nER\nEF\n"
+    assert bio.detect_format(txt) == "wos_plain"
+
+
+def test_curated_record_is_base_and_openalex_fills_gaps():
+    oa, _ = load("openalex_sample.txt")
+    one = oa[oa["UT"] == "W4364374279"].iloc[0]
+    sc = oa.iloc[[0]].copy()
+    sc[["DB", "UT", "AB", "DE", "TC"]] = ["Scopus", "2-s2.0-1", "", "cadmium; cacao", 50]
+    sc["DI"] = one["DI"]
+    m, st = bio.merge([sc, oa])
+    r = m[m["DI"] == one["DI"]].iloc[0]
+    assert r["DB"] == "Scopus" and r["DB_SOURCES"] == "Scopus+OpenAlex"
+    assert r["DE"] == "cadmium; cacao" and r["AB"] == one["AB"]  # resumen completado desde OpenAlex
+    assert r["TC"] == max(50, one["TC"]) and "TC_OpenAlex" in m
+    assert st["overlap"]["OpenAlex"] == 38
+
+
+def test_audit_does_not_block_on_structural_gaps():
+    oa, _ = load("openalex_sample.txt")
+    low = bio.field_audit([oa])["critical_low"]
+    assert not any(x["field"] in ("DE", "AB") for x in low)
+
+
+def test_overlap_sentence_three_sources():
+    ov = {"WoS+Scopus+OpenAlex": 10, "Scopus+OpenAlex": 4, "WoS": 3, "Scopus": 5, "OpenAlex": 40}
+    s = overlap_sentence(ov, {"WoS": 1, "Scopus": 1, "OpenAlex": 1})
+    assert "10 estaban indexados en las tres bases" in s and "40 solo en OpenAlex" in s
+    assert overlap_sentence({"WoS+Scopus": 2, "WoS": 1, "Scopus": 1}, {"WoS": 1, "Scopus": 1}).startswith(
+        "Del total de registros únicos, 2 estaban indexados en ambas bases, 1 solo en WoS y 1 solo en Scopus")
+
+
+def test_openalex_doctypes():
+    assert bio.canonical_doctype("book-chapter") == "Book chapter"
+    assert bio.canonical_doctype("preprint") == "Other"
+    assert bio.canonical_doctype("article") == "Article"

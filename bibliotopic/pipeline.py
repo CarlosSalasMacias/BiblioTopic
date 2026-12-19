@@ -39,7 +39,7 @@ ANALYSES = {
     "thematic": "Mapa temático de Callon y evolución temática (Sankey)",
 }
 
-__version__ = "2.1.0"
+__version__ = "2.2.0"
 CONFIG_VERSION = 2
 
 # Valores comunes a ambos perfiles
@@ -52,7 +52,7 @@ BASE = dict(
     keep_unknown_language=True, keep_unknown_type=True, keep_unknown_year=True, exclude_incomplete_year=True,
     trend_test="mann_kendall_hr", alpha=0.05, umap_metric="cosine", umap_neighbors=15, umap_components=5,
     umap_min_dist=0.0, embedding_model="Xenova/all-MiniLM-L6-v2",
-    search_scopus="", search_wos="", search_date="", wos_indexes=[],
+    search_scopus="", search_wos="", search_openalex="", search_date="", wos_indexes=[],
     export_tiff=True, cluster_shape="hull", composite=True, palette="auto", palette_variant=None,
     stab_subsample=0.0, mcs_sensitivity=True, trend_min_docs_sensitivity=30, trend_terms="hot_cold",
     first_period_min_docs=None, exclude_terms=[], key_dois=[],
@@ -276,6 +276,9 @@ class Session:
             "ok": True, "errors": list(errors), "stats": self.merge_stats,
             "availability": {k: round(100 * v, 1) for k, v in self.availability.items()},
             "with_abstract": int((m["AB"].str.len() > 0).sum()),
+            # registros que solo están en OpenAlex (su aporte) y cuántos traen resumen
+            "openalex_only": int((m["DB_SOURCES"] == "OpenAlex").sum()),
+            "openalex_only_abstract": int(((m["DB_SOURCES"] == "OpenAlex") & (m["AB"].str.len() > 0)).sum()),
             "year_min": int(yrs.min()), "year_max": int(yrs.max()),
             "year_counts": {str(y): int(n) for y, n in yrs.value_counts().sort_index().items()},
             "year_suggested": bio.suggest_start_year(yrs.value_counts().to_dict()),
@@ -393,7 +396,8 @@ class Session:
         """Paleta efectiva: automática (según las ecuaciones/términos de búsqueda y las palabras clave más
         frecuentes) o la elegida por el usuario. La variante depende del corpus si no se fija."""
         cfg = cfg or {}
-        q = [cfg.get("search_scopus", ""), cfg.get("search_wos", ""), " ".join(cfg.get("query_terms") or [])]
+        q = [cfg.get("search_scopus", ""), cfg.get("search_wos", ""), bio.openalex_query(cfg.get("search_openalex", "")),
+             " ".join(cfg.get("query_terms") or [])]
         if getattr(self, "_kw_cache", None) is None:
             self._kw_cache = self.top_keywords(50)["keywords"]
         kws = [k for k, _ in self._kw_cache]
@@ -479,8 +483,9 @@ class Session:
     def prepare(self, cfg):
         self.cfg = resolve_config(cfg)
         c = self.cfg
-        if not c["query_terms"] and (c.get("search_scopus") or c.get("search_wos")):
-            c["query_terms"] = bio.extract_query_terms(c.get("search_scopus", ""), c.get("search_wos", ""))
+        if not c["query_terms"] and (c.get("search_scopus") or c.get("search_wos") or c.get("search_openalex")):
+            c["query_terms"] = bio.extract_query_terms(c.get("search_scopus", ""), c.get("search_wos", ""),
+                                                       bio.openalex_query(c.get("search_openalex", "")))
             c["query_terms_source"] = "search equations"
         elif c["query_terms"]:
             c.setdefault("query_terms_source", "user")
@@ -500,7 +505,7 @@ class Session:
         out = []
         for d in (dfb, dfm):
             src = c.get("citation_source", "max")  # por defecto, el máximo entre bases
-            if src in ("WoS", "Scopus") and f"TC_{src}" in d:
+            if src in bio.DBS and f"TC_{src}" in d:
                 d = d.assign(TC=d[f"TC_{src}"])
             if self.availability["C1"] > 0.3:
                 d = biblio.add_country_columns(d)
@@ -1223,6 +1228,7 @@ class Session:
             "input_files": files,
             "input_files_detail": getattr(self, "input_meta", None) or [{"file": f} for f in files],
             "search": {"scopus": c.get("search_scopus", ""), "wos": c.get("search_wos", ""),
+                       "openalex": c.get("search_openalex", ""),
                        "date": c.get("search_date") or meta.get("search_date", ""),
                        "wos_indexes": c.get("wos_indexes", []),
                        "query_terms": c.get("query_terms", []), "query_terms_source": c.get("query_terms_source", "")},

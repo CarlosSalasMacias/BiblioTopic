@@ -12,7 +12,7 @@ authors:
     given-names: "Karime"
     affiliation: "Centro de Investigación y Desarrollo en Ciencias de la Ingeniería-CIDCI, Escuela de Ciencias Digitales y Tecnologías Avanzadas, Facultad de Ingeniería, Ciencia y Tecnología, Universidad Bernardo O’Higgins, Santiago 8370993, Chile; Laboratorio Funcionamiento de Agroecosistemas y Cambio Climático-FAGROCLIM, Departamento de Ciencias Agrícolas, Facultad de Ingeniería Agrícola, Universidad Técnica de Manabí, Lodana 130401, Manabí, Ecuador"
     orcid: "https://orcid.org/0000-0002-9555-0392"
-version: "2.1.0"
+version: "2.2.0"
 date-released: "2026-11-18"
 license: MIT
 repository-code: "https://github.com/CarlosSalasMacias/BiblioTopic"

@@ -35,12 +35,27 @@ function block(c, near) {
   return rest.length ? `( ${near_} OR ${rest.join(" OR ")} )` : near_;
 }
 
+// OpenAlex no tiene operador de proximidad: la palabra ambigua se exige junto a alguna palabra de contexto (AND),
+// lo que es menos preciso que W/n o NEAR/n. Tampoco usa comodines (aplica lematización), así que se quitan los «*».
+function blockOpenAlex(c) {
+  const clean = (xs) => xs.map((x) => x.replace(/\*/g, "")).filter((x) => x && x !== '""');
+  const t = clean(splitTerms(c.terms));
+  const ctx = clean(splitTerms(c.context));
+  if (!ctx.length) return t.length ? group(t) : "";
+  let amb = clean(splitTerms(c.ambiguous));
+  if (!amb.length) amb = t;
+  const rest = t.filter((x) => !amb.includes(x));
+  const and_ = `( ${group(amb)} AND ${group(ctx)} )`;
+  return rest.length ? `( ${and_} OR ${rest.join(" OR ")} )` : and_;
+}
+
 // spec: { concepts: [{ terms: "a, b", ambiguous: "a", context: "c, d" }], yearFrom, yearTo, articlesOnly, englishOnly }
 export function buildQueries(spec) {
   const cs = (spec.concepts || []);
   const sc = cs.map((c) => block(c, `W/${PROXIMITY}`)).filter(Boolean);
   const ws = cs.map((c) => block(c, `NEAR/${PROXIMITY}`)).filter(Boolean);
-  if (!sc.length) return { scopus: "", wos: "", nConcepts: 0 };
+  if (!sc.length) return { scopus: "", wos: "", openalex: "", openalexUrl: "", nConcepts: 0 };
+  const oa = cs.map(blockOpenAlex).filter(Boolean).join(" AND ");
   const y0 = Number(spec.yearFrom) || null, y1 = Number(spec.yearTo) || null;
   let scopus = `TITLE-ABS-KEY ( ${sc.join(" AND ")} )`;
   let wos = `TS=( ${ws.join(" AND ")} )`;
@@ -55,5 +70,13 @@ export function buildQueries(spec) {
     scopus += " AND LANGUAGE ( english )";
     wos += " AND LA=(English)";
   }
-  return { scopus, wos, nConcepts: sc.length };
+  // OpenAlex: búsqueda en título y resumen (como TITLE-ABS-KEY / TS) y filtros en la misma URL
+  const f = [`title_and_abstract.search:${oa}`];
+  if (y0 || y1) f.push(`publication_year:${y0 || 1900}-${y1 || new Date().getFullYear() + 1}`);
+  if (spec.articlesOnly) f.push("type:article|review");
+  if (spec.englishOnly) f.push("language:en");
+  const openalexUrl = "https://openalex.org/works?filter=" + f.map((x) => encodeURIComponent(x)
+    .replace(/%3A/g, ":").replace(/%7C/g, "|")).join(",");
+  const openalex = oa + (f.length > 1 ? `   [filtros: ${f.slice(1).join(", ")}]` : "");
+  return { scopus, wos, openalex, openalexUrl, nConcepts: sc.length };
 }

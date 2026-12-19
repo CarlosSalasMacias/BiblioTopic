@@ -6,6 +6,8 @@ import re
 import numpy as np
 import pandas as pd
 from docx import Document
+
+from . import io as bio
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_COLOR_INDEX
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
@@ -38,6 +40,7 @@ REFS = {
     "abril24": "Abril-Espin, E., Montes-Escobar, K., de la Hoz-M, J., Garcés-Fiallos, F. R., & Salas-Macias, C. A. (2024). Exploring global trends in scientific research on Rubus glaucus Benth.: A comprehensive analysis integrating bibliometrics, LDA, and HJ-Biplot. Journal of Berry Research, 14(4), 287–300. https://doi.org/10.1177/18785093241284955",
     "salas26": "Salas-Macías, C. A., Montes-Escobar, K., Zamora-Ledezma, E., Fonseca-Restrepo, C., & de la Hoz-M, J. (2026). The knowledge architecture of carbon markets: A 30-year global view. Social Sciences & Humanities Open, 13, 102827.",
     "montes26": "Montes-Escobar, K., Jarre-Castro, E., de la Hoz-M, J., Salas-Macias, C. A., Macias-Barberán, J., Intriago-Flor, F., Fonseca-Restrepo, C., & Pérez-Parra, J. C. (2026). Microplastics bioaccumulation and trophic transfer research (2010–2025): A bibliometric analysis using LDA and HJ-Biplot. Microplastics, 5(4), 213. https://doi.org/10.3390/microplastics5040213",
+    "priem": "Priem, J., Piwowar, H., & Orr, R. (2022). OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts. arXiv:2205.01833. https://doi.org/10.48550/arXiv.2205.01833",
     "page": "Page, M. J., McKenzie, J. E., Bossuyt, P. M., Boutron, I., Hoffmann, T. C., Mulrow, C. D., et al. (2021). The PRISMA 2020 statement: An updated guideline for reporting systematic reviews. BMJ, 372, n71. https://doi.org/10.1136/bmj.n71",
     "pedregosa": "Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., et al. (2011). Scikit-learn: Machine learning in Python. Journal of Machine Learning Research, 12, 2825–2830.",
     "reimers": "Reimers, N., & Gurevych, I. (2019). Sentence-BERT: Sentence embeddings using Siamese BERT-networks. Proceedings of EMNLP-IJCNLP 2019, 3982–3992.",
@@ -93,6 +96,25 @@ def enum_es(items):
     if len(items) <= 1:
         return "".join(items)
     return ", ".join(items[:-1]) + " y " + items[-1]
+
+
+def overlap_sentence(ov: dict, by_db: dict) -> str:
+    """Frase de solapamiento entre bases a partir de DB_SOURCES («WoS+Scopus», «Scopus+OpenAlex»...)."""
+    dbs = [d for d in bio.DBS if d in by_db]
+    if len(dbs) < 2 or not ov:
+        return ""
+
+    def n_(cond):
+        return sum(v for k, v in ov.items() if cond(set(k.split("+"))))
+    only = enum_es([f"{f(n_(lambda s_, d=d: s_ == {d}), 0)} solo en {d}" for d in dbs])
+    def est(n):
+        return f"{f(n, 0)} {'estaba indexado' if n == 1 else 'estaban indexados'}"
+    if len(dbs) == 2:
+        return (f"Del total de registros únicos, {est(n_(lambda s_: len(s_) == 2))} en ambas "
+                f"bases, {only}, lo que justifica el uso combinado de ambas fuentes.")
+    return (f"Del total de registros únicos, {est(n_(lambda s_: len(s_) == 3))} en las tres "
+            f"bases, {f(n_(lambda s_: len(s_) == 2), 0)} en dos de ellas, {only}, lo que justifica el uso "
+            "combinado de las fuentes.")
 
 
 def pl(n, sing, plur):
@@ -279,7 +301,7 @@ CITE_NAMES = {
     "lotka": "Lotka, 1926", "mcinnes18": "McInnes et al., 2018", "mimno": "Mimno et al., 2011",
     "bibliotopic": "Salas-Macías & Montes-Escobar, 2026", "montes23": "Montes-Escobar et al., 2023", "abril24": "Abril-Espin et al., 2024",
     "salas26": "Salas-Macías et al., 2026", "montes26": "Montes-Escobar et al., 2026",
-    "page": "Page et al., 2021", "pedregosa": "Pedregosa et al., 2011",
+    "page": "Page et al., 2021", "priem": "Priem et al., 2022", "pedregosa": "Pedregosa et al., 2011",
     "reimers": "Reimers y Gurevych, 2019", "strehl": "Strehl y Ghosh, 2002",
     "vaneck": "van Eck y Waltman, 2009", "ward": "Ward, 1963", "rousseeuw": "Rousseeuw, 1987",
     "efron": "Efron y Tibshirani, 1993", "greene": "Greene et al., 2014", "belford18": "Belford et al., 2018",
@@ -483,7 +505,7 @@ def _build(R, path, meta, sections=None, order=None):
             yield n
 
     by_db = ms["records_by_db"]
-    dbs_txt = enum_es([{"WoS": "Web of Science Core Collection (WoS)", "Scopus": "Scopus"}[k] for k in by_db])
+    dbs_txt = enum_es([bio.DB_LONG.get(k, k) for k in bio.DBS if k in by_db])
     py = df["PY"].astype(int)
     n = len(df)
     trends_l, trends_b = X.get("trends_lda"), X.get("trends_bert")
@@ -499,11 +521,23 @@ def _build(R, path, meta, sections=None, order=None):
         W.h("2. Materiales y métodos", 1)
         W.h(f"2.{next(s)}. Fuente de datos y estrategia de búsqueda", 2)
         date = cfg.get("search_date") or meta.get("search_date") or "[fecha de la búsqueda]"
-        eqs = [(db, cfg.get(k_)) for db, k_ in (("Scopus", "search_scopus"), ("Web of Science", "search_wos"))
-               if db.split()[0] in " ".join(by_db) or db == "Web of Science" and "WoS" in by_db]
-        parts = [f"La información se obtuvo de {dbs_txt}, bases de datos de referencia para estudios "
-                 "bibliométricos por su cobertura multidisciplinar y la calidad de sus metadatos. La búsqueda se "
-                 "realizó el ", (date, "hl"), " con las siguientes ecuaciones: "]
+        eqs = [(db, cfg.get(k_)) for code, db, k_ in (("Scopus", "Scopus", "search_scopus"),
+                                                       ("WoS", "Web of Science", "search_wos"),
+                                                       ("OpenAlex", "OpenAlex", "search_openalex"))
+               if code in by_db]
+        curated = [k for k in ("WoS", "Scopus") if k in by_db]
+        if curated:
+            src_txt = (f"La información se obtuvo de {enum_es([bio.DB_LONG[k] for k in curated])}, "
+                       + ("bases de datos de referencia" if len(curated) > 1 else "base de datos de referencia")
+                       + " para estudios bibliométricos por su cobertura multidisciplinar y la calidad de sus "
+                       "metadatos"
+                       + (f", y de OpenAlex {cite('priem')}, índice bibliográfico abierto que amplía la cobertura, en "
+                          "especial de revistas regionales y de acceso abierto" if "OpenAlex" in by_db else "")
+                       + ". ")
+        else:
+            src_txt = (f"La información se obtuvo de OpenAlex {cite('priem')}, índice bibliográfico abierto de "
+                       "cobertura multidisciplinar que incluye revistas regionales y de acceso abierto. ")
+        parts = [src_txt + "La búsqueda se realizó el ", (date, "hl"), " con las siguientes ecuaciones: "]
         for i_, (db, eq) in enumerate(eqs):
             parts += [f"{db}: ", (eq or f"[ecuación de búsqueda en {db}]", "hl" if not eq else None),
                       "; " if i_ < len(eqs) - 1 else ". "]
@@ -556,7 +590,14 @@ def _build(R, path, meta, sections=None, order=None):
             unk_txt.append(f"{f(int(stt['Unknown'].sum()), 0)} registros no informaban el {nom} ({por}); "
                            + ("se conservaron, ya que la ausencia del dato no indica que no cumplan el criterio"
                               if keep else "se excluyeron por no poder verificarse el criterio"))
-        W.p(("Los registros de ambas fuentes se normalizaron a un esquema común y se fusionaron. "
+        W.p(((f"Los registros de {'las tres' if len(by_db) == 3 else 'ambas'} fuentes se normalizaron a un "
+              "esquema común y se fusionaron. ")
+             + ("Los registros de OpenAlex se usaron como base solo en los documentos ausentes de WoS y Scopus; en "
+                "los demás grupos solo completaron campos vacíos. OpenAlex no registra palabras clave de autor, por lo que "
+                "sus palabras clave, asignadas automáticamente, se trataron como palabras clave de indexación "
+                "(equivalentes a Keywords Plus e Index Keywords); sus referencias citadas, registradas como "
+                "identificadores, no se incluyeron en los análisis de cocitación ni de acoplamiento bibliográfico. "
+                if "OpenAlex" in by_db and len(by_db) > 1 else "")
              if len(by_db) > 1 else "Los registros de los distintos lotes se normalizaron y se unificaron. ")
             + "Los duplicados se identificaron por coincidencia del DOI o del título normalizado (minúsculas, "
             "sin signos ni tildes) con el mismo año de publicación o uno contiguo, agrupando de forma transitiva "
@@ -617,7 +658,9 @@ def _build(R, path, meta, sections=None, order=None):
                 + ". Los indicadores se implementaron en Python siguiendo las definiciones de bibliometrix"
                 + (f". La tasa de crecimiento anual se calculó hasta el último año completo"
                    if cfg.get("exclude_incomplete_year", True) else "")
-                + ("; para los documentos presentes en ambas bases se usó el mayor número de citas de las dos"
+                + (("; para los documentos presentes en ambas bases se usó el mayor número de citas de las dos"
+                    if len(by_db) == 2 else "; para los documentos presentes en más de una base se usó el mayor "
+                    "número de citas entre ellas")
                    if cfg.get("citation_source", "max") == "max" and len(by_db) > 1 else
                    (f"; las citas se tomaron de {cfg.get('citation_source')}" if len(by_db) > 1 else ""))
                 + ". " + _country_text(R)
@@ -995,10 +1038,9 @@ def _build(R, path, meta, sections=None, order=None):
             + (f" El promedio de citas por documento fue de {f(info['Average citations per document'])}."
                if "Average citations per document" in info else ""))
         ov = ms.get("overlap", {})
-        if "WoS+Scopus" in ov:
-            W.p(f"Del total de registros únicos, {f(ov.get('WoS+Scopus', 0), 0)} estaban indexados en ambas "
-                f"bases, {f(ov.get('WoS', 0), 0)} solo en WoS y {f(ov.get('Scopus', 0), 0)} solo en Scopus, lo "
-                "que justifica el uso combinado de ambas fuentes.")
+        ov_txt = overlap_sentence(ov, ms.get("records_by_db", {}))
+        if ov_txt:
+            W.p(ov_txt)
 
         if "T2_top_sources" in T:
             W.h(f"3.{next(sec)}. Fuentes y autores", 2)
@@ -1462,10 +1504,19 @@ def _checklist(W, R, meta, FIG, T):
     W.tab_no["checklist"] = W.tab_n
     W.table("checklist", t, "Reporting checklist (adapted from BIBLIO and PRISMA 2020).")
     W.h("Declaración de disponibilidad de datos y código", 2)
-    dbs = " y ".join(R.merge_stats["records_by_db"])
-    W.p(f"Los registros bibliográficos se obtuvieron de {dbs} y están sujetos a las condiciones de licencia de "
-        "dichas bases, por lo que no pueden redistribuirse; la ecuación de búsqueda, los identificadores de los "
-        "documentos (DOI/UT/EID), la asignación de temas por documento, las tablas intermedias y el script de "
+    by_ = R.merge_stats["records_by_db"]
+    lic = [d for d in bio.DBS if d in by_ and d != "OpenAlex"]
+    txt = ""
+    if lic:
+        txt = (f"Los registros bibliográficos de {enum_es(lic)} están sujetos a las condiciones de licencia de "
+               + ("dichas bases" if len(lic) > 1 else "dicha base") + ", por lo que no pueden redistribuirse"
+               + ("; los de OpenAlex son de dominio público (CC0) y pueden compartirse íntegramente" if "OpenAlex" in by_
+                  else "") + "; ")
+    elif "OpenAlex" in by_:
+        txt = ("Los registros bibliográficos se obtuvieron de OpenAlex, cuyos datos son de dominio público (CC0) y "
+               "pueden compartirse íntegramente; ")
+    W.p(txt + "la ecuación de búsqueda, los identificadores de los "
+        "documentos (DOI/UT/EID/OpenAlex ID), la asignación de temas por documento, las tablas intermedias y el script de "
         "Python con la configuración completa del análisis se proporcionan como material suplementario. El código de "
         "BiblioTopic es de acceso abierto en https://github.com/CarlosSalasMacias/BiblioTopic y está archivado "
         "en Zenodo (", ("DOI: [completar]", "hl"), ").")

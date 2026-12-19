@@ -1,6 +1,6 @@
 # BiblioTopic
 
-Aplicación web de código abierto para analizar corpus de **Web of Science** y **Scopus** y obtener figuras,
+Aplicación web de código abierto para analizar corpus de **Web of Science**, **Scopus** y, opcionalmente, **OpenAlex** y obtener figuras,
 tablas y un borrador del artículo (Métodos, Resultados y, opcionalmente, Discusión).
 
 **Abrir la aplicación:** https://carlossalasmacias.github.io/BiblioTopic/
@@ -10,7 +10,7 @@ Todo se ejecuta en el navegador: los archivos no se suben a ningún servidor y n
 
 Se recomienda Chrome o Edge actualizados y una computadora con al menos 8 GB de RAM.
 
-**Versión 2.1.0** (para publicación en revistas Q1). Los cambios, su justificación y la tabla de valores por
+**Versión 2.2.0** (para publicación en revistas Q1). Los cambios, su justificación y la tabla de valores por
 defecto nuevos frente a los anteriores están en [CHANGELOG.md](CHANGELOG.md). Las configuraciones de la versión 1
 (`config.json` sin `config_version`) siguen ejecutándose con sus valores originales.
 
@@ -50,7 +50,13 @@ python analisis_bibliotopic.py --nucleos 8
 - Tipos de documento armonizados entre bases: Article, Review, Conference paper, Book chapter, Book, Other
   («Article; Early Access» = Article). Idiomas múltiples de Scopus separados (se conserva el registro si alguno
   está admitido).
-- Citas de WoS y de Scopus por separado (`TC_WoS`, `TC_Scopus`); por defecto se usa el máximo.
+- Citas de WoS y de Scopus por separado (`TC_WoS`, `TC_Scopus`, y `TC_OpenAlex` si se usa OpenAlex); por defecto se usa el máximo.
+- **OpenAlex (opcional):** acepta la exportación *Text (.txt)* (formato de etiquetas de WoS, con el identificador de
+  OpenAlex en UT) o *CSV* de openalex.org. Amplía la cobertura de revistas regionales y de acceso abierto. En los
+  documentos que también están en WoS o Scopus, el registro de estas bases es la base y OpenAlex solo completa
+  campos vacíos. Las palabras clave de OpenAlex (asignadas automáticamente) se tratan como palabras clave de
+  indexación; sus referencias citadas (identificadores) no se usan en cocitación ni acoplamiento; los registros sin
+  resumen quedan solo en la bibliometría. El aporte exclusivo de OpenAlex se informa en la interfaz y en Resultados.
 - Limpieza de etiquetas HTML/XML y de avisos de copyright en títulos, resúmenes y palabras clave.
 - Ecuaciones de búsqueda de cada base, fecha e índices de WoS: se guardan en `run_config.json` y en el informe, y
   de ellas se obtienen automáticamente los términos de búsqueda que se eliminan del texto (editables).
@@ -134,7 +140,7 @@ python analisis_bibliotopic.py --nucleos 8
 
 ## Uso
 
-1. Suba el CSV de Scopus y/o uno o varios lotes de WoS. Revise la auditoría de campos y, si hay un aviso rojo,
+1. Suba el CSV de Scopus y/o uno o varios lotes de WoS y, si quiere, la exportación de OpenAlex. Revise la auditoría de campos y, si hay un aviso rojo,
    vuelva a exportar o confirme que desea continuar.
 2. Pegue las ecuaciones de búsqueda y la fecha, elija el perfil, revise la estimación de tiempo y las palabras
    clave más frecuentes (y, si lo desea, cargue un CSV de sinónimos o ajuste las opciones avanzadas). Pulse
@@ -159,7 +165,7 @@ Si usa BiblioTopic, cite la versión que utilizó con su DOI de Zenodo (ver «Ci
 archivo `CITATION.cff`):
 
 > Salas-Macías, C. A., & Montes-Escobar, K. (2026). *BiblioTopic: Browser-based bibliometrics and comparative
-> topic modelling (LDA and BERTopic) for Web of Science and Scopus corpora* (Versión 2.1.0) [Software]. Zenodo.
+> topic modelling (LDA and BERTopic) for Web of Science and Scopus corpora* (Versión 2.2.0) [Software]. Zenodo.
 > https://doi.org/10.5281/zenodo.XXXXXXX
 
 **Autores:** Carlos Alfredo Salas-Macías¹ ² ([ORCID 0000-0002-1641-1571](https://orcid.org/0000-0002-1641-1571)) y
@@ -173,7 +179,7 @@ Autor de correspondencia: Carlos Alfredo Salas-Macías (carlos.salas@utm.edu.ec)
 ### Publicar una versión con DOI en Zenodo
 
 1. En https://zenodo.org/account/settings/github/ active el repositorio `CarlosSalasMacias/BiblioTopic`.
-2. En GitHub cree una *release* (por ejemplo `v2.1.0`) desde *Releases → Draft a new release*.
+2. En GitHub cree una *release* (por ejemplo `v2.2.0`) desde *Releases → Draft a new release*.
 3. Zenodo archiva la versión y asigna un DOI; añada ese DOI a este README y al texto de disponibilidad.
 
 ## Estructura

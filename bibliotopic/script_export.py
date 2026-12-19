@@ -6,7 +6,7 @@ Contenido del .zip:
   bibliotopic/              código de análisis (el mismo que se ejecutó en el navegador)
   requirements.txt          librerías con las versiones utilizadas
   LEEME.md                  instrucciones
-  datos/                    carpeta vacía para las exportaciones de Scopus y WoS (no se incluyen)
+  datos/                    carpeta vacía para las exportaciones de Scopus, WoS y OpenAlex (no se incluyen)
 """
 from __future__ import annotations
 
@@ -55,7 +55,7 @@ def progreso(p, msg):
     print(f"  [{p:4.0%}] {msg}", flush=True)
 
 
-# 1. Lectura y fusión de las exportaciones de Scopus (CSV) y Web of Science (texto delimitado por tabulaciones).
+# 1. Lectura y fusión de las exportaciones de Scopus (CSV), Web of Science (texto) y OpenAlex (texto o CSV).
 #    Duplicados por DOI o por título + año (±1), con agrupación transitiva y campos complementados.
 #    Se usa el mismo orden de archivos que en la aplicación y se comprueba el MD5 registrado de cada archivo.
 def es_scopus(p):
@@ -73,7 +73,7 @@ ORDEN = {n: i for i, n in enumerate(CONFIG.get("input_files") or [])}
 archivos = sorted((p for p in DATOS.iterdir() if p.suffix.lower() in (".csv", ".txt", ".tsv", ".zip")),
                   key=lambda p: (ORDEN.get(p.name, len(ORDEN)), 0 if es_scopus(p) else 1, p.name))
 if not archivos:
-    sys.exit(f"No hay exportaciones en {DATOS}. Copie allí los archivos de Scopus y WoS "
+    sys.exit(f"No hay exportaciones en {DATOS}. Copie allí los archivos de Scopus, WoS y OpenAlex "
              f"(en el análisis original: {', '.join(CONFIG.get('input_files') or []) or 'ver config.json'}).")
 for p in archivos:
     md5 = hashlib.md5(p.read_bytes()).hexdigest()
@@ -150,9 +150,10 @@ resultados.
 | `config.json` | Configuración efectiva (versión {config_version}, perfil «{profile}»): parámetros, semillas, archivos de entrada con su MD5, ecuaciones de búsqueda y disponibilidad de campos por base. |
 | `bibliotopic/` | Código de análisis (el mismo que se ejecutó en el navegador). |
 | `requirements.txt` | Librerías de Python con las versiones utilizadas. |
-| `datos/` | Copie aquí las exportaciones de Scopus y Web of Science. |
+| `datos/` | Copie aquí las exportaciones de Scopus, Web of Science y, si se usó, OpenAlex. |
 
-Por razones de licencia, los registros de Scopus y Web of Science **no se incluyen**.
+Por razones de licencia, los registros de Scopus y Web of Science **no se incluyen**. Los de OpenAlex son de
+dominio público (CC0): pueden compartirse junto al script.
 
 ## Archivos de entrada del análisis original
 
@@ -165,7 +166,7 @@ Por razones de licencia, los registros de Scopus y Web of Science **no se incluy
 
        pip install -r requirements.txt
 
-3. Copie las exportaciones de Scopus (CSV) y Web of Science (.txt) en la carpeta `datos/`, con sus nombres
+3. Copie las exportaciones de Scopus (CSV), Web of Science (.txt) y OpenAlex (.txt o CSV) en la carpeta `datos/`, con sus nombres
    originales (el script comprueba el MD5 de cada archivo y avisa si no coincide).
 4. Opcional: copie las hojas de validación completadas por los evaluadores en una carpeta `validacion/`.
 5. Ejecute, con tantos núcleos como tenga su equipo para acelerar la selección de K y la estabilidad de LDA:
@@ -254,7 +255,8 @@ def build_package(S, meta=None, cfg=None) -> bytes:
         z.writestr("BiblioTopic_script/requirements.txt", "\n".join(req) + "\n")
         z.writestr("BiblioTopic_script/LEEME.md", readme)
         z.writestr("BiblioTopic_script/datos/LEEME.txt",
-                   "Copie aquí las exportaciones de Scopus (CSV) y Web of Science (.txt) con sus nombres originales.\n")
+                   "Copie aquí las exportaciones de Scopus (CSV), Web of Science (.txt) y OpenAlex (.txt o CSV) con sus "
+                   "nombres originales.\n")
         for p in sorted(pkg.rglob("*")):
             if p.is_file() and "__pycache__" not in p.parts and p.suffix in (".py", ".json"):
                 z.write(p, "BiblioTopic_script/bibliotopic/" + str(p.relative_to(pkg)))
