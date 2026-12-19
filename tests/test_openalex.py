@@ -69,3 +69,13 @@ def test_openalex_doctypes():
     assert bio.canonical_doctype("book-chapter") == "Book chapter"
     assert bio.canonical_doctype("preprint") == "Other"
     assert bio.canonical_doctype("article") == "Article"
+
+
+def test_website_csv_default_columns():
+    """Cabecera real de la exportación CSV de openalex.org con las columnas por defecto (diciembre de 2026)."""
+    df, fmt = load("openalex_web_default.csv")
+    assert fmt == "openalex_csv" and len(df) == 3 and set(df["DB"]) == {"OpenAlex"}
+    assert df["TI"].str.len().gt(0).all() and df["PY"].notna().all() and df["TC"].notna().all()
+    assert df["AU"].iloc[0].startswith("SZYJA M")
+    low = {x["field"] for x in bio.field_audit([df])["critical_low"]}
+    assert {"LA", "DT"} <= low  # sin idioma ni tipo: la auditoría pide exportar más columnas

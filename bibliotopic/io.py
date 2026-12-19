@@ -47,8 +47,8 @@ def _is_openalex_plain(text: str) -> bool:
 
 
 def _is_openalex_csv(first: str) -> bool:
-    cols = {c.strip().strip('"').lower() for c in first.split(",")}
-    return "publication_year" in cols or "display_name" in cols and "id" in cols
+    cols = {c.strip().strip('"').lower() for c in next(csv.reader([first]), [])}
+    return bool(cols & _OA_CSV_MARKERS) or "display_name" in cols and "id" in cols
 
 
 def detect_format(text: str) -> str:
@@ -109,17 +109,22 @@ def _read_scopus_csv(text: str) -> pd.DataFrame:
 
 # Columnas de la exportación CSV de OpenAlex (el usuario elige las columnas; se aceptan nombres alternativos)
 OPENALEX_CSV = {
-    "TI": ["title", "display_name"], "PY": ["publication_year"], "DI": ["doi"], "DT": ["type"],
-    "LA": ["language"], "TC": ["cited_by_count"], "UT": ["id"],
+    "TI": ["title", "display_name"], "PY": ["publication_year", "year", "publication year"],
+    "DI": ["doi"], "DT": ["type", "work type"], "LA": ["language"],
+    "TC": ["cited_by_count", "citation count", "cited by count", "citations"],
+    "UT": ["id", "openalex id", "work id", "openalex"],
     "AB": ["abstract", "abstract_inverted_index"],
-    "AU": ["authorships.author.display_name", "author_names", "authors"],
-    "SO": ["primary_location.source.display_name", "source_display_name", "source"],
+    "AU": ["authorships.author.display_name", "author", "authors", "author_names"],
+    "SO": ["primary_location.source.display_name", "source", "source title", "journal", "source_display_name"],
     "ID": ["keywords.display_name", "keywords"],
-    "TOPICS": ["primary_topic.display_name", "topics.display_name"],
-    "C1": ["authorships.raw_affiliation_strings", "authorships.institutions.display_name"],
-    "CTRY": ["authorships.countries", "countries_distinct_count_names"],
-    "CR": ["referenced_works"],
+    "C1": ["authorships.raw_affiliation_strings", "raw affiliation strings", "affiliations",
+           "authorships.institutions.display_name", "institutions"],
+    "CTRY": ["authorships.countries", "countries", "country"],
+    "CR": ["referenced_works", "referenced works", "references"],
 }
+# Columnas que solo aparecen en las exportaciones CSV de OpenAlex (la web usa nombres legibles: «Citation count»,
+# «Open access»; la API, nombres técnicos: «publication_year», «cited_by_count»)
+_OA_CSV_MARKERS = {"publication_year", "cited_by_count", "citation count", "open access", "openalex id"}
 
 
 def _read_openalex_csv(text: str) -> pd.DataFrame:

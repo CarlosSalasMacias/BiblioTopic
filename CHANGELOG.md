@@ -4,7 +4,8 @@
 
 - **Carga de OpenAlex** (paso 1, recuadro «OpenAlex (opcional)»): exportación *Text (.txt)* de openalex.org
   (formato de etiquetas de WoS; se reconoce por el identificador de OpenAlex en UT) o *CSV* (columnas con los
-  nombres de OpenAlex, valores separados por «|»). Idiomas en código ISO → nombre; tipos de OpenAlex
+  nombres legibles de la web —«Title», «Author», «Year», «Citation count»…— o técnicos de la API; valores
+  separados por «|»). Si el CSV solo trae las columnas por defecto (sin DOI, tipo ni idioma), la auditoría lo marca. Idiomas en código ISO → nombre; tipos de OpenAlex
   (`book-chapter`, `preprint`…) al vocabulario común; nombres de autor en orden natural → «Apellido, Iniciales».
 - **Fusión de tres bases:** en los documentos presentes en WoS o Scopus, su registro es la base y OpenAlex solo
   completa campos vacíos (resumen, idioma, país…). `DB_SOURCES` admite todas las combinaciones y se añade
