@@ -599,6 +599,10 @@ def _build(R, path, meta, sections=None, order=None):
                 "identificadores, no se incluyeron en los análisis de cocitación ni de acoplamiento bibliográfico. "
                 if "OpenAlex" in by_db and len(by_db) > 1 else "")
              if len(by_db) > 1 else "Los registros de los distintos lotes se normalizaron y se unificaron. ")
+            + (f"Los registros de la exportación de texto de OpenAlex, que no incluye resúmenes ni palabras clave, "
+               f"se completaron con los de la exportación CSV de la misma búsqueda ({f(ms['openalex_txt_csv_combined'], 0)} "
+               "registros emparejados por título y año), de modo que cada documento de OpenAlex cuenta como un solo "
+               "registro identificado. " if ms.get("openalex_txt_csv_combined") else "")
             + "Los duplicados se identificaron por coincidencia del DOI o del título normalizado (minúsculas, "
             "sin signos ni tildes) con el mismo año de publicación o uno contiguo, agrupando de forma transitiva "
             "los registros conectados por cualquiera de estas claves; no se unieron por título registros con DOI "

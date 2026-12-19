@@ -250,17 +250,21 @@ class Session:
         for name, raw in expanded:
             try:
                 d, fmt = bio.read_file(name, raw)
+                d.attrs["fmt"] = fmt
                 self.frames.append(d)
                 fmts[name] = fmt
             except Exception as e:
                 errors.append(f"{name}: {e}")
         if not self.frames:
             return {"ok": False, "errors": errors}
+        raw_frames = list(self.frames)
+        self.frames, n_oa_comb = bio.combine_openalex(self.frames, [fr.attrs.get("fmt", "") for fr in self.frames])
         self.merged, self.merge_stats, self.dup_links = bio.merge(self.frames, return_links=True)
+        self.merge_stats["openalex_txt_csv_combined"] = n_oa_comb
         self.audit = bio.field_audit(self.frames)
         self.input_meta = [{"file": n, "md5": hashlib.md5(r).hexdigest(), "bytes": len(r)} for n, r in files]
         for m_ in self.input_meta:  # registros por archivo (para .zip, la suma de sus archivos internos)
-            m_["records"] = int(sum(len(fr) for fr in self.frames
+            m_["records"] = int(sum(len(fr) for fr in raw_frames
                                     if fr["FILE"].iloc[0] == m_["file"] or m_["file"].lower().endswith(".zip")
                                     and fr["FILE"].iloc[0] in getattr(self, "_zip_members", {}).get(m_["file"], [])))
         self.merge_stats["formats"] = fmts

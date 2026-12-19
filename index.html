@@ -74,7 +74,7 @@
       <label class="drop opt" id="drop-openalex">
         <input type="file" id="f-openalex" accept=".txt,.csv,.zip" multiple disabled>
         <strong>OpenAlex <small>(opcional)</small></strong>
-        <span>Archivo Text .txt o CSV (o .zip)</span>
+        <span>Text .txt + CSV de la misma búsqueda</span>
         <em id="l-openalex">Ningún archivo</em>
       </label>
     </div>
@@ -89,10 +89,11 @@
           References</b> (lotes de hasta 1 000 registros; cargue todos los lotes).</li>
         <li><b>OpenAlex</b> (opcional, gratuito; amplía la cobertura de revistas regionales): en
           <em>openalex.org</em>, con una cuenta gratuita, botón <em>Export</em> sobre los resultados →
-          <b>Text (.txt)</b> (hasta 100 000 registros). Si prefiere <b>CSV</b>, añada a las columnas por defecto las
-          de <b>DOI, tipo, idioma, fuente (revista), palabras clave y afiliaciones o países</b>: sin ellas no se
-          pueden aplicar los filtros ni detectar bien los duplicados. Parte de los registros de OpenAlex no trae
-          resumen y no tiene palabras clave de autor; la aplicación lo indica y lo tiene en cuenta.</li>
+          <b>Text (.txt)</b> y también <b>CSV</b> de la misma búsqueda, y cargue <b>los dos archivos</b> en este
+          recuadro (hasta 100 000 registros). El .txt trae DOI, tipo, idioma, revista y afiliaciones, pero no
+          resúmenes; el CSV trae los resúmenes. La aplicación completa cada registro del .txt con el del CSV y lo
+          cuenta una sola vez. OpenAlex no tiene palabras clave de autor y parte de sus registros no trae resumen;
+          la aplicación lo indica y lo tiene en cuenta.</li>
       </ul>
     </details>
     <details class="search-box" open>

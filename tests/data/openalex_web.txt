@@ -1,0 +1,965 @@
+FN OpenAlex
+VR 1.0
+PT J
+AU Michelle Szyja
+   Artur Gonçalves de Souza Menezes
+   Flávia D. A. Oliveira
+   Inara R. Leal
+   Marcelo Tabarelli
+   Burkhard Büdel
+   Rainer Wirth
+AF Michelle Szyja
+   Artur Gonçalves de Souza Menezes
+   Flávia D. A. Oliveira
+   Inara R. Leal
+   Marcelo Tabarelli
+   Burkhard Büdel
+   Rainer Wirth
+TI Neglected but Potent Dry Forest Players: Ecological Role and Ecosystem Service Provision of Biological Soil Crusts in the Human-Modified Caatinga
+SO Frontiers in Ecology and Evolution
+LA English
+DT Article
+C1 [Michelle Szyja] University of Kaiserslautern, DE
+   [Artur Gonçalves de Souza Menezes] Universidade Federal de Pernambuco, BR
+   [Flávia D. A. Oliveira] Universidade Federal de Pernambuco, BR
+   [Inara R. Leal] Universidade Federal de Pernambuco, BR
+   [Marcelo Tabarelli] Universidade Federal de Pernambuco, BR
+   [Burkhard Büdel] University of Kaiserslautern, DE
+   [Rainer Wirth] University of Kaiserslautern, DE
+C3 University of Kaiserslautern, DE; Universidade Federal de Pernambuco, BR
+RP Michelle Szyja (corresponding author), University of Kaiserslautern, DE
+RI Michelle Szyja/https://openalex.org/A5013617315; Artur Gonçalves de Souza Menezes/https://openalex.org/A5057554726; Flávia D. A. Oliveira/https://openalex.org/A5022803471; Inara R. Leal/https://openalex.org/A5043611551; Marcelo Tabarelli/https://openalex.org/A5043573753; Burkhard Büdel/https://openalex.org/A5021906117; Rainer Wirth/https://openalex.org/A5058349956
+OI Michelle Szyja/0000-0002-5874-5780; Inara R. Leal/0000-0002-8125-2191; Marcelo Tabarelli/0000-0001-7573-7216; Burkhard Büdel/0000-0002-1257-260X; Rainer Wirth/0000-0001-8042-3123
+FU Coordenação de Aperfeiçoamento de Pessoal de Nível Superior [2013‐01]; Deutscher Akademischer Austauschdienst [57413496]; Coordenação de Aperfeiçoamento de Pessoal de Nível Superior [030482]; Conselho Nacional de Desenvolvimento Científico e Tecnológico [403770/2012-2]; Coordenação de Aperfeiçoamento de Pessoal de Nível Superior [88881.030482/2013-01]; Alexander von Humboldt-Stiftung [88881]
+TC 39
+NR 93
+PU Frontiers Media
+SN 2296-701X
+EI 2296-701X
+PD DEC
+PY 2019
+VL 7
+BP 482
+DI 10.3389/fevo.2019.00482
+UT https://openalex.org/W2996456259
+OA gold
+DA 2026-12-19
+ER
+
+PT J
+AU Elpida Andréia de Queiroz Niko Kavouras
+   Antônio Jeovah de Andrade Meireles
+AF Elpida Andréia de Queiroz Niko Kavouras
+   Antônio Jeovah de Andrade Meireles
+TI A Multifuncionalidade dos Serviços Ecossistêmicos no bioma Caatinga: conservação e sustentabilidade
+SO COLÓQUIO - Revista do Desenvolvimento Regional
+LA Portuguese
+DT Article
+C1 [Elpida Andréia de Queiroz Niko Kavouras] Universidade Federal do Ceará, BR
+   [Antônio Jeovah de Andrade Meireles] Universidade Federal do Ceará, BR
+C3 Universidade Federal do Ceará, BR
+RI Elpida Andréia de Queiroz Niko Kavouras/https://openalex.org/A5116056695; Antônio Jeovah de Andrade Meireles/https://openalex.org/A5086877044
+OI Elpida Andréia de Queiroz Niko Kavouras/0009-0004-6578-6590; Antônio Jeovah de Andrade Meireles/0000-0003-0464-2863
+TC 6
+NR 50
+PU FACCAT - Faculdades Integradas de Taquara/RS
+SN 1678-9059
+EI 1678-9059
+PD JAN
+PY 2025
+VL 21
+IS 4
+BP 54
+EP 77
+DI 10.26767/coloquio.212024.3360
+PG 24
+UT https://openalex.org/W4406891498
+OA diamond
+DA 2026-12-19
+ER
+
+PT J
+AU Elpida Andréia de Queiroz Niko Kavouras
+   Antônio Jeovah de Andrade Meireles
+AF Elpida Andréia de Queiroz Niko Kavouras
+   Antônio Jeovah de Andrade Meireles
+TI Serviços ecossistêmicos da caatinga: identificação, importância e implicações para a sustentabilidade: uma revisão bibliográfica
+SO Conexões - Ciência e Tecnologia
+LA Portuguese
+DT Article
+C1 [Elpida Andréia de Queiroz Niko Kavouras] Instituto Federal de Educação, Ciência e Tecnologia do Ceará, BR
+   [Antônio Jeovah de Andrade Meireles] Universidade Federal do Ceará, BR
+C3 Instituto Federal de Educação, Ciência e Tecnologia do Ceará, BR; Universidade Federal do Ceará, BR
+RI Elpida Andréia de Queiroz Niko Kavouras/https://openalex.org/A5116056695; Antônio Jeovah de Andrade Meireles/https://openalex.org/A5086877044
+OI Elpida Andréia de Queiroz Niko Kavouras/0009-0004-6578-6590; Antônio Jeovah de Andrade Meireles/0000-0003-0464-2863
+TC 3
+NR 25
+PU Instituto Federal de Educação, Ciência e Tecnologia do Ceará
+SN 1982-176X
+EI 1982-176X
+PD JUL
+PY 2025
+VL 19
+BP e025014
+EP e025014
+DI 10.21439/conexoes.v19.3742
+UT https://openalex.org/W4412081791
+OA diamond
+DA 2026-12-19
+ER
+
+PT J
+AU Jaqueiuto S. Jorge
+   André Felipe de V. Duarte
+   Roberto Lima Santos
+   Eliza María Xavier Freire
+   Adriano Caliman
+AF Jaqueiuto S. Jorge
+   André Felipe de V. Duarte
+   Roberto Lima Santos
+   Eliza María Xavier Freire
+   Adriano Caliman
+TI Bromeliads of the semi-arid Caatinga: Ecosystem services and cultural keystone roles of macambiras (Encholirium and Bromelia) as a model for other plant species
+SO Journal of Arid Environments
+LA English
+DT Article
+C1 [Jaqueiuto S. Jorge] Universidade Federal do Rio Grande do Norte, BR
+   [André Felipe de V. Duarte] Universidade Federal do Rio Grande do Norte, BR
+   [Roberto Lima Santos] Universidade Federal do Rio Grande do Norte, BR
+   [Eliza María Xavier Freire] Universidade Federal do Rio Grande do Norte, BR
+   [Adriano Caliman] Universidade Federal do Rio Grande do Norte, BR
+C3 Universidade Federal do Rio Grande do Norte, BR
+RP Jaqueiuto S. Jorge (corresponding author), Universidade Federal do Rio Grande do Norte, BR
+RI Jaqueiuto S. Jorge/https://openalex.org/A5018554480; André Felipe de V. Duarte/https://openalex.org/A5018815036; Roberto Lima Santos/https://openalex.org/A5056300565; Eliza María Xavier Freire/https://openalex.org/A5050316185; Adriano Caliman/https://openalex.org/A5007033895
+OI Jaqueiuto S. Jorge/0000-0003-4887-3647; André Felipe de V. Duarte/0000-0001-7222-4239; Roberto Lima Santos/0000-0003-1864-0295; Eliza María Xavier Freire/0000-0001-9486-6347; Adriano Caliman/0000-0001-9218-5601
+FU Conselho Nacional de Desenvolvimento Científico e Tecnológico [313661 /2017\u20130]; Conselho Nacional de Desenvolvimento Científico e Tecnológico [150053/2023\u20131]; Coordenação de Aperfeiçoamento de Pessoal de Nível Superior; Fundação de Apoio à Pesquisa do Rio Grande do Norte; Universidade Federal do Rio Grande do Norte
+TC 3
+NR 35
+PU Elsevier BV
+SN 0140-1963
+EI 0140-1963
+PD NOV
+PY 2025
+VL 232
+BP 105510
+EP 105510
+DI 10.1016/j.jaridenv.2025.105510
+PG 1
+UT https://openalex.org/W4415769132
+OA closed
+DA 2026-12-19
+ER
+
+PT J
+AU Georgina Conti
+   Lucas Enrico
+   Pedro Jaureguiberry
+   Aníbal Cuchietti
+   María Lucrecia Lipoma
+   Diego Cabrol
+AF Georgina Conti
+   Lucas Enrico
+   Pedro Jaureguiberry
+   Aníbal Cuchietti
+   María Lucrecia Lipoma
+   Diego Cabrol
+TI El rol de la diversidad funcional en la provisión de múltiples servicios ecosistémicos: Un análisis empírico en el Chaco seco de Córdoba, Argentina central
+SO Ecosistemas
+LA Spanish
+DT Article
+C1 [Georgina Conti] Consejo Nacional de Investigaciones Científicas y Técnicas, AR
+   [Georgina Conti] Instituto Multidisciplinario de Biología Vegetal, AR
+   [Lucas Enrico] Consejo Nacional de Investigaciones Científicas y Técnicas, AR
+   [Lucas Enrico] Universidad Nacional de Córdoba, AR
+   [Lucas Enrico] Instituto Multidisciplinario de Biología Vegetal, AR
+   [Pedro Jaureguiberry] Consejo Nacional de Investigaciones Científicas y Técnicas, AR
+   [Pedro Jaureguiberry] Instituto Multidisciplinario de Biología Vegetal, AR
+   [Aníbal Cuchietti] Consejo Nacional de Investigaciones Científicas y Técnicas, AR
+   [Aníbal Cuchietti] Instituto Multidisciplinario de Biología Vegetal, AR
+   [María Lucrecia Lipoma] Consejo Nacional de Investigaciones Científicas y Técnicas, AR
+   [María Lucrecia Lipoma] Instituto Multidisciplinario de Biología Vegetal, AR
+   [Diego Cabrol] Consejo Nacional de Investigaciones Científicas y Técnicas, AR
+   [Diego Cabrol] Instituto de Humanidades, AR
+C3 Consejo Nacional de Investigaciones Científicas y Técnicas, AR; Instituto Multidisciplinario de Biología Vegetal, AR; Universidad Nacional de Córdoba, AR; Instituto de Humanidades, AR
+RP Georgina Conti (corresponding author), Consejo Nacional de Investigaciones Científicas y Técnicas, AR
+RI Georgina Conti/https://openalex.org/A5036259866; Lucas Enrico/https://openalex.org/A5046549341; Pedro Jaureguiberry/https://openalex.org/A5031885313; Aníbal Cuchietti/https://openalex.org/A5044678105; María Lucrecia Lipoma/https://openalex.org/A5024928891; Diego Cabrol/https://openalex.org/A5057205333
+OI Georgina Conti/0000-0002-5420-6843; Lucas Enrico/0000-0002-8932-0144; Pedro Jaureguiberry/0000-0002-7392-5157; Aníbal Cuchietti/0000-0002-5916-0418; María Lucrecia Lipoma/0000-0001-7409-6015; Diego Cabrol/0000-0003-2400-5757
+TC 14
+NR 77
+PU Spanish Association for Terrestrial Ecology
+SN 1132-6344
+EI 1132-6344
+PD OCT
+PY 2018
+VL 27
+IS 3
+BP 60
+EP 74
+PG 15
+UT https://openalex.org/W2907562583
+OA diamond
+DA 2026-12-19
+ER
+
+PT J
+AU Carlos Roberto da Silva Filho
+   Nayara Marques Santos
+   Jânio Carlos Fernandes Guedes
+   Diógenes Félix da Silva Costa
+AF Carlos Roberto da Silva Filho
+   Nayara Marques Santos
+   Jânio Carlos Fernandes Guedes
+   Diógenes Félix da Silva Costa
+TI IDENTIFICAÇÃO DOS SERVIÇOS ECOSSISTÊMICOS DE PROVISÃO PRESTADOS PELA CAATINGA NA MICRORREGIÃO DO SERIDÓ OCIDENTAL, RIO GRANDE DO NORTE, BRASIL
+SO Revista da Casa da Geografia de Sobral (RCGS)
+LA Portuguese
+DT Article
+C1 [Carlos Roberto da Silva Filho] Universidade Federal do Rio Grande do Norte, BR
+   [Nayara Marques Santos] Universidade Federal do Rio Grande do Norte, BR
+   [Jânio Carlos Fernandes Guedes] Universidade Federal do Rio Grande do Norte, BR
+   [Diógenes Félix da Silva Costa] Universidade Federal do Rio Grande do Norte, BR
+C3 Universidade Federal do Rio Grande do Norte, BR
+RI Carlos Roberto da Silva Filho/https://openalex.org/A5005947672; Nayara Marques Santos/https://openalex.org/A5059219685; Jânio Carlos Fernandes Guedes/https://openalex.org/A5035114299; Diógenes Félix da Silva Costa/https://openalex.org/A5075580128
+OI Jânio Carlos Fernandes Guedes/0000-0003-1543-6408; Diógenes Félix da Silva Costa/0000-0002-4210-7805
+TC 13
+NR 19
+PU State University of Vale do Acaraú
+SN 1516-7712
+EI 1516-7712
+PD SEP
+PY 2019
+VL 21
+IS 2
+BP 477
+EP 490
+DI 10.35701/rcgs.v21n2.568
+PG 14
+UT https://openalex.org/W2980797698
+OA diamond
+DA 2026-12-19
+ER
+
+PT J
+AU Juca Ulhôa Cintra Paes da Cunha
+   Daniel Caixeta Andrade
+   Alexandre Uezu
+   Cristina Maria Macêdo de Alencar
+AF Juca Ulhôa Cintra Paes da Cunha
+   Daniel Caixeta Andrade
+   Alexandre Uezu
+   Cristina Maria Macêdo de Alencar
+TI Valoração econômica de serviços ecossistêmicos no território Bacia do Jacuípe (Bahia)
+SO Revista Debate Econômico (REDE)
+LA Portuguese
+DT Article
+C1 [Juca Ulhôa Cintra Paes da Cunha]
+   [Daniel Caixeta Andrade] Universidade Federal de Uberlândia, BR
+   [Alexandre Uezu] Instituto de Pesquisas Ecológicas, BR
+   [Cristina Maria Macêdo de Alencar]
+C3 Universidade Federal de Uberlândia, BR; Instituto de Pesquisas Ecológicas, BR
+RI Juca Ulhôa Cintra Paes da Cunha/https://openalex.org/A5153801055; Daniel Caixeta Andrade/https://openalex.org/A5015932478; Alexandre Uezu/https://openalex.org/A5054195490; Cristina Maria Macêdo de Alencar/https://openalex.org/A5024096687
+OI Daniel Caixeta Andrade/0000-0002-5045-1913; Alexandre Uezu/0000-0002-3972-3340; Cristina Maria Macêdo de Alencar/0000-0002-1463-6224
+TC 13
+NR 37
+PU Federal University of Alfenas
+SN 2318-0536
+EI 2318-0536
+PD OCT
+PY 2015
+VL 2
+IS 2
+BP 5
+EP 30
+PG 26
+UT https://openalex.org/W7215555222
+OA diamond
+DA 2026-12-19
+ER
+
+PT J
+AU Carlos Jesús Balderas-Valdivia
+   Adriana González-Hernández
+   Adrián Leyte-Manrique
+AF Carlos Jesús Balderas-Valdivia
+   Adriana González-Hernández
+   Adrián Leyte-Manrique
+TI Servicios ecosistémicos de reptiles venenosos en el trópico seco
+SO Herpetología Mexicana
+LA English
+DT Article
+C1 [Carlos Jesús Balderas-Valdivia] Universidad Nacional Autónoma de México, MX
+   [Adriana González-Hernández] Universidad Nacional Autónoma de México, MX
+   [Adrián Leyte-Manrique] Tecnológico Nacional de México, MX
+   [Adrián Leyte-Manrique] Instituto Tecnológico Superior de Salvatierra, MX
+C3 Universidad Nacional Autónoma de México, MX; Tecnológico Nacional de México, MX; Instituto Tecnológico Superior de Salvatierra, MX
+RI Carlos Jesús Balderas-Valdivia/https://openalex.org/A5048287689; Adriana González-Hernández/https://openalex.org/A5077227547; Adrián Leyte-Manrique/https://openalex.org/A5009935805
+OI Carlos Jesús Balderas-Valdivia/0000-0002-1378-7610; Adriana González-Hernández/0000-0002-6445-3338; Adrián Leyte-Manrique/0000-0001-5618-5276
+TC 11
+NR 57
+SN 2992-7307
+EI 2992-7307
+PD JUN
+PY 2021
+IS 1
+BP 19
+EP 38
+DI 10.69905/a6pskm57
+PG 20
+UT https://openalex.org/W4400392963
+OA diamond
+DA 2026-12-19
+ER
+
+PT J
+AU Wanessa Scala Martins de Carvalho
+   Luís Romário da Silva Santos
+   Samarina Fernandes de Oliveira
+   Fernanda M. P. Oliveira
+   Xavier Arnán
+   Inara R. Leal
+AF Wanessa Scala Martins de Carvalho
+   Luís Romário da Silva Santos
+   Samarina Fernandes de Oliveira
+   Fernanda M. P. Oliveira
+   Xavier Arnán
+   Inara R. Leal
+TI Formigas como provedoras de serviços ecossistêmicos na Caatinga: Como informar a sociedade sobre pesquisas ecológicas
+SO Journal of Environmental Analysis and Progress
+LA Portuguese
+DT Article
+C1 [Wanessa Scala Martins de Carvalho] Universidade Federal de Pernambuco, BR
+   [Luís Romário da Silva Santos] Universidade Federal de Pernambuco, BR
+   [Samarina Fernandes de Oliveira] Universidade Federal de Pernambuco, BR
+   [Fernanda M. P. Oliveira] Universidade Federal de Pernambuco, BR
+   [Xavier Arnán] Universidade de Pernambuco, BR
+   [Inara R. Leal] Universidade Federal de Pernambuco, BR
+C3 Universidade Federal de Pernambuco, BR; Universidade de Pernambuco, BR
+RI Wanessa Scala Martins de Carvalho/https://openalex.org/A5054861053; Luís Romário da Silva Santos/https://openalex.org/A5000039696; Samarina Fernandes de Oliveira/https://openalex.org/A5022517323; Fernanda M. P. Oliveira/https://openalex.org/A5073864484; Xavier Arnán/https://openalex.org/A5038770145; Inara R. Leal/https://openalex.org/A5043611551
+OI Wanessa Scala Martins de Carvalho/0000-0001-9339-6419; Fernanda M. P. Oliveira/0000-0002-7253-9078; Xavier Arnán/0000-0002-9904-274X; Inara R. Leal/0000-0002-8125-2191
+TC 10
+NR 8
+PU Federal Rural University of Pernambuco
+SN 2525-815X
+EI 2525-815X
+PD AUG
+PY 2020
+VL 5
+IS 3
+BP 281
+EP 287
+DI 10.24221/jeap.5.3.2020.3118.281-287
+PG 7
+UT https://openalex.org/W3048308715
+OA diamond
+DA 2026-12-19
+ER
+
+PT J
+AU Josimar Vieira dos Reis
+   Mário de Miranda Vilas Boas Ramos Leitão
+   Josiclêda Domiciano Galvíncio
+AF Josimar Vieira dos Reis
+   Mário de Miranda Vilas Boas Ramos Leitão
+   Josiclêda Domiciano Galvíncio
+TI Willingness to pay for water ecosystem services in a river basin of the in South America largest semi-arid region
+SO Nova Economia
+LA English
+DT Article
+C1 [Josimar Vieira dos Reis] Universidade Federal de Pernambuco, BR
+   [Mário de Miranda Vilas Boas Ramos Leitão] Universidade Federal do Vale do São Francisco, BR
+   [Josiclêda Domiciano Galvíncio] Universidade Federal de Pernambuco, BR
+C3 Universidade Federal de Pernambuco, BR; Universidade Federal do Vale do São Francisco, BR
+RI Josimar Vieira dos Reis/https://openalex.org/A5028193687; Mário de Miranda Vilas Boas Ramos Leitão/https://openalex.org/A5076342895; Josiclêda Domiciano Galvíncio/https://openalex.org/A5057328723
+OI Josimar Vieira dos Reis/0000-0002-4466-1244; Mário de Miranda Vilas Boas Ramos Leitão/0000-0002-6696-2195; Josiclêda Domiciano Galvíncio/0000-0001-7367-6587
+FU Fundação de Amparo à Ciência e Tecnologia do Estado de Pernambuco; Universidade Federal de Pernambuco; Fundação Universidade Federal do Vale do São Francisco
+TC 9
+NR 92
+PU Federal University of Minas Gerais
+SN 0103-6351
+EI 0103-6351
+PD APR
+PY 2022
+VL 32
+IS 1
+BP 293
+EP 318
+DI 10.1590/0103-6351/6797
+PG 26
+UT https://openalex.org/W4225157663
+OA diamond
+DA 2026-12-19
+ER
+
+PT J
+AU Maria Vittória Alves Santana
+   Danilo Vicente Batista de Oliveira
+   Ulysses Paulino Albuquerque
+AF Maria Vittória Alves Santana
+   Danilo Vicente Batista de Oliveira
+   Ulysses Paulino Albuquerque
+TI Investigating cultural ecosystem services of the Caatinga on Flickr
+SO Ethnobiology and Conservation
+LA English
+DT Article
+C1 [Maria Vittória Alves Santana] Universidade Federal de Pernambuco, BR
+   [Danilo Vicente Batista de Oliveira] Universidade Federal de Pernambuco, BR
+   [Danilo Vicente Batista de Oliveira] Universidade Federal Rural de Pernambuco, BR
+   [Ulysses Paulino Albuquerque] Universidade Federal de Pernambuco, BR
+C3 Universidade Federal de Pernambuco, BR; Universidade Federal Rural de Pernambuco, BR
+RP Ulysses Paulino Albuquerque (corresponding author), Universidade Federal de Pernambuco, BR
+RI Danilo Vicente Batista de Oliveira/https://openalex.org/A5014719922; Ulysses Paulino Albuquerque/https://openalex.org/A5070790081
+OI Danilo Vicente Batista de Oliveira/0000-0002-1958-2077; Ulysses Paulino Albuquerque/0000-0002-8131-8429
+FU Fundação de Amparo à Ciência e Tecnologia do Estado de Pernambuco
+TC 5
+NR 24
+PU Federal Rural University of Pernambuco
+SN 2238-4782
+EI 2238-4782
+PD OCT
+PY 2024
+VL 14
+DI 10.15451/ec2024-10-14.08-1-9
+UT https://openalex.org/W4403622066
+OA diamond
+DA 2026-12-19
+ER
+
+PT J
+AU Paulo Jerônimo Lucena de Oliveira
+   Jânio Carlos Fernandes Guedes
+   Diógenes Felix da Silva Costa
+AF Paulo Jerônimo Lucena de Oliveira
+   Jânio Carlos Fernandes Guedes
+   Diógenes Felix da Silva Costa
+TI REGULATION ECOSYSTEM SERVICES IN A WATERSHED IN THE SEMI-ARID OF BRAZIL
+SO Mercator
+LA English
+DT Article
+C1 [Paulo Jerônimo Lucena de Oliveira] Universidade Estadual do Ceará, BR
+   [Jânio Carlos Fernandes Guedes] Universidade Federal do Rio Grande do Norte, BR
+   [Diógenes Felix da Silva Costa] Universidade Federal do Rio Grande do Norte, BR
+C3 Universidade Estadual do Ceará, BR; Universidade Federal do Rio Grande do Norte, BR
+RP Paulo Jerônimo Lucena de Oliveira (corresponding author), Universidade Estadual do Ceará, BR
+RI Paulo Jerônimo Lucena de Oliveira/https://openalex.org/A5010467282; Jânio Carlos Fernandes Guedes/https://openalex.org/A5035114299
+OI Paulo Jerônimo Lucena de Oliveira/0000-0002-7620-5681; Jânio Carlos Fernandes Guedes/0000-0003-1543-6408; Diógenes Felix da Silva Costa/0000-0001-8355-2393
+TC 6
+NR 49
+PU Universidade Federal do Ceará
+SN 1676-8329
+EI 1676-8329
+PD FEB
+PY 2023
+VL 21
+DI 10.4215/rm2022.e21028
+UT https://openalex.org/W4321359623
+OA diamond
+DA 2026-12-19
+ER
+
+PT J
+AU Paulo Jerônimo Lucena de Oliveira
+   Jânio Carlos Fernandes Guedes
+   José Yure Gomes dos Santos
+   Diógenes Félix da Silva Costa
+AF Paulo Jerônimo Lucena de Oliveira
+   Jânio Carlos Fernandes Guedes
+   José Yure Gomes dos Santos
+   Diógenes Félix da Silva Costa
+TI Aplicação da USLE nos Serviços Ecossistêmicos de Controle de Erosão em Área Suscetível à Desertificação, NE-Brasil
+SO Revista Brasileira de Geografia Física
+LA Portuguese
+DT Article
+C1 [Paulo Jerônimo Lucena de Oliveira] Universidade Estadual do Ceará, BR
+   [Jânio Carlos Fernandes Guedes] Universidade Federal do Ceará, BR
+   [José Yure Gomes dos Santos] Universidade Federal do Rio Grande do Norte, BR
+   [Diógenes Félix da Silva Costa] Universidade Federal do Rio Grande do Norte, BR
+C3 Universidade Estadual do Ceará, BR; Universidade Federal do Ceará, BR; Universidade Federal do Rio Grande do Norte, BR
+RI Paulo Jerônimo Lucena de Oliveira/https://openalex.org/A5010467282; Jânio Carlos Fernandes Guedes/https://openalex.org/A5035114299; José Yure Gomes dos Santos/https://openalex.org/A5038684498; Diógenes Félix da Silva Costa/https://openalex.org/A5075580128
+OI Paulo Jerônimo Lucena de Oliveira/0000-0002-7620-5681; Jânio Carlos Fernandes Guedes/0000-0003-1543-6408; José Yure Gomes dos Santos/0000-0001-9840-8132; Diógenes Félix da Silva Costa/0000-0002-4210-7805
+TC 6
+NR 35
+PU Federal University of Pernambuco
+SN 1984-2295
+EI 1984-2295
+PD APR
+PY 2023
+VL 16
+IS 2
+BP 1088
+EP 1103
+DI 10.26848/rbgf.v16.2.p1088-1103
+PG 16
+UT https://openalex.org/W4366003279
+OA gold
+DA 2026-12-19
+ER
+
+PT J
+AU Paulo Jerônimo Lucena de Oliveira
+   Andreza Viana Fonseca
+   Iaponan Cardins de Sousa Almeida
+   Maria Lúcia Brito da Cruz
+   Diógenes Félix da Silva Costa
+AF Paulo Jerônimo Lucena de Oliveira
+   Andreza Viana Fonseca
+   Iaponan Cardins de Sousa Almeida
+   Maria Lúcia Brito da Cruz
+   Diógenes Félix da Silva Costa
+TI Avaliação dos serviços ecossistêmicos de regulação da erosão e produção de carbono na unidade de conservação ESEC-Seridó e seu entorno (Bioma Caatinga – Nordeste do Brasil)
+SO Geography Department University of Sao Paulo
+LA Portuguese
+DT Article
+C1 [Paulo Jerônimo Lucena de Oliveira] Universidade Estadual do Ceará, BR
+   [Andreza Viana Fonseca] Universidade de Pernambuco, BR
+   [Iaponan Cardins de Sousa Almeida] Universidade de Pernambuco, BR
+   [Maria Lúcia Brito da Cruz] Universidade Estadual do Ceará, BR
+   [Diógenes Félix da Silva Costa] Universidade Federal do Rio Grande do Norte, BR
+C3 Universidade Estadual do Ceará, BR; Universidade de Pernambuco, BR; Universidade Federal do Rio Grande do Norte, BR
+RP Paulo Jerônimo Lucena de Oliveira (corresponding author), Universidade Estadual do Ceará, BR
+RI Paulo Jerônimo Lucena de Oliveira/https://openalex.org/A5010467282; Andreza Viana Fonseca/https://openalex.org/A5102593296; Iaponan Cardins de Sousa Almeida/https://openalex.org/A5041849133; Maria Lúcia Brito da Cruz/https://openalex.org/A5069883164; Diógenes Félix da Silva Costa/https://openalex.org/A5075580128
+OI Paulo Jerônimo Lucena de Oliveira/0000-0002-7620-5681; Andreza Viana Fonseca/0009-0004-1789-9048; Iaponan Cardins de Sousa Almeida/0000-0003-2731-8492; Maria Lúcia Brito da Cruz/0000-0002-2202-923X; Diógenes Félix da Silva Costa/0000-0002-4210-7805
+TC 1
+NR 25
+PU University of São Paulo
+SN 0102-4582
+EI 0102-4582
+PD DEC
+PY 2025
+VL 45
+BP e234624
+EP e234624
+DI 10.11606/eissn.2236-2878.rdg.2025.234624
+UT https://openalex.org/W7164398667
+OA diamond
+DA 2026-12-19
+ER
+
+PT J
+AU Eunice Maia de Andrade
+   Helba Araújo de Queiroz Palácio
+   Júlio César Neves dos Santos
+   José Bandeira Brasil
+   Joaquín Navarro Hevia
+AF Eunice Maia de Andrade
+   Helba Araújo de Queiroz Palácio
+   Júlio César Neves dos Santos
+   José Bandeira Brasil
+   Joaquín Navarro Hevia
+TI Procesos ecohidrológicos y servicios ecosistémicos en regiones secas
+SO Cuadernos de la Sociedad Española de Ciencias Forestales
+LA Spanish
+DT Article
+C1 [Eunice Maia de Andrade] Universidade Federal do Ceará, BR
+   [Helba Araújo de Queiroz Palácio] Instituto Federal de Educação, Ciência e Tecnologia do Ceará, BR
+   [Júlio César Neves dos Santos] Instituto Federal de Educação, Ciência e Tecnologia de Minas Gerais, BR
+   [José Bandeira Brasil] Universidade Federal do Ceará, BR
+   [Joaquín Navarro Hevia] Universidad de Valladolid, ES
+C3 Universidade Federal do Ceará, BR; Instituto Federal de Educação, Ciência e Tecnologia do Ceará, BR; Instituto Federal de Educação, Ciência e Tecnologia de Minas Gerais, BR; Universidad de Valladolid, ES
+RP Eunice Maia de Andrade (corresponding author), Universidade Federal do Ceará, BR
+RI Eunice Maia de Andrade/https://openalex.org/A5037049471; Helba Araújo de Queiroz Palácio/https://openalex.org/A5027423313; Júlio César Neves dos Santos/https://openalex.org/A5059091344; José Bandeira Brasil/https://openalex.org/A5003038998; Joaquín Navarro Hevia/https://openalex.org/A5061039513
+OI Eunice Maia de Andrade/0000-0002-9750-0364; Helba Araújo de Queiroz Palácio/0000-0002-5105-4821; Júlio César Neves dos Santos/0000-0001-9466-5158; José Bandeira Brasil/0000-0003-4335-7838; Joaquín Navarro Hevia/0000-0002-3759-8662
+TC 5
+NR 15
+SN 1575-2410
+EI 1575-2410
+PD MAY
+PY 2019
+VL 45
+IS 1
+BP 241
+EP 250
+DI 10.31167/csecfv0i45.19510
+PG 10
+UT https://openalex.org/W2947618553
+OA diamond
+DA 2026-12-19
+ER
+
+PT J
+AU Guadalupe Isabel Ortíz-Ocampo
+   Juan Tun‐Garrido
+   Carlos Alfredo Sandoval-Castro
+   Felipe Torres Acosta
+AF Guadalupe Isabel Ortíz-Ocampo
+   Juan Tun‐Garrido
+   Carlos Alfredo Sandoval-Castro
+   Felipe Torres Acosta
+TI El Dzidzilché (Gymnopodium floribundum): una planta con varios servicios ecosistémicos en la península de Yucatán
+SO Bioagrociencias
+LA Spanish
+DT Article
+C1 [Guadalupe Isabel Ortíz-Ocampo] Autonomous University of Yucatán, MX
+   [Juan Tun‐Garrido] Autonomous University of Yucatán, MX
+   [Carlos Alfredo Sandoval-Castro] Autonomous University of Yucatán, MX
+   [Felipe Torres Acosta] Autonomous University of Yucatán, MX
+C3 Autonomous University of Yucatán, MX
+RI Guadalupe Isabel Ortíz-Ocampo/https://openalex.org/A5008096959; Juan Tun‐Garrido/https://openalex.org/A5052105547; Carlos Alfredo Sandoval-Castro/https://openalex.org/A5019442838; Felipe Torres Acosta/https://openalex.org/A5013587141
+OI Guadalupe Isabel Ortíz-Ocampo/0000-0002-1824-3030; Juan Tun‐Garrido/0000-0001-8796-3405; Carlos Alfredo Sandoval-Castro/0000-0003-2778-8240
+TC 4
+NR 13
+SN 2007-431X
+EI 2007-431X
+PD OCT
+PY 2019
+VL 12
+IS 1
+DI 10.56369/bac.2967
+UT https://openalex.org/W2996407785
+OA hybrid
+DA 2026-12-19
+ER
+
+PT J
+AU Mílton Marques Fernandes
+   Diego Araujo Oliveira Silva
+   Bruno Aquitofel Barbosa
+   Bruno Damasceno Xavier
+   Daniel Caixeta Andrade
+AF Mílton Marques Fernandes
+   Diego Araujo Oliveira Silva
+   Bruno Aquitofel Barbosa
+   Bruno Damasceno Xavier
+   Daniel Caixeta Andrade
+TI VALORAÇÃO DOS SERVIÇOS ECOSSISTÊMICOS DO USO DA TERRA NA SUB-BACIA DO RIO JACARÉ, SERGIPE
+SO Revista de Ciências Ambientais
+LA Portuguese
+DT Article
+C1 [Mílton Marques Fernandes] Universidade Federal de Sergipe, BR
+   [Diego Araujo Oliveira Silva] Universidade Federal de Sergipe, BR
+   [Bruno Aquitofel Barbosa] Universidade Federal de Uberlândia, BR
+   [Bruno Damasceno Xavier] Universidade Federal de Uberlândia, BR
+   [Daniel Caixeta Andrade] Universidade Federal de Uberlândia, BR
+C3 Universidade Federal de Sergipe, BR; Universidade Federal de Uberlândia, BR
+RP Mílton Marques Fernandes (corresponding author), Universidade Federal de Sergipe, BR
+RI Mílton Marques Fernandes/https://openalex.org/A5052079226; Diego Araujo Oliveira Silva/https://openalex.org/A5054386033; Bruno Aquitofel Barbosa/https://openalex.org/A5103969228; Bruno Damasceno Xavier/https://openalex.org/A5087533534; Daniel Caixeta Andrade/https://openalex.org/A5015932478
+OI Mílton Marques Fernandes/0000-0002-9394-0020; Bruno Damasceno Xavier/0009-0005-1390-6383; Daniel Caixeta Andrade/0000-0002-5045-1913
+TC 4
+NR 12
+PU Centro Universitário La Salle
+SN 1981-8858
+EI 1981-8858
+PD APR
+PY 2021
+VL 15
+IS 1
+BP 01
+EP 01
+DI 10.18316/rca.v15i1.6477
+PG 1
+UT https://openalex.org/W3158098737
+OA diamond
+DA 2026-12-19
+ER
+
+PT J
+AU Eunice Maia de Andrade
+   Deodato Nascimento Aquino
+   Francisco José Firmino Canafístula
+AF Eunice Maia de Andrade
+   Deodato Nascimento Aquino
+   Francisco José Firmino Canafístula
+TI Natural Capital and Its Services in the Caatinga Phytogeographic Domain
+SO Revista Agro mbiente On-line
+LA English
+DT Article
+C1 [Eunice Maia de Andrade] Universidade Federal Rural do Semi-Árido, BR
+   [Deodato Nascimento Aquino] Universidade Federal do Ceará, BR
+   [Francisco José Firmino Canafístula] Universidade Federal do Ceará, BR
+C3 Universidade Federal Rural do Semi-Árido, BR; Universidade Federal do Ceará, BR
+RP Eunice Maia de Andrade (corresponding author), Universidade Federal Rural do Semi-Árido, BR
+RI Eunice Maia de Andrade/https://openalex.org/A5037049471; Deodato Nascimento Aquino/https://openalex.org/A5109646750; Francisco José Firmino Canafístula/https://openalex.org/A5074290130
+OI Eunice Maia de Andrade/0000-0002-9750-0364; Deodato Nascimento Aquino/0000-0002-2736-5136; Francisco José Firmino Canafístula/0000-0002-0636-6615
+TC 2
+NR 18
+PU Universidade Federal de Roraima
+SN 1982-8470
+EI 1982-8470
+PD DEC
+PY 2022
+VL 16
+BP 1
+EP 35
+DI 10.18227/1982-8470ragro.v16i0.7447
+PG 35
+UT https://openalex.org/W4311875524
+OA gold
+DA 2026-12-19
+ER
+
+PT J
+AU Jean Oliveira Campos
+   Guilherme Oliveira Campos
+   Antônio Marques Carneiro
+AF Jean Oliveira Campos
+   Guilherme Oliveira Campos
+   Antônio Marques Carneiro
+TI SERVIÇOS ECOSSISTÊMICOS E ESPÉCIES CONHECIDAS POR ALUNOS EM UMA ESCOLA PÚBLICA NO MUNICÍPIO DE ESPERANÇA – PB
+SO Revista Contexto Geográfico
+LA Portuguese
+DT Article
+C1 [Jean Oliveira Campos] Universidade Federal da Paraíba, BR
+   [Guilherme Oliveira Campos] Universidade Estadual da Paraíba, BR
+   [Antônio Marques Carneiro] Universidade Estadual da Paraíba, BR
+C3 Universidade Federal da Paraíba, BR; Universidade Estadual da Paraíba, BR
+RI Jean Oliveira Campos/https://openalex.org/A5012233267; Guilherme Oliveira Campos/https://openalex.org/A5010212656; Antônio Marques Carneiro/https://openalex.org/A5009866571
+OI Jean Oliveira Campos/0000-0002-2874-754X; Guilherme Oliveira Campos/0000-0002-3207-582X
+TC 1
+NR 21
+PU Universidade Federal de Alagoas
+SN 2595-7236
+EI 2595-7236
+PD JUL
+PY 2024
+VL 9
+IS 19
+BP 44
+EP 57
+DI 10.28998/contegeo.9i.19.16448
+PG 14
+UT https://openalex.org/W4407363159
+OA diamond
+DA 2026-12-19
+ER
+
+PT J
+AU Cíntia Leideane Araujo Ferreira
+   Rosimary de Carvalho Gomes Moura
+   Elâine M. S. Ribeiro
+AF Cíntia Leideane Araujo Ferreira
+   Rosimary de Carvalho Gomes Moura
+   Elâine M. S. Ribeiro
+TI CAATINGA BIODIVERSITY AND ECOSYSTEM SERVICES: A CASE STUDY WITH SCHOOL STUDENTS
+SO International Journal for Innovation Education and Research
+LA English
+DT Article
+C1 [Cíntia Leideane Araujo Ferreira]
+   [Rosimary de Carvalho Gomes Moura]
+   [Elâine M. S. Ribeiro]
+RI Cíntia Leideane Araujo Ferreira/https://openalex.org/A5060815834; Rosimary de Carvalho Gomes Moura/https://openalex.org/A5002039837; Elâine M. S. Ribeiro/https://openalex.org/A5055887702
+OI Elâine M. S. Ribeiro/0000-0002-3632-1004
+TC 0
+NR 2
+PU International Educative Research Foundation and Publisher (IERFP)
+SN 2411-3123
+EI 2411-3123
+PD NOV
+PY 2019
+VL 7
+IS 11
+BP 1301
+EP 1310
+DI 10.31686/ijier.v7i11.1972
+PG 10
+UT https://openalex.org/W3010029745
+OA diamond
+DA 2026-12-19
+ER
+
+PT J
+AU Camylla da Silva Dantas
+   Paulo Jerônimo Lucena de Oliveira
+   Ana Liliane dos Santos Araújo
+   Andreza Viana Fonseca
+   Assucena Nogueira Batista Dantas
+   Isaías Alcântara De Araújo
+   João Rafael Vieira Dias
+   K. Medeiros
+AF Camylla da Silva Dantas
+   Paulo Jerônimo Lucena de Oliveira
+   Ana Liliane dos Santos Araújo
+   Andreza Viana Fonseca
+   Assucena Nogueira Batista Dantas
+   Isaías Alcântara De Araújo
+   João Rafael Vieira Dias
+   K. Medeiros
+TI SERVIÇOS ECOSSISTÊMICOS DE PROVISÃO PRESTADOS PELO ENTORNO DA RESERVA PARTICULAR DO PATRIMÔNIO NATURAL STOESSEL DE BRITO, NE, BRASIL
+SO Revista Contemporânea
+LA Portuguese
+DT Article
+C1 [Camylla da Silva Dantas] Universidade Estadual do Ceará, BR
+   [Camylla da Silva Dantas] Universidade Federal do Rio Grande do Norte, BR
+   [Paulo Jerônimo Lucena de Oliveira] Universidade Estadual do Ceará, BR
+   [Paulo Jerônimo Lucena de Oliveira] Universidade Federal do Rio Grande do Norte, BR
+   [Ana Liliane dos Santos Araújo] Universidade Estadual do Ceará, BR
+   [Ana Liliane dos Santos Araújo] Universidade Federal do Rio Grande do Norte, BR
+   [Andreza Viana Fonseca]
+   [Assucena Nogueira Batista Dantas] Universidade Estadual do Ceará, BR
+   [Assucena Nogueira Batista Dantas] Universidade Federal do Rio Grande do Norte, BR
+   [Isaías Alcântara De Araújo] Universidade Estadual do Ceará, BR
+   [Isaías Alcântara De Araújo] Universidade Federal do Rio Grande do Norte, BR
+   [João Rafael Vieira Dias] Universidade Estadual do Ceará, BR
+   [João Rafael Vieira Dias] Universidade Federal do Rio Grande do Norte, BR
+   [K. Medeiros] Universidade Estadual do Ceará, BR
+   [K. Medeiros] Universidade Federal do Rio Grande do Norte, BR
+C3 Universidade Estadual do Ceará, BR; Universidade Federal do Rio Grande do Norte, BR
+RI Camylla da Silva Dantas/https://openalex.org/A5109690492; Paulo Jerônimo Lucena de Oliveira/https://openalex.org/A5010467282; Ana Liliane dos Santos Araújo/https://openalex.org/A5109015186; Andreza Viana Fonseca/https://openalex.org/A5102593296; Isaías Alcântara De Araújo/https://openalex.org/A5101280510; João Rafael Vieira Dias/https://openalex.org/A5078034988; K. Medeiros/https://openalex.org/A5109910353
+OI Camylla da Silva Dantas/0009-0004-0315-0829; Paulo Jerônimo Lucena de Oliveira/0000-0002-7620-5681; Ana Liliane dos Santos Araújo/0009-0007-5643-0009; Andreza Viana Fonseca/0009-0004-1789-9048; João Rafael Vieira Dias/0000-0002-0811-1093; K. Medeiros/0009-0001-0647-1765
+TC 0
+NR 13
+SN 2447-0961
+EI 2447-0961
+PD DEC
+PY 2023
+VL 3
+IS 12
+BP 27425
+EP 27440
+DI 10.56083/rcv3n12-138
+PG 16
+UT https://openalex.org/W4389831741
+OA diamond
+DA 2026-12-19
+ER
+
+PT J
+AU Alisson de Oliveira
+   Thais Menezes Lopes
+   Maria Lúcia Brito da Cruz
+   Diógenes Félix da Silva Costa
+AF Alisson de Oliveira
+   Thais Menezes Lopes
+   Maria Lúcia Brito da Cruz
+   Diógenes Félix da Silva Costa
+TI AS FLORESTAS SECAS DO SETOR MERIDIONAL DA SERRA DA IBIAPABA (PI/CE): SERVIÇOS ECOSSISTÊMICOS E CONSERVAÇÃO
+SO Revista Contexto Geográfico
+LA Portuguese
+DT Article
+C1 [Alisson de Oliveira] Instituto Federal de Educação, Ciência e Tecnologia do Ceará, BR
+   [Thais Menezes Lopes] Instituto Federal de Educação, Ciência e Tecnologia do Ceará, BR
+   [Maria Lúcia Brito da Cruz] Universidade Estadual do Ceará, BR
+   [Diógenes Félix da Silva Costa] Universidade Federal do Rio Grande do Norte, BR
+C3 Instituto Federal de Educação, Ciência e Tecnologia do Ceará, BR; Universidade Estadual do Ceará, BR; Universidade Federal do Rio Grande do Norte, BR
+RI Alisson de Oliveira/https://openalex.org/A5110616577; Thais Menezes Lopes/https://openalex.org/A5101384348; Maria Lúcia Brito da Cruz/https://openalex.org/A5069883164; Diógenes Félix da Silva Costa/https://openalex.org/A5075580128
+OI Thais Menezes Lopes/0000-0003-2324-8888; Maria Lúcia Brito da Cruz/0000-0002-2202-923X; Diógenes Félix da Silva Costa/0000-0002-4210-7805
+TC 0
+NR 17
+PU Universidade Federal de Alagoas
+SN 2595-7236
+EI 2595-7236
+PD FEB
+PY 2024
+VL 9
+IS 18
+BP 57
+EP 68
+DI 10.28998/contegeo.9i.18.16827
+PG 12
+UT https://openalex.org/W4392798418
+OA diamond
+DA 2026-12-19
+ER
+
+PT J
+AU Izabele Cristina Dantas de Gusmão
+   Rogério Taygra Vasconcelos Fernandes
+   Aruza Rayana Morais Pinto
+   Nildo da Silva Dias
+   Alison Rocha de Aragão
+   Patrícia Lígia Dantas de Morais
+   Khadidja Dantas Rocha de Lima
+   Leonardo Ângelo Mendonça
+AF Izabele Cristina Dantas de Gusmão
+   Rogério Taygra Vasconcelos Fernandes
+   Aruza Rayana Morais Pinto
+   Nildo da Silva Dias
+   Alison Rocha de Aragão
+   Patrícia Lígia Dantas de Morais
+   Khadidja Dantas Rocha de Lima
+   Leonardo Ângelo Mendonça
+TI Impacts of land use and land cover on ecosystem services in the Piancó-Piranhas-Açu River Basin
+SO Revista Brasileira de Engenharia Agrícola e Ambiental
+LA English
+DT Article
+C1 [Izabele Cristina Dantas de Gusmão] Universidade Federal Rural do Semi-Árido, BR
+   [Rogério Taygra Vasconcelos Fernandes] Universidade Federal Rural do Semi-Árido, BR
+   [Aruza Rayana Morais Pinto] Universidade Federal Rural do Semi-Árido, BR
+   [Nildo da Silva Dias] Universidade Federal Rural do Semi-Árido, BR
+   [Alison Rocha de Aragão] Universidade Federal Rural do Semi-Árido, BR
+   [Patrícia Lígia Dantas de Morais] Universidade Federal Rural do Semi-Árido, BR
+   [Khadidja Dantas Rocha de Lima] Universidade Federal Rural do Semi-Árido, BR
+   [Leonardo Ângelo Mendonça] Universidade Federal Rural do Semi-Árido, BR
+C3 Universidade Federal Rural do Semi-Árido, BR
+RI Izabele Cristina Dantas de Gusmão/https://openalex.org/A5026348617; Rogério Taygra Vasconcelos Fernandes/https://openalex.org/A5013289792; Aruza Rayana Morais Pinto/https://openalex.org/A5029246790; Nildo da Silva Dias/https://openalex.org/A5088131806; Alison Rocha de Aragão/https://openalex.org/A5037040433; Patrícia Lígia Dantas de Morais/https://openalex.org/A5073921441; Khadidja Dantas Rocha de Lima/https://openalex.org/A5081968592; Leonardo Ângelo Mendonça/https://openalex.org/A5113372403
+OI Izabele Cristina Dantas de Gusmão/0009-0003-6661-0944; Rogério Taygra Vasconcelos Fernandes/0000-0002-2901-3986; Aruza Rayana Morais Pinto/0000-0002-2776-222X; Nildo da Silva Dias/0000-0002-1276-5444; Alison Rocha de Aragão/0000-0001-7982-9126; Patrícia Lígia Dantas de Morais/0000-0001-9317-1164; Khadidja Dantas Rocha de Lima/0000-0001-7575-0621; Leonardo Ângelo Mendonça/0009-0004-8617-5203
+TC 0
+NR 50
+PU Federal University of Campina Grande
+SN 1415-4366
+EI 1415-4366
+PD JAN
+PY 2025
+VL 29
+IS 12
+BP e291737
+DI 10.1590/1807-1929/agriambi.v29n12e291737
+UT https://openalex.org/W4413624831
+OA gold
+DA 2026-12-19
+ER
+
+PT J
+AU Rodrigo Ferreira da Silva
+   Maiara Beatriz Lima
+   Priscila Paixão Lopes
+AF Rodrigo Ferreira da Silva
+   Maiara Beatriz Lima
+   Priscila Paixão Lopes
+TI Serviços ecossistêmicos de dispersão secundária de sementes por besouros rola-bostas (Coleoptera: Scarabaeinae) em caatingas e pastagens, em Andorinha, Bahia
+SO Meio Ambiente (Brasil)
+LA Portuguese
+DT Article
+C1 [Rodrigo Ferreira da Silva] Universidade Estadual de Feira de Santana, BR
+   [Maiara Beatriz Lima] Universidade Estadual de Feira de Santana, BR
+   [Maiara Beatriz Lima] Universidade Federal do Rio Grande do Norte, BR
+   [Priscila Paixão Lopes] Universidade Estadual Paulista (Unesp), BR
+C3 Universidade Estadual de Feira de Santana, BR; Universidade Federal do Rio Grande do Norte, BR; Universidade Estadual Paulista (Unesp), BR
+RP Rodrigo Ferreira da Silva (corresponding author), Universidade Estadual de Feira de Santana, BR
+RI Rodrigo Ferreira da Silva/https://openalex.org/A5013204286; Maiara Beatriz Lima/https://openalex.org/A5146840912; Priscila Paixão Lopes/https://openalex.org/A5025934487
+OI Rodrigo Ferreira da Silva/0000-0002-1747-2149; Priscila Paixão Lopes/0000-0003-1167-8506
+TC 0
+NR 45
+PU Reativar Ambiental
+SN 2675-3065
+EI 2675-3065
+PD JUL
+PY 2025
+VL 7
+IS 3
+DI 10.66205/mabra.v7i3.522
+UT https://openalex.org/W7134268092
+OA diamond
+DA 2026-12-19
+ER
+
+PT J
+AU Camylla da Silva Dantas
+   Abner Monteiro Nunes Cordeiro
+   Diógenes Félix da Silva Costa
+AF Camylla da Silva Dantas
+   Abner Monteiro Nunes Cordeiro
+   Diógenes Félix da Silva Costa
+TI Análise dos serviços ecossistêmicos de provisão prestados pela Caatinga em um município da região semiárida do Brasil
+SO Revista da ANPEGE
+LA Portuguese
+DT Article
+C1 [Camylla da Silva Dantas] Universidade Estadual do Ceará, BR
+   [Abner Monteiro Nunes Cordeiro] Universidade Federal do Rio Grande do Norte, BR
+   [Diógenes Félix da Silva Costa] Universidade Federal do Rio Grande do Norte, BR
+C3 Universidade Estadual do Ceará, BR; Universidade Federal do Rio Grande do Norte, BR
+RI Camylla da Silva Dantas/https://openalex.org/A5109690492; Abner Monteiro Nunes Cordeiro/https://openalex.org/A5032213411; Diógenes Félix da Silva Costa/https://openalex.org/A5075580128
+OI Camylla da Silva Dantas/0009-0004-0315-0829; Abner Monteiro Nunes Cordeiro/0000-0002-4867-7083; Diógenes Félix da Silva Costa/0000-0002-4210-7805
+TC 0
+NR 0
+PU Federal University of Grande Dourados
+SN 1679-768X
+EI 1679-768X
+PD JUL
+PY 2024
+VL 20
+IS 41
+UT https://openalex.org/W7163760008
+OA diamond
+DA 2026-12-19
+ER
+
+EF

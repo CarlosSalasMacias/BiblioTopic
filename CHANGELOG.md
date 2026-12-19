@@ -21,6 +21,11 @@
 - **Constructor de ecuaciones:** genera también la búsqueda de OpenAlex (título y resumen, con periodo, tipo e
   idioma) y un enlace para abrirla en openalex.org. Como OpenAlex no tiene operador de proximidad, las palabras de
   contexto se exigen con AND y el panel lo advierte.
+- **.txt + CSV de la misma búsqueda:** la exportación *Text* de openalex.org no trae resúmenes (aunque se active
+  «Include abstracts») y el CSV por defecto no trae DOI, tipo, idioma ni afiliaciones. Si se cargan ambos en el
+  recuadro de OpenAlex, cada registro del .txt se completa con el del CSV (título y año) antes de la fusión y
+  cuenta una sola vez en PRISMA; Métodos lo indica. Los países de las afiliaciones del .txt («…, BR») se pasan a
+  nombre para el análisis por países.
 - Pruebas con 39 registros reales de OpenAlex (CC0): `tests/test_openalex.py` y `tests/data/openalex_sample.*`.
 
 ## 2.1.0 — Revisión metodológica (2026-11-18)

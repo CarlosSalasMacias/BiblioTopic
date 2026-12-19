@@ -191,6 +191,19 @@ def _openalex_fields(df: pd.DataFrame) -> pd.DataFrame:
     d["LA"] = d["LA"].map(lambda s_: "; ".join(_language_name(x) for x in split_languages(s_)))
     d["AU"] = d["AU"].map(lambda s_: "; ".join(_oa_author(a) for a in s_.split(";") if a.strip()))
     d["UT"] = d["UT"].str.replace(r"^https?://openalex\.org/", "", regex=True).str.strip()
+    # Exportación Text (.txt) de la web: «[Autor] Institución, BR» y RP «…, DE». El código final de dos letras
+    # se pasa a nombre de país; se quitan los autores sin afiliación («[Autor]» solo).
+    def _addr(s_):
+        out = []
+        for a in s_.split(";"):
+            a = a.strip()
+            if not a or re.fullmatch(r"\[[^\]]*\]", a):
+                continue
+            out.append(re.sub(r",\s*([A-Z]{2})\s*$", lambda m: ", " + _country_name(m.group(1)), a))
+        return "; ".join(out)
+    d["C1"] = d["C1"].map(_addr)
+    if "RP" in d:
+        d["RP"] = d["RP"].map(_addr)
     if "CTRY" in d:
         extra = d["CTRY"].map(lambda s_: "; ".join(_country_name(x) for x in re.split(r"[;,]", s_) if x.strip()))
         d["C1"] = (d["C1"] + "; " + extra).str.strip("; ")
@@ -424,6 +437,38 @@ def _dedup_groups(raw: pd.DataFrame) -> list[int]:
 
 
 FILL_FIELDS = [f for f in FIELDS if f not in ("DB", "TC")]
+
+
+def combine_openalex(frames: list[pd.DataFrame], fmts: list[str]) -> tuple[list[pd.DataFrame], int]:
+    """La exportación Text (.txt) de la web de OpenAlex no trae resumen ni palabras clave y el CSV por defecto no
+    trae DOI, tipo, idioma ni afiliaciones. Si se suben los dos archivos de la misma búsqueda, cada registro del
+    .txt se completa con el del CSV (mismo título normalizado y año) antes de la fusión general, de modo que cuenta
+    como un solo registro identificado. Los registros del CSV sin pareja se conservan. Devuelve los lotes y el
+    número de registros completados."""
+    txt = [f for f, k in zip(frames, fmts) if k == "openalex_txt"]
+    csv_ = [f for f, k in zip(frames, fmts) if k == "openalex_csv"]
+    if not txt or not csv_:
+        return frames, 0
+    rest = [f for f, k in zip(frames, fmts) if k not in ("openalex_txt", "openalex_csv")]
+    t = pd.concat(txt, ignore_index=True)
+    c = pd.concat(csv_, ignore_index=True)
+    key = lambda d: d["TI"].map(norm_title) + "|" + d["PY"].astype(str)  # noqa: E731
+    t["_k"], c["_k"] = key(t), key(c)
+    c = c.drop_duplicates("_k")
+    look = c.set_index("_k")
+    n = 0
+    for i, k in t["_k"].items():
+        if k not in look.index:
+            continue
+        n += 1
+        for col in FIELDS:
+            if col in look.columns and col in t.columns and str(t.at[i, col]).strip() in ("", "nan", "None"):
+                v = look.at[k, col]
+                if str(v).strip() not in ("", "nan", "None"):
+                    t.at[i, col] = v
+    extra = c[~c["_k"].isin(set(t["_k"]))]
+    out = pd.concat([t, extra], ignore_index=True).drop(columns="_k")
+    return rest + [out], n
 
 
 def merge(frames: list[pd.DataFrame], return_links: bool = False):

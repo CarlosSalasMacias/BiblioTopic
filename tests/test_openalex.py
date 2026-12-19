@@ -79,3 +79,30 @@ def test_website_csv_default_columns():
     assert df["AU"].iloc[0].startswith("SZYJA M")
     low = {x["field"] for x in bio.field_audit([df])["critical_low"]}
     assert {"LA", "DT"} <= low  # sin idioma ni tipo: la auditoría pide exportar más columnas
+
+
+def test_website_txt_real_export():
+    """Exportación Text (.txt) real de openalex.org (diciembre de 2026): sin resumen, palabras clave ni
+    referencias; afiliaciones «[Autor] Institución, BR» con el país en código de dos letras."""
+    from bibliotopic import biblio as bb
+    df, fmt = load("openalex_web.txt")
+    assert fmt == "openalex_txt" and len(df) == 25
+    assert (df["AB"] == "").all() and (df["DE"] == "").all()
+    assert df["UT"].iloc[0] == "W2996456259" and df["LA"].iloc[0] == "English"
+    assert df["C1"].iloc[0].endswith("University of Kaiserslautern, Germany")
+    assert "[Juca Ulhôa Cintra Paes da Cunha]" not in df["C1"].iloc[6]  # autor sin afiliación
+    d = bb.add_country_columns(df)
+    assert d["RP_COUNTRY"].iloc[0] == "Germany" and (d["RP_COUNTRY"] == "Brazil").sum() >= 15
+
+
+def test_txt_completed_with_csv_of_same_search():
+    """El .txt (sin resumen) y el CSV (sin DOI ni idioma) de la misma búsqueda se combinan antes de la fusión:
+    cada documento cuenta una sola vez y reúne los campos de ambos."""
+    t, ft = load("openalex_web.txt")
+    c, fc = load("openalex_web_default.csv")
+    frames, n = bio.combine_openalex([t, c], [ft, fc])
+    assert n == 3 and len(frames) == 1 and len(frames[0]) == 25
+    m, st = bio.merge(frames)[:2]
+    assert st["duplicates_removed"] == 0 and len(m) == 25
+    r = m[m["UT"] == "W2996456259"].iloc[0]
+    assert r["AB"].startswith("Biological soil crusts") and r["DI"] == "10.3389/fevo.2019.00482"

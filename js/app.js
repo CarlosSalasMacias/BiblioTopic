@@ -175,7 +175,7 @@ function showSummary(s) {
   if (s.openalex_only) {
     const sin = s.openalex_only - s.openalex_only_abstract;
     warns.push(`OpenAlex aporta ${s.openalex_only.toLocaleString()} registros que no están en las otras bases`
-      + (sin ? `; ${sin.toLocaleString()} de ellos no traen resumen: se usan en la bibliometría, pero no en el modelado de temas.` : ".")
+      + (sin ? `; ${sin.toLocaleString()} ${sin === 1 ? "de ellos no trae resumen: se usa" : "de ellos no traen resumen: se usan"} en la bibliometría, pero no en el modelado de temas.` : ".")
       + " Sus referencias citadas no se usan en la cocitación ni en el acoplamiento bibliográfico.");
   }
   for (const [f, nom] of [["LA", "idioma"], ["DT", "tipo de documento"]]) {
